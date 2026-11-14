@@ -72,7 +72,9 @@
   }
 
   // Montants exacts sous 10 000 € ; au-delà (5 chiffres et +) : xx,xx k€.
-  function fmtK(v) { v = Math.round(v); return v >= 10000 ? (v / 1000).toFixed(2).replace('.', ',') + ' k€' : v.toLocaleString('fr-FR') + ' €'; }
+  /* L'espace fine de toLocaleString disparait sous 20 px : on lui substitue
+     l'insecable ordinaire. Fait ici, ce module pouvant etre charge seul. */
+  function fmtK(v) { v = Math.round(v); return v >= 10000 ? (v / 1000).toFixed(2).replace('.', ',') + ' k€' : v.toLocaleString('fr-FR').replace(/\u202F/g, '\u00A0') + ' €'; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function r(v) { return Math.round(v * 10) / 10; }
 

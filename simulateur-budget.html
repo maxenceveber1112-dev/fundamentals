@@ -473,18 +473,20 @@
 
   <script src="sidebar.js?v=urlpropres1"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="shared.js?v=supervision1"></script>
+  <script src="shared.js?v=espace1"></script>
   <script src="supabase.js?v=supervision1"></script>
 <script src="supervision.js?v=1"></script>
   <script src="nav-avatar.js?v=budget2"></script>
-  <script src="budget-sankey.js?v=nuances1"></script>
+  <script src="budget-sankey.js?v=espace1"></script>
   <script>
   (function(){
     'use strict';
     var mode = 'guide';
     function el(id){ return document.getElementById(id); }
     function num(id){ var e=el(id); var v=e?parseFloat(e.value):0; return isFinite(v)?Math.max(0,v):0; }
-    function euro(v){ return Math.round(v).toLocaleString('fr-FR')+' €'; }
+    /* L'espace fine d'Intl mesure 0,14 em en Inter : a 14 px elle
+       disparait et « 3 710 » se lit « 3710 ». On met l'insecable. */
+    function euro(v){ return Math.round(v).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0')+' €'; }
 
     /* Palette categorielle calculee au validateur, pas choisie a l'oeil.
        Le vert est reserve a l'epargne et fait partie de la recherche : ajoute
@@ -753,7 +755,7 @@
       var isDark=document.documentElement.classList.contains('dark');
       var svg=el('sb-svg'), empty=el('sb-empty');
       // Bannière
-      el('sb-total').innerHTML = totalInc>0 ? (Math.round(totalInc).toLocaleString('fr-FR'))+' <span class="unit">€/mois</span>' : '—';
+      el('sb-total').innerHTML = totalInc>0 ? (Math.round(totalInc).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0'))+' <span class="unit">€/mois</span>' : '—';
       if(totalInc>0){
         var ep=model.epargne||0, reste=model.reste||0, spent=model.spent||0;
         var pct=function(v){ return Math.round(v/totalInc*100); };

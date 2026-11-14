@@ -56,11 +56,11 @@
 <!-- ═══════════════════════════════════════════════════════════ -->
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=supervision1"></script>
+<script src="shared.js?v=espace1"></script>
 <script src="supabase.js?v=supervision1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
-<script src="immo-core.js?v=core4"></script>
+<script src="immo-core.js?v=core5"></script>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- MAIN LAYOUT (sidebar.js injecte la sidebar à gauche)       -->
@@ -1816,7 +1816,7 @@ function initPostalCode() {
       S.prixM2 = getPrixM2(cp);
       var deptName = DEPT_NAMES[dept] || ('Département ' + dept);
       S.deptName = deptName;
-      if (result) result.textContent = deptName + ' — prix moyen estimé : ' + new Intl.NumberFormat('fr-FR').format(S.prixM2) + ' €/m²';
+      if (result) result.textContent = deptName + ' — prix moyen estimé : ' + nbFr(S.prixM2) + ' €/m²';
     } else {
       S.codePostal = '';
       S.prixM2 = PRIX_M2['default'];
@@ -2104,7 +2104,7 @@ function updateCapacity() {
 
   // ─── Update ZONE 2 hero ───
   var capEl2 = $('z2-capital');
-  if (capEl2) capEl2.textContent = capitalEmpruntable > 0 ? Math.round(capitalEmpruntable).toLocaleString('fr-FR') + ' €' : '--';
+  if (capEl2) capEl2.textContent = capitalEmpruntable > 0 ? Math.round(capitalEmpruntable).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' €' : '--';
 
   var mensEl2 = $('z2-mensualite');
   if (mensEl2) mensEl2.innerHTML = 'Mensualité<span class="glossary-info"><span class="gi-icon">i</span><span class="gi-tip">Montant mensuel remboursé à la banque, capital + intérêts inclus.</span></span> : ' + (mensualiteMaxImmo > 0 ? fmt(Math.round(mensualiteMaxImmo)) + '/mois' : '--');
@@ -4307,7 +4307,7 @@ function s5RenderInfo(remettreEnForme) {
      curseur des le deuxieme chiffre. La sortie du champ, elle, demande la
      remise en forme explicitement — pendant l'evenement blur le navigateur
      ne dit pas de facon fiable si le champ a encore le focus. */
-  if (remettreEnForme || document.activeElement !== el) el.value = new Intl.NumberFormat('fr-FR').format(S.prixM2);
+  if (remettreEnForme || document.activeElement !== el) el.value = nbFr(S.prixM2);
   if (src) src.innerHTML = S.prixM2Manuel ? S5_SRC_MANUEL : S5_SRC_DEPT;
 }
 
@@ -4445,10 +4445,10 @@ function s5RenderCards() {
   var detailEl = $('s5-budget-detail');
   if (!grid) return;
   var b = s5GetBudget();
-  if (budgetEl) budgetEl.textContent = b.total > 0 ? new Intl.NumberFormat('fr-FR').format(Math.round(b.total)) + ' €' : '—';
+  if (budgetEl) budgetEl.textContent = b.total > 0 ? nbFr(Math.round(b.total)) + ' €' : '—';
   if (detailEl) {
     detailEl.textContent = b.total > 0
-      ? '= ' + new Intl.NumberFormat('fr-FR').format(Math.round(b.emprunt)) + ' € emprunt + ' + new Intl.NumberFormat('fr-FR').format(Math.round(b.apport)) + ' € apport'
+      ? '= ' + nbFr(Math.round(b.emprunt)) + ' € emprunt + ' + nbFr(Math.round(b.apport)) + ' € apport'
       : 'emprunt + apport';
   }
   if (!S.communeChoisie) {
@@ -4472,7 +4472,7 @@ function s5RenderCards() {
               '<span class="s5-card-icon" aria-hidden="true">' + t.icon + '</span>' +
             '</div>' +
             '<div class="s5-card-detail">' + t.short + '</div>' +
-            '<div class="s5-card-price">' + new Intl.NumberFormat('fr-FR').format(price) + ' €</div>' +
+            '<div class="s5-card-price">' + nbFr(price) + ' €</div>' +
             '<div class="s5-card-surface">~ ' + t.surface + ' m² · ' + Math.round(S.prixM2 * t.mult) + ' €/m²</div>' +
             '<div class="s5-card-status">' + (inBudget ? '✓ Atteignable' : '⚠ Hors budget') + '</div>' +
             '</div>';

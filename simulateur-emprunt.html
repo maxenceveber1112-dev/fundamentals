@@ -472,11 +472,11 @@
 
   <script src="sidebar.js?v=urlpropres1"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="shared.js?v=supervision1"></script>
+  <script src="shared.js?v=espace1"></script>
   <script src="supabase.js?v=supervision1"></script>
 <script src="supervision.js?v=1"></script>
   <script src="nav-avatar.js?v=chrome2"></script>
-  <script src="immo-core.js?v=core4"></script>
+  <script src="immo-core.js?v=core5"></script>
   <script>
   (function(){
     'use strict';
@@ -533,8 +533,9 @@
       }
       i.setSelectionRange(pos, pos);
     }
-    function euro(v){ return Math.round(v).toLocaleString('fr-FR') + ' €'; }
-    function euro0(v){ return Math.round(v).toLocaleString('fr-FR'); }
+    /* L'espace fine d'Intl disparait sous 20 px : on met l'insecable. */
+    function euro(v){ return Math.round(v).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' €'; }
+    function euro0(v){ return Math.round(v).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0'); }
     function rate(){ return tauxCustom ? n(el('sim-taux').value) : (T()?T().taux:0); }
     function assRate(){ return tauxCustom ? n(el('sim-taux-ass').value) : (T()?T().ass:0); }
 

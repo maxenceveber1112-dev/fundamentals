@@ -190,6 +190,11 @@ function cashFlowMensuel(loyerEffectif, mensualiteCredit, assuranceEmprunteur, c
 function n(v) { var x = parseFloat(v); return isNaN(x) ? 0 : x; }
 function fmt(v) {
   if (v === null || v === undefined || isNaN(v)) return '--';
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(v);
+  /* Substitution volontaire de l'espace fine (U+202F) par l'insecable
+     ordinaire : la fine mesure 0,108 em en Fraunces et disparait sous
+     20 px. Fait ici et non via shared.js : ce module est aussi charge seul
+     par sa suite de tests. */
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 })
+    .format(v).replace(/\u202F/g, '\u00A0');
 }
 function fmtPct(v) { return (Math.round(v * 1000) / 10) + ' %'; }

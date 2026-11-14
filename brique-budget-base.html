@@ -1957,11 +1957,11 @@ html.dark .modal-fin-next-cta{background:#7C3AED;}
 <!-- Scripts (ordre invariant) -->
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=supervision1"></script>
+<script src="shared.js?v=espace1"></script>
 <script src="supabase.js?v=supervision1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
-<script src="budget-sankey.js?v=nuances1"></script>
+<script src="budget-sankey.js?v=espace1"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 // FUNDAMENTALS — brique-budget-base.js (inline)
@@ -3806,7 +3806,10 @@ async function validerEngagement() {
 function formatEuro(val) {
   if (typeof window.formatEuro === 'function' && window.formatEuro !== formatEuro) return window.formatEuro(val);
   if (val === null || val === undefined || isNaN(val)) return '—';
-  return new Intl.NumberFormat('fr-FR', { style:'currency', currency:'EUR', minimumFractionDigits:0, maximumFractionDigits:0 }).format(val);
+  /* Repli local : shared.js corrige deja l'espace fine, mais cette
+     copie sert si window.formatEuro n'est pas la. */
+  return new Intl.NumberFormat('fr-FR', { style:'currency', currency:'EUR', minimumFractionDigits:0, maximumFractionDigits:0 })
+    .format(val).replace(/\u202F/g,'\u00A0');
 }
 
 // Exposer goToScreen pour le panel (setupProgressPanel compat)

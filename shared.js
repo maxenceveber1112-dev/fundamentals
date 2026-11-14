@@ -725,12 +725,27 @@ function getNextBrick(currentBrickId) {
 }
 
 // ─── FORMAT ────────────────────────────────────────────────────
+/* Intl produit une espace FINE insecable (U+202F) entre les milliers. C'est
+   la regle francaise, mais mesuree dans nos fontes elle vaut 0,108 em en
+   Fraunces : a 17 px cela fait 1,9 px, et « 3 710 » se lit « 3710 ». On lui
+   substitue l'espace insecable ordinaire, deux fois plus large. Un
+   separateur qu'on ne voit pas ne separe rien. */
+function espaceLisible(s) {
+  return String(s).replace(/\u202F/g, '\u00A0');
+}
+
+/* Un nombre a la francaise, avec un separateur visible. Les briques qui
+   appellent Intl directement passent par ici. */
+function nbFr(v) {
+  return espaceLisible(new Intl.NumberFormat('fr-FR').format(v));
+}
+
 function formatEuro(val) {
   if (val === null || val === undefined || isNaN(val)) return '—';
-  return new Intl.NumberFormat('fr-FR', {
+  return espaceLisible(new Intl.NumberFormat('fr-FR', {
     style: 'currency', currency: 'EUR',
     minimumFractionDigits: 0, maximumFractionDigits: 0
-  }).format(val);
+  }).format(val));
 }
 
 // ─── PROFILE UTILS ────────────────────────────────────────────────

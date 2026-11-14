@@ -1799,7 +1799,7 @@
 
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=supervision1"></script>
+<script src="shared.js?v=espace1"></script>
 <script src="supabase.js?v=supervision1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
@@ -2707,7 +2707,7 @@ function renderMauvaisesList(methode) {
         ${pourquoi ? `<div class="mauvaise-pourquoi">${pourquoi}</div>` : ''}
       </div>
       <div class="mauvaise-montant">
-        ${cap > 0 ? Math.round(cap).toLocaleString('fr-FR') + ' €' : '—'}
+        ${cap > 0 ? Math.round(cap).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' €' : '—'}
         <span class="mauvaise-montant-legende">reste à payer</span>
       </div>
       <div class="mauvaise-tag ${cfg.badge}">${cfg.badgeLabel}</div>
@@ -3387,10 +3387,10 @@ function buildScreen4() {
     : ' — la plus petite dette d\'abord')]);
   if (prem) {
     lignes.push(['Tu attaques', '<strong>' + cfgP.label + '</strong> — '
-      + Math.round(prem.capital).toLocaleString('fr-FR') + ' € restants']);
+      + Math.round(prem.capital).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' € restants']);
   }
   lignes.push(['Effort mensuel', '<strong>'
-    + Math.round(totalMens + s3SurplusMensuel).toLocaleString('fr-FR') + ' €</strong>/mois'
+    + Math.round(totalMens + s3SurplusMensuel).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' €</strong>/mois'
     + (s3SurplusMensuel > 0
         ? ' — dont ' + s3SurplusMensuel + ' € que tu ajoutes'
         : ' — tes mensualités actuelles')]);
@@ -3398,7 +3398,7 @@ function buildScreen4() {
     lignes.push(['Libre en', '<strong>' + moisToDateLiberte(sim.moisLiberte) + '</strong> — dans '
       + sim.moisLiberte + ' mois']);
     if (sim.hasTaeg) {
-      lignes.push(['Intérêts restants', Math.round(sim.totalInterets).toLocaleString('fr-FR')
+      lignes.push(['Intérêts restants', Math.round(sim.totalInterets).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0')
         + ' € si tu tiens ce rythme']);
     }
   }
