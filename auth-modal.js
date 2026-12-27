@@ -29,7 +29,7 @@
     // arrière-plan) laisserait la modale invisible alors qu'elle est ouverte.
     '.am-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;',
     'justify-content:center;padding:1.25rem;overflow-y:auto;',
-    'background:rgba(8,8,18,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);',
+    'background:rgba(8,8,18,.55);',
     'animation:amIn .22s ease both}',
     '@keyframes amIn{from{opacity:0}to{opacity:1}}',
     '.am-overlay.am-out{animation:amOut .2s ease both}',

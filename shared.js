@@ -86,7 +86,7 @@ const BRIQUES_META = {
   plan_multi_objectifs: {
     id: 'plan_multi_objectifs', nom: 'Tes objectifs en parallèle',
     tagline: 'Prioriser et financer plusieurs projets sans se disperser.',
-    duree: '12 min', pack: 'Construction & projets', pack_color: '#60a5fa',
+    duree: '12 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
     icon: '🎯',
     resume: 'Comment allouer ses ressources quand on a plusieurs envies — une méthode réaliste.',
     chapitres: ['Cartographier ses objectifs', 'Allouer ses ressources', 'Suivi et ajustements']
@@ -94,7 +94,7 @@ const BRIQUES_META = {
   projet_immo: {
     id: 'projet_immo', nom: 'Décrypter l\'achat immo',
     tagline: 'De l\'apport au crédit, tout ce qu\'il faut savoir.',
-    duree: '18 min', pack: 'Construction & projets', pack_color: '#60a5fa',
+    duree: '18 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
     icon: '🏠',
     resume: 'Un parcours immobilier sans mauvaise surprise, de la recherche à la signature.',
     chapitres: ['Simuler sa capacité d\'emprunt', 'Comprendre les frais de notaire', 'Choisir son crédit']
@@ -102,7 +102,7 @@ const BRIQUES_META = {
   achat_immobilier: {
     id: 'achat_immobilier', nom: 'Achat immobilier',
     tagline: 'Comprends le processus, estime ta capacité et prépare ton projet.',
-    duree: '10 min', pack: 'Construction & projets', pack_color: '#60a5fa',
+    duree: '10 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
     icon: '🏠',
     resume: 'En quelques minutes, estime ta capacité d\'achat, repère les frais et sais quoi faire ensuite.',
     chapitres: ['Le jargon utile', 'Capacité mensuelle', 'Simulateur d\'achat'],
@@ -112,7 +112,7 @@ const BRIQUES_META = {
   immo_locatif: {
     id: 'immo_locatif', nom: 'Investissement locatif',
     tagline: 'Rendement, cashflow et fiscalité : évalue ton projet locatif.',
-    duree: '12 min', pack: 'Construction & projets', pack_color: '#60a5fa',
+    duree: '12 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
     icon: '🏘️',
     resume: 'Estime la rentabilité d\'un achat pour louer : loyer, charges, rendement net, cashflow et capacité d\'emprunt résiduelle.',
     chapitres: ['Capacité & budget', 'Marché & typologie', 'Rendement & cashflow'],
@@ -122,7 +122,7 @@ const BRIQUES_META = {
   treso_dirigeant: {
     id: 'treso_dirigeant', nom: 'Tréso du dirigeant',
     tagline: 'Gérer la frontière entre finances perso et pro.',
-    duree: '12 min', pack: 'Construction & projets', pack_color: '#60a5fa',
+    duree: '12 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
     icon: '💼',
     resume: 'Se payer correctement et protéger son épargne personnelle quand on est indépendant.',
     chapitres: ['Rémunération optimale', 'Séparer perso et pro', 'Se couvrir en cas de coup dur']
@@ -130,7 +130,7 @@ const BRIQUES_META = {
   structuration_patrimoine: {
     id: 'structuration_patrimoine', nom: 'Structurer son patrimoine',
     tagline: 'Organiser et faire fructifier ce que tu as construit.',
-    duree: '15 min', pack: 'Construction & projets', pack_color: '#60a5fa',
+    duree: '15 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
     icon: '🧱',
     resume: 'Immobilier, livrets, placements : comprendre comment les faire travailler ensemble.',
     chapitres: ['Bilan patrimonial', 'Équilibrer ses actifs', 'Optimiser la fiscalité globale']
@@ -138,7 +138,7 @@ const BRIQUES_META = {
   investissement_long_terme: {
     id: 'investissement_long_terme', nom: 'Investir sur le long terme',
     tagline: 'Les grands principes pour faire travailler ton argent.',
-    duree: '15 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '15 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '🌱',
     resume: 'Bourse, ETF, intérêts composés — pourquoi commencer tôt est la meilleure décision.',
     chapitres: ['Intérêts composés', 'Comprendre la bourse', 'Commencer avec 50 €/mois']
@@ -146,7 +146,7 @@ const BRIQUES_META = {
   diversification_allocation: {
     id: 'diversification_allocation', nom: 'Diversification & allocation',
     tagline: 'Construire un portefeuille équilibré selon ton profil.',
-    duree: '12 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '12 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '📐',
     resume: 'Ne pas mettre tous ses oeufs dans le même panier — et savoir lesquels choisir.',
     chapitres: ['Profil de risque', 'Répartition actifs/obligations', 'Rééquilibrer son portefeuille']
@@ -154,7 +154,7 @@ const BRIQUES_META = {
   produits_complexes_vs_simples: {
     id: 'produits_complexes_vs_simples', nom: 'Trading vs ETF passif',
     tagline: 'Comprendre les risques des produits spéculatifs.',
-    duree: '10 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '10 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '⚖️',
     resume: 'Crypto, CFD, options : pourquoi la plupart des investisseurs amateurs y perdent de l\'argent.',
     chapitres: ['Comprendre le levier', 'Statistiques de pertes', 'Alternatives plus sûres']
@@ -162,7 +162,7 @@ const BRIQUES_META = {
   fiscalite_epargne: {
     id: 'fiscalite_epargne', nom: 'Fiscalité de l\'épargne',
     tagline: 'Optimiser la fiscalité de tes placements.',
-    duree: '12 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '12 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '📑',
     resume: 'PFU, abattements, enveloppes fiscales : les règles pour garder plus de tes gains.',
     chapitres: ['PFU et barème', 'PEA et assurance-vie', 'Optimiser ses arbitrages']
@@ -170,7 +170,7 @@ const BRIQUES_META = {
   retraite: {
     id: 'retraite', nom: 'Préparer sa retraite',
     tagline: 'Simuler et anticiper ses droits à la retraite dès maintenant.',
-    duree: '15 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '15 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '🌅',
     resume: 'Comprendre son relevé de carrière et construire un complément de revenus adapté.',
     chapitres: ['Simuler ses droits', 'Comprendre le PER', 'Stratégie multi-supports']
@@ -178,7 +178,7 @@ const BRIQUES_META = {
   transmission: {
     id: 'transmission', nom: 'Transmettre son patrimoine',
     tagline: 'Donation, succession : organiser sereinement la transmission.',
-    duree: '15 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '15 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '🤲',
     resume: 'Les règles de succession en France et les leviers pour avantager ses proches légalement.',
     chapitres: ['Abattements sur donations', 'Assurance-vie et succession', 'Testament et SCI']
@@ -186,7 +186,7 @@ const BRIQUES_META = {
   clarification_contrats: {
     id: 'clarification_contrats', nom: 'Décrypte tes contrats',
     tagline: 'Lire et comprendre ses contrats d\'assurance-vie et PER.',
-    duree: '10 min', pack: 'Investissement & long terme', pack_color: '#a78bfa',
+    duree: '10 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
     icon: '🔍',
     resume: 'Frais, unités de compte, clause bénéficiaire : tout ce que tu n\'as jamais osé demander.',
     chapitres: ['Frais de gestion', 'Unités de compte vs fonds euros', 'Clause bénéficiaire']
@@ -839,7 +839,7 @@ function initBgCanvas(canvasId) {
       this.x += this.vx; this.y += this.vy;
       if (this.y < -10) this.reset();
       ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(139,92,246,${this.a})`; ctx.fill();
+      ctx.fillStyle = `rgba(63,99,210,${this.a})`; ctx.fill();
     }
   }
   for (let i=0; i<40; i++) { const p=new P(); p.y=Math.random()*H; particles.push(p); }

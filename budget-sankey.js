@@ -60,7 +60,7 @@
     var rgb = _hex2rgb(hex), hsl = _rgb2hsl(rgb[0], rgb[1], rgb[2]);
     /* Plage resserree autour du parent, et saturation plafonnee : sans ce
        plafond, assombrir une teinte deja saturee la rend criarde
-       (#818CF8 donnait #0c20de). Les nuances doivent se lire comme une
+       (#8FA7EC donnait #0c20de). Les nuances doivent se lire comme une
        famille. */
     var sa = Math.min(hsl[1], 0.72);
     var lo = Math.max(0.34, hsl[2] - 0.14);
@@ -104,16 +104,16 @@
     var incomeHasChildren = income.some(function (i) { return i.children; });
     var expenseHasChildren = normalOut.some(function (o) { return o.children; });
 
-    var violetP = ['#7C3AED', '#8B5CF6', '#A78BFA', '#9333EA', '#A855F7', '#C084FC', '#6D28D9'];
-    var indigoP = ['#6366F1', '#818CF8', '#4F46E5', '#4338CA', '#A5B4FC'];
+    var violetP = ['#2344AD','#2F55C8','#4C6FD8','#7390E4','#1C378E','#9DB2EE'];
+    var indigoP = ['#D9742B','#E39457','#C25F1B','#EDB48A','#A84F14'];
     var greenP = ['#16A34A', '#4ADE80', '#22C55E'];
-    var cBudget = '#8B93B8';
+    var cBudget = '#5D74B8';
     var cEp = '#22C55E';
     var cReste = isDark ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.08)';
     var cResteDot = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.32)';
-    var sep = isDark ? '#161824' : '#ffffff';
+    var sep = isDark ? '#1D1B18' : '#ffffff';
     var tc = isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
-    var pillBg = isDark ? 'rgba(28,28,46,0.97)' : '#ffffff';
+    var pillBg = isDark ? 'rgba(36,33,29,0.97)' : '#ffffff';
     var pillBd = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.10)';
     var pillTx = isDark ? 'rgba(255,255,255,0.90)' : 'rgba(0,0,0,0.80)';
     var lead = isDark ? 'rgba(255,255,255,0.30)' : 'rgba(0,0,0,0.22)';
@@ -323,8 +323,8 @@
     var isDark = /rgba\(28, ?28, ?46/.test(svgEl.innerHTML);
     var vb = (svgEl.getAttribute('viewBox') || '0 0 800 400').split(/\s+/).map(Number);
     var W = vb[2], H = vb[3];
-    var bg = isDark ? '#12121f' : '#ffffff';
-    var fg = isDark ? '#f5f5fa' : '#1a1a2e';
+    var bg = isDark ? '#171614' : '#ffffff';
+    var fg = isDark ? '#F5F5F4' : '#1C1917';
     var sub = isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)';
     var pad = 30, headerH = 56, footerH = 36, scale = 2;
     var outW = W + pad * 2, outH = H + pad * 2 + headerH + footerH;

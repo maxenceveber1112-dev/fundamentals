@@ -27,7 +27,7 @@
     var css =
       '#fund-cookie-banner{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);' +
       'z-index:99998;width:calc(100% - 2rem);max-width:560px;' +
-      'background:var(--bg-elevated,var(--surface,#1a1a2e));' +
+      'background:var(--bg-elevated,var(--surface,#1C1917));' +
       'color:var(--text,#F5F5F4);' +
       'border:1px solid var(--border-subtle,var(--border,rgba(128,128,128,0.18)));' +
       'border-radius:16px;padding:1.25rem 1.4rem;' +
@@ -37,18 +37,18 @@
       'transition:opacity .35s ease,transform .35s cubic-bezier(0.16,1,0.3,1);}' +
       '#fund-cookie-banner.fund-cookie-show{opacity:1;transform:translateX(-50%) translateY(0);}' +
       '#fund-cookie-banner .fc-title{font-size:.95rem;font-weight:700;margin:0 0 .4rem;display:flex;align-items:center;gap:.5rem;color:var(--text,#F5F5F4);}' +
-      '#fund-cookie-banner .fc-title svg{stroke:var(--accent-strong,#A78BFA);}' +
-      '#fund-cookie-banner .fc-title svg circle{fill:var(--accent-strong,#A78BFA);}' +
+      '#fund-cookie-banner .fc-title svg{stroke:var(--accent-strong,#8FA7EC);}' +
+      '#fund-cookie-banner .fc-title svg circle{fill:var(--accent-strong,#8FA7EC);}' +
       '#fund-cookie-banner .fc-text{font-size:.82rem;line-height:1.55;color:var(--text-muted,#C7C7D1);margin:0 0 1rem;}' +
-      '#fund-cookie-banner .fc-text a{color:var(--accent-strong,#A78BFA);text-decoration:underline;}' +
+      '#fund-cookie-banner .fc-text a{color:var(--accent-strong,#8FA7EC);text-decoration:underline;}' +
       '#fund-cookie-banner .fc-actions{display:flex;gap:.6rem;flex-wrap:wrap;}' +
       '#fund-cookie-banner button{font-family:inherit;font-size:.82rem;font-weight:600;' +
       'padding:.55rem 1.1rem;border-radius:9px;cursor:pointer;border:1px solid transparent;' +
       'transition:opacity .15s,background .15s,border-color .15s;}' +
-      // Le degrade portait #8B5CF6 -> #3B82F6 : du blanc dessus donne 3,68.
+      // Le degrade portait #3F63D2 -> #2F55C8 : du blanc dessus donne 3,68.
       // Un cran plus fonce sur chaque borne donne 5,17, sans changer la
       // teinte. C'est un bouton de consentement : il doit se lire.
-      '#fund-cookie-banner .fc-accept{background-image:linear-gradient(135deg,#7C3AED,#2563EB);background-color:#7C3AED;color:#fff;flex:1;min-width:140px;}' +
+      '#fund-cookie-banner .fc-accept{background-image:linear-gradient(135deg,#2F55C8,#2344AD);background-color:#2F55C8;color:#fff;flex:1;min-width:140px;}' +
       '#fund-cookie-banner .fc-accept:hover{opacity:.9;}' +
       '#fund-cookie-banner .fc-essential{background:transparent;color:var(--text-muted,#C7C7D1);border-color:var(--border-mid,var(--border,rgba(128,128,128,0.28)));}' +
       '#fund-cookie-banner .fc-essential:hover{border-color:var(--border-hover,var(--accent-strong,rgba(128,128,128,0.5)));color:var(--text,#F5F5F4);}' +
@@ -76,7 +76,7 @@
 
     banner.innerHTML =
       '<p class="fc-title">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="15.5" cy="13.5" r="1"/><circle cx="11" cy="15" r="1"/></svg>' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FA7EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="15.5" cy="13.5" r="1"/><circle cx="11" cy="15" r="1"/></svg>' +
         'On respecte tes données' +
       '</p>' +
       '<p class="fc-text">' +

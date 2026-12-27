@@ -10,8 +10,8 @@
   <meta name="robots" content="noindex, follow" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
 <script>
   (function () {
     var t = localStorage.getItem('fundamental-theme');
@@ -32,14 +32,14 @@
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
      /* consomme par nav-avatar.js */
-  --cream-grad:linear-gradient(150deg,#FFF9F0 0%,#FDF4E8 100%);
+  --cream-grad: linear-gradient(150deg,#FFF9F0 0%,#FDF4E8 100%);
   --cream-border:rgba(28,25,23,.08);
 }
 html.dark{
       /* Les jetons communs viennent de theme.css. Ceux qui etaient
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
-  --cream-grad:linear-gradient(150deg,rgba(139,92,246,.10) 0%,rgba(59,130,246,.06) 100%);
+  --cream-grad: linear-gradient(150deg,rgba(63,99,210,.10) 0%,rgba(47,85,200,.06) 100%);
   --cream-border:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,10 +66,10 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-s
   border:1px solid var(--cream-border);border-radius:1.375rem;padding:2.5rem 2.5rem 2.25rem}
 .hero-cream::after{content:'f';position:absolute;right:-.25rem;bottom:-2.5rem;
   font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:300;
-  font-size:13rem;line-height:1;color:rgba(196,181,253,.30);pointer-events:none;user-select:none}
-html.dark .hero-cream::after{color:rgba(139,92,246,.16)}
+  font-size:13rem;line-height:1;color:rgba(185,200,245,.30);pointer-events:none;user-select:none}
+html.dark .hero-cream::after{color:rgba(63,99,210,.16)}
 .hero-in{position:relative;z-index:1}
-.kick{font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+.kick{font-size:0.8125rem;font-weight:600;
   color:var(--ink-soft);margin-bottom:1rem}
 .h1{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:2.15rem;
   line-height:1.15;color:var(--text)}
@@ -130,9 +130,9 @@ html.dark .hero-cream::after{color:rgba(139,92,246,.16)}
 .nt-t b{display:block;font-family:var(--font-display);font-style:italic;font-weight:400;
   font-size:1.45rem;line-height:1.15;color:var(--text)}
 .nt-t span{display:block;font-size:.8rem;color:var(--text-muted);margin-top:.15rem}
-.nt-pr{margin-left:auto;flex:0 0 auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;
-  text-transform:uppercase;color:#fff;background:var(--accent-strong);
-  padding:.18rem .5rem;border-radius:var(--r-full);white-space:nowrap}
+.nt-pr{margin-left:auto;flex:0 0 auto;font-size:0.8125rem;font-weight:700;
+  color:#fff;background:var(--accent-strong);
+  padding:.18rem .5rem;border-radius:var(--r-btn);white-space:nowrap}
 .nt-p{font-size:.92rem;color:var(--text-secondary);line-height:1.7}
 .nt-p b{color:var(--text);font-weight:600}
 
@@ -195,8 +195,8 @@ html.dark .btn-mini.plein{color:var(--bg)}
   background:var(--cream-grad);border:1px solid var(--cream-border);padding:1.6rem 1.6rem 1.5rem}
 .boucle::after{content:'f';position:absolute;right:-.3rem;bottom:-2.2rem;
   font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:300;font-size:10rem;
-  line-height:1;color:rgba(196,181,253,.28);pointer-events:none;user-select:none}
-html.dark .boucle::after{color:rgba(139,92,246,.15)}
+  line-height:1;color:rgba(185,200,245,.28);pointer-events:none;user-select:none}
+html.dark .boucle::after{color:rgba(63,99,210,.15)}
 .boucle-in{position:relative;z-index:1}
 .boucle-t{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:1.25rem;
   line-height:1.25;color:var(--text)}
@@ -213,7 +213,7 @@ html.dark .boucle::after{color:rgba(139,92,246,.15)}
 .chk-l{font-size:.86rem;color:var(--text);line-height:1.5;margin-bottom:.7rem}
 .chk-opts{display:flex;flex-wrap:wrap;gap:.45rem}
 .chk-o{font-family:inherit;font-size:.79rem;font-weight:500;padding:.5rem .9rem;
-  border-radius:var(--r-full);border:1px solid var(--border-mid);background:transparent;
+  border-radius:var(--r-btn);border:1px solid var(--border-mid);background:transparent;
   color:var(--text-muted);cursor:pointer;transition:all var(--t)}
 .chk-o:hover:not(:disabled){border-color:var(--border-hover);color:var(--text)}
 .chk-o:disabled{cursor:default}
@@ -234,7 +234,7 @@ html.dark .boucle::after{color:rgba(139,92,246,.15)}
 .qr-l span{display:block;font-size:.74rem;color:var(--text-faint);line-height:1.45;margin-top:.15rem}
 .qr-o{display:flex;flex-wrap:wrap;gap:.4rem}
 .opt{font-family:inherit;font-size:.81rem;font-weight:500;padding:.55rem 1rem;
-  border-radius:var(--r-full);border:1px solid var(--border-mid);background:transparent;
+  border-radius:var(--r-btn);border:1px solid var(--border-mid);background:transparent;
   color:var(--ink-soft);cursor:pointer;transition:all var(--t)}
 .opt:hover{border-color:var(--border-hover);color:var(--text)}
 .opt.on{background:var(--accent-soft);border-color:var(--accent-strong);color:var(--text);font-weight:600}
@@ -256,8 +256,8 @@ html.dark .boucle::after{color:rgba(139,92,246,.15)}
              linear-gradient(var(--accent-soft), var(--accent-soft))}
 /* §1.10 — l'etiquette perd sa gelule ET sa geometrie ; blanche sur accent,
    elle serait devenue invisible sur le fond de la carte. */
-.cb-b{display:inline-block;margin-bottom:.5rem;font-size:.6rem;font-weight:700;
-  letter-spacing:.07em;text-transform:uppercase;color:var(--accent-strong)}
+.cb-b{display:inline-block;margin-bottom:.5rem;font-size:0.8125rem;font-weight:700;
+  color:var(--accent-strong)}
 .cb-n{font-size:.85rem;font-weight:600;line-height:1.3;margin-bottom:.55rem}
 .cb-l{display:flex;gap:.4rem;font-size:.75rem;color:var(--text-muted);line-height:1.45;padding:.22rem 0}
 .cb-l i{flex:0 0 auto;font-style:normal;font-weight:700}
@@ -271,8 +271,8 @@ html.dark .boucle::after{color:rgba(139,92,246,.15)}
   border-radius:var(--r-xl) var(--r-xl) 2.6rem var(--r-xl);padding:1.7rem 1.7rem}
 .reco::after{content:'f';position:absolute;right:-.4rem;bottom:-2.4rem;
   font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:11rem;line-height:1;
-  color:rgba(196,181,253,.16);pointer-events:none}
-html.dark .reco::after{color:rgba(139,92,246,.13)}
+  color:rgba(185,200,245,.16);pointer-events:none}
+html.dark .reco::after{color:rgba(63,99,210,.13)}
 .reco-in{position:relative;z-index:1}
 .reco-t{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:1.55rem;
   line-height:1.2;margin:.4rem 0 .55rem}
@@ -354,7 +354,7 @@ html.dark .reco::after{color:rgba(139,92,246,.13)}
 /* ═══ Barre + panneau ═══ */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;
   background:color-mix(in srgb,var(--bg) 88%,transparent);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  
   border-top:1px solid var(--border-subtle)}
 .sticky-in{max-width:1080px;margin:0 auto;padding:.85rem 2rem;display:flex;align-items:center;gap:1.25rem}
 .sticky-note{font-size:.8rem;color:var(--text-muted)}
@@ -366,7 +366,7 @@ html.dark .reco::after{color:rgba(139,92,246,.13)}
 .side{background:radial-gradient(120% 150% at 6% 0%, rgba(120,113,108,0.075) 0%, transparent 68%);
   border-radius:var(--r-lg) var(--r-lg) 2.2rem var(--r-lg);
   padding:1.2rem 1.25rem}
-.side-k{font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+.side-k{font-size:0.8125rem;font-weight:600;
   color:var(--text-muted);margin-bottom:.9rem}
 .side-step{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem .4rem;margin-left:-.4rem}
 /* Les etapes franchies se recliquent : ce sont des <button>, atteignables

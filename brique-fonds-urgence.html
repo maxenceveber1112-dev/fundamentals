@@ -10,8 +10,8 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
   <!-- Polices auto-hébergées (voir fonts.css). Elles venaient de Google,
        ce qui transférait l'IP de chaque visiteur vers les États-Unis à
        chaque affichage de page, avant tout consentement. -->
@@ -30,7 +30,7 @@
       /* Les jetons communs viennent de theme.css. Ceux qui etaient
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
-    --cream-grad:      linear-gradient(180deg,#F6F1E8 0%,#EFE7D8 100%);
+    --cream-grad: linear-gradient(180deg,#F6F1E8 0%,#EFE7D8 100%);
     --cream-border:    rgba(184,159,113,0.18);
 
 
@@ -42,7 +42,7 @@
 
 
     /* Compat tokens for nav-avatar.js */
-    --indigo-glow:     rgba(99,102,241,0.22);
+    --indigo-glow:     rgba(63,99,210,0.22);
 
 
     /* V3 compat tokens */
@@ -52,31 +52,31 @@
     --v3-text-secondary:#57534E;
     /* Alias du jeton de plateforme. Ces deux-la portaient une copie figee
      de --text-faint / --text-muted, restee aux anciennes valeurs : le
-     clair a #A8A29E (2,4:1) et le sombre a #71717A (4,03). Les aliaser
+     clair a #A8A29E (2,4:1) et le sombre a #78716C (4,03). Les aliaser
      evite qu'une correction du theme oublie la moitie de la plateforme. */
     --v3-text-muted:   var(--text-muted);
     --v3-text-faint:   var(--text-faint);
-    --v3-accent-strong:#5B21B6;
-    --v3-accent-soft:  rgba(196,181,253,.22);
+    --v3-accent-strong:#2344AD;
+    --v3-accent-soft:  rgba(185,200,245,.22);
     --v3-track:        #E7E5E4;
-    --v3-shadow-card:  0 1px 2px rgba(20,20,30,.04),0 4px 16px rgba(20,20,30,.04);
+    --v3-shadow-card:  0 1px 2px rgba(28,25,23,.04),0 4px 16px rgba(28,25,23,.04);
 
     /* ── ShieldStack — couleurs sémantiques boucliers ── */
     --shield-1:        #F59E0B;          /* palier 1 — orange/ambre = premier coussin */
     --shield-1-glow:   rgba(245,158,11,0.40);
-    --shield-2:        #8B5CF6;          /* palier 2 — violet accent = sécurité utile (reco) */
-    --shield-2-glow:   rgba(139,92,246,0.40);
+    --shield-2:        #3F63D2;          /* palier 2 — violet accent = sécurité utile (reco) */
+    --shield-2-glow:   rgba(63,99,210,0.40);
     --shield-3:        #10B981;          /* palier 3 — émeraude = sécurité solide */
     --shield-3-glow:   rgba(16,185,129,0.40);
     --shield-locked:   #D6D3D1;
-    --shield-target:   rgba(139,92,246,0.18);
+    --shield-target:   rgba(63,99,210,0.18);
   }
 
   html.dark {
       /* Les jetons communs viennent de theme.css. Ceux qui etaient
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
-    --cream-grad:      linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+    --cream-grad: linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
     --cream-border:    rgba(255,255,255,0.08);
 
 
@@ -87,28 +87,28 @@
 
 
     /* Compat tokens dark */
-    --indigo-glow:     rgba(99,102,241,0.22);
+    --indigo-glow:     rgba(63,99,210,0.22);
 
-    --v3-bg-elevated:  #161824;
+    --v3-bg-elevated:  #1D1B18;
     --v3-border-subtle:rgba(255,255,255,.08);
     --v3-text:         #F5F5F4;
-    --v3-text-secondary:#D4D4D8;
+    --v3-text-secondary:#D6D3D1;
     --v3-text-muted:   var(--text-muted);
     --v3-text-faint:   var(--text-faint);
-    --v3-accent-strong:#A78BFA;
-    --v3-accent-soft:  rgba(167,139,250,.14);
+    --v3-accent-strong:#8FA7EC;
+    --v3-accent-soft:  rgba(143,167,236,.14);
     --v3-track:        rgba(255,255,255,.08);
     --v3-shadow-card:  0 1px 2px rgba(0,0,0,.4),0 4px 24px rgba(0,0,0,.20);
 
     /* ── ShieldStack dark ── */
     --shield-1:        #FBBF24;
     --shield-1-glow:   rgba(251,191,36,0.45);
-    --shield-2:        #A78BFA;
-    --shield-2-glow:   rgba(167,139,250,0.50);
+    --shield-2:        #8FA7EC;
+    --shield-2-glow:   rgba(143,167,236,0.50);
     --shield-3:        #34D399;
     --shield-3-glow:   rgba(52,211,153,0.45);
     --shield-locked:   rgba(255,255,255,0.12);
-    --shield-target:   rgba(167,139,250,0.22);
+    --shield-target:   rgba(143,167,236,0.22);
   }
 
   /* ── Reset ── */
@@ -124,8 +124,8 @@
     transition:background 0.3s ease, color 0.3s ease;
   }
   html.dark body {
-    background:radial-gradient(1100px 600px at 70% -5%,#1E1B4B 0%,transparent 55%),
-               linear-gradient(180deg,#0B0B1A 0%,#050507 100%);
+    background:radial-gradient(1100px 600px at 70% -5%,#162A6B 0%,transparent 55%),
+               linear-gradient(180deg,#151412 0%,#100F0D 100%);
     background-attachment:fixed;
   }
   button { cursor:pointer; background:none; border:none; font:inherit; color:inherit; }
@@ -180,7 +180,7 @@
     font-size:15px; line-height:1;
   }
   html.dark .wordmark-icon {
-    background:linear-gradient(135deg,#8B5CF6,#3B82F6); color:#fff;
+    background:var(--accent-fill); color:#fff;
   }
   .wordmark span {
     font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--text);
@@ -197,11 +197,11 @@
     box-shadow:var(--v3-shadow-card);
     padding:1.5rem;
   }
-  html.dark .brique-progress-card { backdrop-filter:blur(12px); }
+  html.dark .brique-progress-card {  }
 
   .bpc-kicker {
-    font-size:0.6875rem; font-weight:600;
-    letter-spacing:0.14em; text-transform:uppercase;
+    font-size:0.8125rem; font-weight:600;
+     
     color:var(--v3-accent-strong);
     margin-bottom:0.625rem;
   }
@@ -308,7 +308,7 @@
     position:relative; overflow:hidden;
     transition:background 0.3s ease, border-color 0.3s ease;
   }
-  html.dark .brick-card { backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  html.dark .brick-card {   }
   .brick-card::before {
     content:''; position:absolute; top:0; left:0; right:0; height:280px;
     background:radial-gradient(ellipse 60% 40% at 50% 0%,var(--accent-soft) 0%,transparent 100%);
@@ -316,11 +316,11 @@
   }
 
   .brick-kicker {
-    font-size:0.6875rem; font-weight:600;
-    letter-spacing:0.14em; text-transform:uppercase;
+    font-size:0.8125rem; font-weight:600;
+     
     color:var(--text-muted); margin-bottom:0.875rem;
   }
-  html.dark .brick-kicker { color:#A5B4FC; }
+  html.dark .brick-kicker { color:#B9C8F5; }
 
   .brick-title {
     font-family:'Fraunces','Instrument Serif',Georgia,serif;
@@ -396,7 +396,7 @@
     color:var(--accent-strong);
     white-space:nowrap;
   }
-  html.dark .badge-source { color:#C4B5FD; }
+  html.dark .badge-source { color:#B9C8F5; }
 
   /* ── Buttons ── */
   .btn-hero-primary {
@@ -407,7 +407,7 @@
     transition:filter 0.2s ease, transform 0.12s ease;
   }
   html.dark .btn-hero-primary {
-    box-shadow:0 8px 28px -10px rgba(99,102,241,0.55), inset 0 1px 0 rgba(255,255,255,0.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
   }
   .btn-hero-primary:hover { filter:brightness(0.95); }
   html.dark .btn-hero-primary:hover { filter:brightness(1.08); }
@@ -584,7 +584,7 @@
     background:var(--accent-soft);
     border-color:var(--accent-strong);
   }
-  html.dark .palier-card.active { border-color:rgba(167,139,250,0.5); }
+  html.dark .palier-card.active { border-color:rgba(143,167,236,0.5); }
   .palier-card.atteint {
     background:var(--green-soft);
     border-color:var(--green-border);
@@ -604,7 +604,7 @@
   .palier-card-badge {
     flex-shrink:0;
     font-size:0.65rem; font-weight:700;
-    padding:0.2rem 0.5rem; border-radius:9999px;
+    padding:0.2rem 0.5rem; border-radius:var(--r-btn);
     white-space:nowrap;
   }
   .palier-card-badge.atteint-badge {
@@ -613,7 +613,7 @@
   .palier-card-badge.recommande-badge {
     background:var(--accent-soft); color:var(--accent-strong);
   }
-  html.dark .palier-card-badge.recommande-badge { color:#C4B5FD; }
+  html.dark .palier-card-badge.recommande-badge { color:#B9C8F5; }
 
   /* ══════════════════════════════════════════════════════════════
      PALIER RESULT CARD (screen 2 — big number)
@@ -630,7 +630,7 @@
   html.dark .palier-result-card {
     background:var(--surface-2);
     border-color:var(--border);
-    backdrop-filter:blur(12px);
+    
   }
   .palier-result-amount {
     font-size:clamp(2.5rem,8vw,3.5rem);
@@ -652,8 +652,8 @@
   ══════════════════════════════════════════════════════════════ */
   .raisons-block { margin:1.25rem 0; }
   .raisons-block-title {
-    font-size:0.75rem; font-weight:700;
-    letter-spacing:0.07em; text-transform:uppercase;
+    font-size:0.8125rem; font-weight:700;
+     
     color:var(--text-faint); margin-bottom:0.625rem;
   }
   .raison-item {
@@ -667,7 +667,7 @@
     background:var(--accent-strong);
     margin-top:0.45em;
   }
-  html.dark .raison-item::before { background:#A78BFA; }
+  html.dark .raison-item::before { background:#8FA7EC; }
 
   /* ══════════════════════════════════════════════════════════════
      RYTHME CARDS (screen 3)
@@ -681,14 +681,14 @@
     padding:0.35rem;
     background:var(--surface-2);
     border:1px solid var(--border-subtle);
-    border-radius:9999px;
+    border-radius:var(--r-btn);
   }
   .rythme-card {
     flex:1; min-width:0;
     padding:0.65rem 0.5rem;
     border:1px solid transparent;
     background:transparent;
-    border-radius:9999px;
+    border-radius:var(--r-btn);
     cursor:pointer;
     transition:all var(--t);
     position:relative;
@@ -724,8 +724,8 @@
   .rythme-card-badge {
     position:absolute; top:8px; right:10px;
     color:var(--accent-strong);
-    font-size:0.58rem; font-weight:700; letter-spacing:0.05em;
-    text-transform:uppercase; white-space:nowrap;
+    font-size:0.8125rem; font-weight:700; 
+     white-space:nowrap;
   }
   /* L'encre sombre servait quand l'etiquette avait un aplat accent ; sans
      lui, elle disparaissait dans la carte. L'accent convient aux deux themes. */
@@ -788,7 +788,7 @@
     background:var(--accent-soft);
     border-color:var(--accent-strong);
   }
-  html.dark .placement-card.selected { border-color:rgba(167,139,250,0.5); }
+  html.dark .placement-card.selected { border-color:rgba(143,167,236,0.5); }
   .placement-card-info { flex:1; min-width:0; }
   .placement-card-title {
     font-size:0.875rem; font-weight:600; color:var(--text);
@@ -800,7 +800,7 @@
   .placement-card-badge {
     flex-shrink:0;
     font-size:0.65rem; font-weight:700;
-    padding:0.2rem 0.5rem; border-radius:9999px;
+    padding:0.2rem 0.5rem; border-radius:var(--r-btn);
     background:var(--green-soft); color:var(--green-text); border:1px solid var(--green-border);
     white-space:nowrap;
   }
@@ -847,9 +847,9 @@
   .placement-chip.selected {
     background:var(--bg-elevated);
     border-color:var(--accent-strong);
-    box-shadow:0 4px 16px rgba(91,33,182,0.15);
+    box-shadow:none;
   }
-  html.dark .placement-chip.selected { box-shadow:0 4px 16px rgba(167,139,250,0.20); }
+  html.dark .placement-chip.selected { box-shadow:none; }
   .placement-chip-icon {
     width:42px; height:42px; margin:0 auto 0.55rem;
     display:flex; align-items:center; justify-content:center;
@@ -860,17 +860,17 @@
   .placement-chip.selected .placement-chip-icon {
     background:var(--accent-strong); color:#fff;
   }
-  html.dark .placement-chip.selected .placement-chip-icon { color:#0B0B1A; }
+  html.dark .placement-chip.selected .placement-chip-icon { color:#151412; }
   .placement-chip-name { font-size:0.84rem; font-weight:600; margin-bottom:0.2rem; color:var(--text); }
   .placement-chip-desc { font-size:0.72rem; color:var(--text-muted); line-height:1.35; }
   .placement-chip-badge {
     position:absolute; top:-8px; left:50%; transform:translateX(-50%);
     background:var(--accent-strong); color:#fff;
-    font-size:9px; font-weight:700; letter-spacing:0.05em;
-    padding:2px 8px; border-radius:9999px;
-    text-transform:uppercase; white-space:nowrap;
+    font-size:0.8125rem; font-weight:700; 
+    padding:2px 8px; border-radius:var(--r-btn);
+     white-space:nowrap;
   }
-  html.dark .placement-chip-badge { color:#0B0B1A; }
+  html.dark .placement-chip-badge { color:#151412; }
 
   .criteria-card {
     background:var(--surface-2); border-radius:var(--r-lg);
@@ -892,7 +892,7 @@
     background:var(--green); color:#fff;
     box-shadow:0 0 0 4px var(--green-soft);
   }
-  html.dark .criteria-item.ok .criteria-check { color:#0B0B1A; }
+  html.dark .criteria-item.ok .criteria-check { color:#151412; }
   .criteria-label { font-size:0.72rem; color:var(--text-secondary); font-weight:500; }
   .criteria-item.ok .criteria-label { color:var(--text); font-weight:600; }
 
@@ -940,7 +940,7 @@
   ══════════════════════════════════════════════════════════════ */
   .chip-custom {
     display:inline-flex; align-items:center; gap:0.375rem;
-    padding:0.4rem 0.875rem; border-radius:9999px;
+    padding:0.4rem 0.875rem; border-radius:var(--r-btn);
     background:var(--surface-2); border:1.5px solid var(--border);
     font-size:0.8rem; color:var(--text-muted); cursor:pointer;
     transition:all var(--t);
@@ -953,7 +953,7 @@
   ══════════════════════════════════════════════════════════════ */
   .modal-fin-overlay {
     position:fixed; inset:0; z-index:9999;
-    background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
+    background:rgba(0,0,0,0.55); 
     display:flex; align-items:center; justify-content:center; padding:1rem;
     opacity:0; transition:opacity 0.25s ease;
   }
@@ -974,7 +974,7 @@
     background:var(--accent-soft); color:var(--accent-strong);
     font-size:1.25rem; font-weight:700; margin-bottom:0.75rem;
   }
-  html.dark .modal-fin-check { color:#A78BFA; }
+  html.dark .modal-fin-check { color:#8FA7EC; }
   .modal-fin-title {
     font-family:'Fraunces',serif; font-size:1.5rem; font-weight:400;
     color:var(--text); margin:0 0 0.25rem;
@@ -1009,8 +1009,8 @@
 
   /* ── Modal next-brick routing ── */
   .modal-next-invest { margin:1rem 0 0.5rem; padding:1rem; background:var(--accent-soft); border-radius:12px; }
-  .modal-next-kicker { font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-strong); margin-bottom:0.375rem; }
-  html.dark .modal-next-kicker { color:#A78BFA; }
+  .modal-next-kicker { font-size:0.8125rem; font-weight:700;   color:var(--accent-strong); margin-bottom:0.375rem; }
+  html.dark .modal-next-kicker { color:#8FA7EC; }
   .modal-next-msg { font-size:0.8rem; color:var(--text-muted); line-height:1.55; margin:0 0 0.75rem; }
   .modal-next-cta { display:flex; align-items:center; justify-content:center; }
 
@@ -1037,11 +1037,11 @@
     border-color:var(--border);
   }
   .resume-card .resume-kicker {
-    font-size:0.7rem; font-weight:700;
-    letter-spacing:0.08em; text-transform:uppercase;
+    font-size:0.8125rem; font-weight:700;
+     
     color:var(--accent-strong); margin-bottom:0.375rem;
   }
-  html.dark .resume-card .resume-kicker { color:#A78BFA; }
+  html.dark .resume-card .resume-kicker { color:#8FA7EC; }
   .resume-card .resume-text {
     font-size:0.875rem; color:var(--text-secondary);
     margin-bottom:0.75rem;
@@ -1085,8 +1085,8 @@
     #print-bilan .pb-date { font-size:0.8rem; color:#78716C; margin-bottom:1.5rem; }
     #print-bilan .pb-section { margin-bottom:1.25rem; }
     #print-bilan .pb-section-title {
-      font-size:0.65rem; font-weight:700; letter-spacing:0.08em;
-      text-transform:uppercase; color:#A8A29E;
+      font-size:0.8125rem; font-weight:700; 
+       color:#A8A29E;
       margin-bottom:0.5rem; border-bottom:1px solid #E7E5E4; padding-bottom:0.25rem;
     }
     #print-bilan .pb-row { display:flex; justify-content:space-between; font-size:0.875rem; padding:0.2rem 0; }
@@ -1109,7 +1109,7 @@
     padding: 0;
     font-family: Inter, sans-serif;
     font-size: 0.75rem;
-    /* --accent est un APLAT (#C4B5FD en clair, un degrade en sombre) : pose
+    /* --accent est un APLAT (#B9C8F5 en clair, un degrade en sombre) : pose
        en `color`, il donnait 1,85 contre le fond blanc, et une valeur
        invalide en theme sombre. L'encre du meme violet, c'est
        --accent-strong. Le defaut echappait aux sondes parce que ce panneau
@@ -1118,7 +1118,7 @@
     font-weight: 500;
     transition: opacity 0.15s;
   }
-  html.dark .charges-detail-btn { color:#A78BFA; }
+  html.dark .charges-detail-btn { color:#8FA7EC; }
   .charges-detail-btn:hover { opacity: 0.75; }
   .charges-chevron {
     width: 14px;
@@ -1145,8 +1145,8 @@
     gap: 3px;
     margin-top: 8px;
     padding: 10px 12px;
-    background: rgba(139,92,246,0.06);
-    border: 1px solid rgba(139,92,246,0.15);
+    background: rgba(63,99,210,0.06);
+    border: 1px solid rgba(63,99,210,0.15);
     border-radius: 8px;
   }
   .charges-detail-row {
@@ -1158,7 +1158,7 @@
     color: var(--text-muted, rgba(255,255,255,0.6));
   }
   .charges-detail-row.total-row {
-    border-top: 1px solid rgba(139,92,246,0.15);
+    border-top: 1px solid rgba(63,99,210,0.15);
     margin-top: 4px;
     padding-top: 5px;
     font-weight: 600;
@@ -1168,17 +1168,17 @@
   .charges-detail-label { }
   .charges-detail-val { font-variant-numeric: tabular-nums; color: var(--text, rgba(255,255,255,0.9)); }
   html:not(.dark) .charges-detail-list {
-    background: rgba(139,92,246,0.05);
-    border-color: rgba(139,92,246,0.2);
+    background: rgba(63,99,210,0.05);
+    border-color: rgba(63,99,210,0.2);
   }
   html:not(.dark) .charges-detail-row {
-    color: rgba(26,26,46,0.6);
+    color: rgba(28,25,23,0.6);
   }
   html:not(.dark) .charges-detail-row.total-row {
-    color: #1a1a2e;
+    color: #1C1917;
   }
   html:not(.dark) .charges-detail-val {
-    color: rgba(26,26,46,0.9);
+    color: rgba(28,25,23,0.9);
   }
 
   /* Card budget manquant — style DA hero-cream */
@@ -1193,8 +1193,8 @@
     transition: background 0.3s ease, border-color 0.3s ease;
   }
   html.dark .budget-missing-card {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    
+    
   }
   .bmc-watermark {
     position: absolute;
@@ -1206,17 +1206,17 @@
     pointer-events: none;
   }
   .bmc-kicker {
-    font-size: 0.6875rem;
+    font-size:0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    
+    
     color: var(--ink-soft);
     margin-bottom: 1.125rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  html.dark .bmc-kicker { color: #A5B4FC; }
+  html.dark .bmc-kicker { color: #B9C8F5; }
   .bmc-title {
     font-family: 'Fraunces', 'Instrument Serif', Georgia, serif;
     font-size: clamp(1.5rem, 3.5vw, 2rem);
@@ -1256,7 +1256,7 @@
     transition: filter 0.2s ease, transform 0.12s ease;
   }
   html.dark .bmc-btn-primary {
-    box-shadow: 0 8px 28px -10px rgba(99,102,241,0.55), inset 0 1px 0 rgba(255,255,255,0.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
   }
   .bmc-btn-primary:hover { filter: brightness(0.95); }
   html.dark .bmc-btn-primary:hover { filter: brightness(1.08); }
@@ -1310,11 +1310,11 @@
   html.dark {
     --graph-grid:         rgba(255,255,255,0.05);
     --graph-axis:         rgba(255,255,255,0.30);
-    --graph-curve-active: #C4B5FD;
+    --graph-curve-active: #B9C8F5;
     --graph-curve-ghost:  rgba(255,255,255,0.16);
     --graph-target:       rgba(255,255,255,0.45);
-    --graph-marker:       #C4B5FD;
-    --graph-marker-ring:  #161824;
+    --graph-marker:       #B9C8F5;
+    --graph-marker-ring:  #1D1B18;
     --graph-intersect:    #F5F5F4;
     --graph-today:        rgba(255,255,255,0.18);
   }
@@ -1324,9 +1324,9 @@
   .projection-svg .axis-label  { fill: var(--graph-axis); font-size:9px; font-weight:500; letter-spacing:0.02em; }
   .projection-svg .axis-base   { stroke: var(--graph-axis); stroke-width:1; opacity:0.4; }
   .projection-svg .target-line { stroke: var(--graph-target); stroke-width:1; stroke-dasharray:3 4; }
-  .projection-svg .target-label{ fill: var(--graph-target); font-size:9px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+  .projection-svg .target-label{ fill: var(--graph-target); font-size:0.8125rem; font-weight:600;   }
   .projection-svg .today-line  { stroke: var(--graph-today); stroke-width:1; stroke-dasharray:1.5 3; }
-  .projection-svg .today-label { fill: var(--graph-axis); font-size:8px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; }
+  .projection-svg .today-label { fill: var(--graph-axis); font-size:0.8125rem; font-weight:500;   }
   .projection-svg .curve-ghost {
     fill:none; stroke: var(--graph-curve-ghost);
     stroke-width:1.5; stroke-linecap:round;
@@ -1352,7 +1352,7 @@
      il garde une identite, mais en zone. Le lavis s'eteint avant le bord,
      donc plus aucun trait a aligner, et le coin bas-droit s'ouvre (§1.9). */
   .shield-header {
-    background: radial-gradient(120% 150% at 6% 0%,
+    background:radial-gradient(120% 150% at 6% 0%,
                 color-mix(in srgb, var(--accent-strong) 10%, transparent) 0%,
                 transparent 68%);
     border-radius: var(--r-xl) var(--r-xl) 2.2rem var(--r-xl);
@@ -1389,7 +1389,7 @@
   }
   .shield-header-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #8B5CF6 0%, #6366F1 50%, #3B82F6 100%);
+    background:var(--accent-strong);
     border-radius: 999px;
     transition: width 0.8s cubic-bezier(.16,1,.3,1);
     width: 0%;
@@ -1521,7 +1521,7 @@
     justify-content: center;
     margin: 1.5rem 0 1.25rem;
     padding: 1.25rem 0.5rem;
-    background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 80%);
+    background:linear-gradient(135deg, var(--accent-soft) 0%, transparent 80%);
     border-radius: var(--r-lg);
     position: relative;
   }
@@ -1544,8 +1544,7 @@
   .shield-pick.picked {
     border-color: transparent;
     border-radius: var(--r-md) var(--r-md) 1.6rem var(--r-md);
-    background:
-      radial-gradient(120% 155% at 6% 0%, var(--accent-soft) 0%, transparent 70%),
+    background:radial-gradient(120% 155% at 6% 0%, var(--accent-soft) 0%, transparent 70%),
       radial-gradient(90% 130% at 96% 96%, var(--accent-soft) 0%, transparent 60%),
       linear-gradient(var(--accent-soft), var(--accent-soft));
   }
@@ -1575,7 +1574,7 @@
   }
   /* Sur le lavis d accent de la tuile choisie, l accent lui-meme tombe a
      4,12 en sombre : le mot passe au cran plus clair de la meme famille. */
-  html.dark .shield-pick.picked .reco-pill { color: #C4B5FD; }
+  html.dark .shield-pick.picked .reco-pill { color: #B9C8F5; }
   .shield-pick-amount {
     font-family: 'Fraunces', serif;
     font-size: 1.125rem;
@@ -1615,7 +1614,7 @@
   ════════════════════════════════════════════════════════════════ */
   /* Un bandeau porte un message : sa teinte suffit a le signaler. */
   .ctx-narrative {
-    background: radial-gradient(120% 150% at 6% 0%,
+    background:radial-gradient(120% 150% at 6% 0%,
                 color-mix(in srgb, var(--accent-strong) 12%, transparent) 0%,
                 transparent 70%);
     border-radius: var(--r-md) var(--r-md) 1.6rem var(--r-md);
@@ -1640,7 +1639,7 @@
     font-size: 12px;
     font-weight: 700;
   }
-  html.dark .ctx-narrative-icon { color: #0B0B1A; }
+  html.dark .ctx-narrative-icon { color: #151412; }
   .ctx-narrative strong { font-weight: 600; }
 
   </style>
@@ -2934,7 +2933,7 @@ function buildScreen2() {
     document.getElementById('atteint-actions').innerHTML =
       '<div style="display:flex;flex-direction:column;gap:0.625rem;margin-top:0.75rem;">' +
         '<button onclick="validerDepuisPalierUtile()" class="btn-hero-primary" style="width:100%;">Valider et retourner au dashboard →</button>' +
-        '<button onclick="document.getElementById(\"btn-choisir-rythme\").click();" style="background:none;border:1px solid var(--border-subtle);border-radius:9999px;padding:0.6rem 1rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer;font-family:inherit;">Viser le palier solide (' + formatEuro(calcResult.palierSecuriteSolide) + ')</button>' +
+        '<button onclick="document.getElementById(\"btn-choisir-rythme\").click();" style="background:none;border:1px solid var(--border-subtle);border-radius:var(--r-btn);padding:0.6rem 1rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer;font-family:inherit;">Viser le palier solide (' + formatEuro(calcResult.palierSecuriteSolide) + ')</button>' +
       '</div>';
     // Désactiver le CTA principal "Choisir mon rythme" pour ne pas confondre
     var btnRythme2 = document.getElementById('btn-choisir-rythme');

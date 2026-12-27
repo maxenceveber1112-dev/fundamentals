@@ -37,8 +37,8 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
   <!-- Polices auto-hébergées (voir fonts.css). Elles venaient de Google,
        ce qui transférait l'IP de chaque visiteur vers les États-Unis à
        chaque affichage de page, avant tout consentement. -->
@@ -50,7 +50,7 @@
     body { margin:0; min-height:100dvh; background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
 
     .sb-wrap { max-width:1280px; margin:0 auto; padding:2.25rem 1.5rem 4rem; position:relative; z-index:1; }
-    .sb-kicker { font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-strong); }
+    .sb-kicker { font-size:0.8125rem; font-weight:700;   color:var(--accent-strong); }
     .sb-title { font-family:'Fraunces',Georgia,serif; font-weight:400; font-style:italic; font-size:2.15rem; line-height:1.1; margin:0.5rem 0 0.5rem; }
     .sb-sub { font-size:0.92rem; color:var(--text-muted); line-height:1.55; margin:0 0 1.5rem; max-width:56ch; }
 
@@ -89,13 +89,13 @@
     .sb-dit-opt.actif::before { opacity:0; }
     .sb-dit-opt::after {
       content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px;
-      border-radius:2px; background:#7C3AED;
+      border-radius:2px; background:#2F55C8;
       transform:scaleX(0); transform-origin:left;
       transition:transform .3s cubic-bezier(0.34,1.4,0.64,1);
     }
     .sb-dit-opt:hover::before { border-bottom-color:var(--accent-strong); }
     .sb-dit-opt.actif::after { transform:scaleX(1); }
-    .sb-dit-opt:focus-visible { outline:2px solid #7C3AED; outline-offset:3px; border-radius:3px; }
+    .sb-dit-opt:focus-visible { outline:2px solid #2F55C8; outline-offset:3px; border-radius:3px; }
 
     .sb-dit-glyphe { width:15px; height:11px; flex-shrink:0; overflow:visible; }
     .g-lab { fill:currentColor; opacity:0.32; }
@@ -103,10 +103,10 @@
     .g-poi { fill:currentColor; opacity:0.4; }
     /* Le glyphe du mode choisi joue son geste : les champs se remplissent,
        les blocs se recalent. */
-    .sb-dit-opt.actif .g-box { fill:#7C3AED; stroke:#7C3AED; opacity:1;
+    .sb-dit-opt.actif .g-box { fill:#2F55C8; stroke:#2F55C8; opacity:1;
       animation:gRemplir .4s cubic-bezier(0.16,1,0.3,1) both; }
     .sb-dit-opt.actif .g-box:nth-of-type(4) { animation-delay:.08s; }
-    .sb-dit-opt.actif .g-blk { stroke:#7C3AED; opacity:1; }
+    .sb-dit-opt.actif .g-blk { stroke:#2F55C8; opacity:1; }
     .sb-dit-opt.actif .g-blk.a { animation:gGlisseA .42s cubic-bezier(0.16,1,0.3,1) both; }
     .sb-dit-opt.actif .g-blk.b { animation:gGlisseB .42s .06s cubic-bezier(0.16,1,0.3,1) both; }
     .sb-dit-opt.actif .g-poi, .sb-dit-opt.actif .g-lab { opacity:0.55; }
@@ -140,7 +140,7 @@
       /* background-color opaque SOUS le dégradé : le contenu ne doit pas
          transparaître au défilement (le dégradé seul est semi-transparent) */
       .sb-right > .sb-banner { min-width:0; background-color:var(--bg);
-        box-shadow:0 6px 16px rgba(20,20,30,0.10); }
+        box-shadow:0 6px 16px rgba(28,25,23,0.10); }
       html.dark .sb-right > .sb-banner { box-shadow:0 6px 18px rgba(0,0,0,0.55); }
       .sb-right > .sb-panel { order:1; min-width:0; }
     }
@@ -157,16 +157,14 @@
       display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
       gap:0.5rem 1.5rem; padding:1.15rem 1.5rem 1.25rem; margin-bottom:1.1rem;
       border-radius:1.25rem 1.25rem 2.75rem 1.25rem;
-      background:
-        radial-gradient(115% 165% at 8% 25%, var(--accent-soft) 0%, transparent 62%),
+      background:radial-gradient(115% 165% at 8% 25%, var(--accent-soft) 0%, transparent 62%),
         radial-gradient(90% 140% at 96% 96%, color-mix(in srgb, var(--accent-soft) 55%, transparent) 0%, transparent 58%);
     }
     html.dark .sb-banner {
-      background:
-        radial-gradient(115% 165% at 8% 25%, rgba(167,139,250,0.16) 0%, transparent 62%),
-        radial-gradient(90% 140% at 96% 96%, rgba(167,139,250,0.09) 0%, transparent 58%);
+      background:radial-gradient(115% 165% at 8% 25%, rgba(143,167,236,0.16) 0%, transparent 62%),
+        radial-gradient(90% 140% at 96% 96%, rgba(143,167,236,0.09) 0%, transparent 58%);
     }
-    .sb-banner-label { font-size:0.68rem; font-weight:600; color:var(--ink-soft); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.1rem; }
+    .sb-banner-label { font-size:0.8125rem; font-weight:600; color:var(--ink-soft);   margin-bottom:0.1rem; }
     .sb-banner-value { font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:2.5rem; line-height:1.02; color:var(--text); }
     .sb-banner-value .unit { font-size:1.1rem; font-weight:500; color:var(--ink-soft); font-family:'Inter',sans-serif; }
     .sb-banner-meta { text-align:right; font-size:0.85rem; color:var(--ink-soft); line-height:1.55; }
@@ -177,7 +175,7 @@
     html.dark .sb-alert { color:#F87171; }
     @media(max-width:560px){ .sb-banner-meta { text-align:left; } }
 
-    .sb-panel { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:1.25rem; padding:1.4rem; box-shadow:0 1px 3px rgba(20,20,30,0.04), 0 10px 30px rgba(20,20,30,0.05); }
+    .sb-panel { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:1.25rem; padding:1.4rem; box-shadow:0 1px 3px rgba(28,25,23,0.04), 0 10px 30px rgba(28,25,23,0.05); }
     html.dark .sb-panel { box-shadow:0 10px 30px rgba(0,0,0,0.35); }
     .sb-mode { display:none; }
     .sb-mode.active { display:block; }
@@ -204,8 +202,8 @@
        que le fond de la section porte deja. */
     .sb-section-head {
       display:flex; align-items:center; gap:0.55rem;
-      font-size:0.72rem; font-weight:700; letter-spacing:0.06em;
-      text-transform:uppercase; color:var(--ink-soft); margin-bottom:0.75rem;
+      font-size:0.8125rem; font-weight:700; 
+       color:var(--ink-soft); margin-bottom:0.75rem;
     }
     /* Plus de marqueur devant le titre : c'est le sous-total qui porte la
        couleur. Elle designe alors une donnee, pas un ornement — un chiffre
@@ -250,7 +248,7 @@
     .sb-del:hover { color:var(--red); border-color:var(--red); }
     .sb-add { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; width:100%; margin-top:0.3rem; font-size:0.78rem; font-weight:600; color:var(--accent-strong); background:none; border:1px dashed var(--border-mid); border-radius:0.6rem; padding:0.5rem 0.9rem; cursor:pointer; transition:background .15s, border-color .15s; }
     .sb-add:hover { background:var(--surface); border-color:var(--accent-strong); }
-    html.dark .sb-add { color:#A78BFA; }
+    html.dark .sb-add { color:#8FA7EC; }
 
     /* Libre : blocs catégories colorés */
     /* Les categories recoivent le meme geste que les sections : pas de
@@ -271,7 +269,7 @@
       transition:border-color .25s; }
     .sb-drag { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:16px; align-self:stretch; color:var(--text-faint); cursor:grab; touch-action:none; }
     .sb-drag:hover { color:var(--text-muted); }
-    .sb-cat.sb-dragging, .sb-row.sb-dragging { opacity:0.92; box-shadow:0 8px 22px rgba(20,20,30,0.16); border-radius:0.6rem; position:relative; z-index:6; background:var(--bg-elevated); cursor:grabbing; }
+    .sb-cat.sb-dragging, .sb-row.sb-dragging { opacity:0.92; box-shadow:0 8px 22px rgba(28,25,23,0.16); border-radius:0.6rem; position:relative; z-index:6; background:var(--bg-elevated); cursor:grabbing; }
     html.dark .sb-cat.sb-dragging, html.dark .sb-row.sb-dragging { box-shadow:0 10px 26px rgba(0,0,0,0.55); }
     body.sb-dragging-active { cursor:grabbing; }
     body.sb-dragging-active, body.sb-dragging-active * { user-select:none; -webkit-user-select:none; }
@@ -288,15 +286,15 @@
     .sb-table-tete::-webkit-details-marker { display:none; }
     .sb-table-tete:hover { color:var(--text); }
     .sb-table[open] .sb-table-tete { color:var(--text); }
-    .sb-table-tete:focus-visible { outline:2px solid #7C3AED; outline-offset:3px; }
+    .sb-table-tete:focus-visible { outline:2px solid #2F55C8; outline-offset:3px; }
     .sb-table-chev { width:13px; height:13px; transition:transform .25s cubic-bezier(0.34,1.4,0.64,1); }
     .sb-table[open] .sb-table-chev { transform:rotate(90deg); }
     .sb-table-corps { margin-top:0.6rem; animation:sbTableOuvre .28s var(--ease-out,cubic-bezier(0.16,1,0.3,1)) both; }
     @keyframes sbTableOuvre { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
     .sb-tbl { width:100%; border-collapse:collapse; font-size:0.79rem; }
     .sb-tbl caption {
-      text-align:left; font-size:0.67rem; font-weight:700; letter-spacing:0.09em;
-      text-transform:uppercase; color:var(--ink-soft);
+      text-align:left; font-size:0.8125rem; font-weight:700; 
+       color:var(--ink-soft);
       padding:0.55rem 0 0.3rem;
     }
     .sb-tbl th, .sb-tbl td { padding:0.3rem 0.2rem; text-align:left; }
@@ -310,7 +308,7 @@
     @media (prefers-reduced-motion:reduce) { .sb-table-chev { transition:none; } .sb-table-corps { animation:none; } }
 
     .sb-result-head { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem; }
-    .sb-result-title { font-size:0.75rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-muted); }
+    .sb-result-title { font-size:0.8125rem; font-weight:700;   color:var(--text-muted); }
     .sb-dl-btn { display:inline-flex; align-items:center; gap:0.375rem; font-size:0.78rem; font-weight:600; color:var(--text-secondary); background:transparent; border:1px solid var(--border-subtle); border-radius:9999px; padding:0.4rem 0.85rem; cursor:pointer; transition:all .15s; }
     .sb-dl-btn:hover { color:var(--text); border-color:var(--border-mid); background:rgba(0,0,0,0.03); }
     html.dark .sb-dl-btn:hover { background:rgba(255,255,255,0.06); }

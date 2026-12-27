@@ -10,8 +10,8 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
 
   <!-- ── Bootstrap theme (synchrone, avant render, évite le flash) ── -->
   <script>
@@ -39,7 +39,7 @@
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
       --bg-glass:        rgba(255,255,255,0.70);
-      --cream-grad:      linear-gradient(180deg, #F6F1E8 0%, #EFE7D8 100%);
+      --cream-grad: linear-gradient(180deg, #F6F1E8 0%, #EFE7D8 100%);
       --cream-border:    rgba(184,159,113,0.18);
       --font-ornement:   'Instrument Serif','Fraunces',Georgia,serif;
 
@@ -50,7 +50,7 @@
 
       --dot-survie:      #BB3A6B;
       --dot-construction:#96690D;
-      --dot-invest:      #1F5FA6;
+      --dot-invest:      #2344AD;
 
 
 
@@ -59,7 +59,7 @@
 
     html.dark {
       --bg-glass:        rgba(255,255,255,0.04);
-      --cream-grad:      linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      --cream-grad: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
       --cream-border:    rgba(255,255,255,0.08);
 
 
@@ -69,7 +69,7 @@
 
       --dot-survie:      #E06591;
       --dot-construction:#C08A1E;
-      --dot-invest:      #4E8BD6;
+      --dot-invest:      #6F8FE3;
 
 
 
@@ -88,8 +88,8 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
     html.dark body {
-      background: radial-gradient(1100px 600px at 70% -5%, #1E1B4B 0%, transparent 55%),
-                  linear-gradient(180deg, #0B0B1A 0%, #050507 100%);
+      background:radial-gradient(1100px 600px at 70% -5%, #162A6B 0%, transparent 55%),
+                  linear-gradient(180deg, #151412 0%, #100F0D 100%);
       background-attachment: fixed;
     }
     button { cursor:pointer; background:none; border:none; font:inherit; color:inherit; }
@@ -112,8 +112,8 @@
       position:sticky; top:0; z-index:100;
       height:64px;
       background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      
+      
       border-bottom: 1px solid var(--nav-border);
       display:flex; align-items:center; justify-content:space-between;
       padding: 0 2.5rem;
@@ -155,8 +155,8 @@
       transition: background 0.3s ease, border-color 0.3s ease;
     }
     html.dark .hero-cream {
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      
+      
     }
     /* Glyphe décoratif discret */
     .hero-cream::after {
@@ -165,7 +165,7 @@
       font-style: italic; font-weight: 300;
       position: absolute; right: -0.25rem; bottom: -1.5rem;
       font-size: 14rem; line-height: 1;
-      color: var(--hero-glyph, rgba(196,181,253,0.18));
+      color: var(--hero-glyph, rgba(185,200,245,0.18));
       pointer-events: none; select: none;
       user-select: none;
     }
@@ -207,7 +207,7 @@
       margin-bottom:0.4rem;
     }
     .hero-progress-pct { color:var(--accent-strong); font-weight:600; }
-    html.dark .hero-progress-pct { color:#A78BFA; }
+    html.dark .hero-progress-pct { color:#8FA7EC; }
     .f-track {
       height:2px; background:var(--track); border-radius:9999px; overflow:hidden;
       transition: background 0.3s ease;
@@ -217,8 +217,8 @@
       transition: width 0.9s var(--ease-out);
     }
     .f-fill.stripe {
-      background:repeating-linear-gradient(90deg, #8B5CF6 0, #8B5CF6 8px, #60A5FA 8px, #60A5FA 16px);
-      background-size:200% 100%; animation:stripe 1.5s linear infinite;
+      background:var(--accent-strong);
+      background-size:200% 100%; 
     }
 
     /* CTAs hero */
@@ -235,7 +235,7 @@
       transition: filter 0.2s ease, transform 0.12s ease;
     }
     html.dark .btn-hero-primary {
-      box-shadow:0 8px 28px -10px rgba(99,102,241,0.55), inset 0 1px 0 rgba(255,255,255,0.18);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
     }
     .btn-hero-primary:hover { filter:brightness(0.95); }
     html.dark .btn-hero-primary:hover { filter:brightness(1.08); }
@@ -326,7 +326,7 @@
     }
     html.dark .bq-card {
       background:var(--surface);
-      backdrop-filter:blur(12px);
+      
     }
     .bq-card.clickable:hover {
       border-color:var(--border-mid);
@@ -337,8 +337,8 @@
       background:rgba(255,255,255,0.06);
       border-color:rgba(255,255,255,0.12);
     }
-    .bq-card.active-card { border-color:rgba(196,181,253,0.45); }
-    html.dark .bq-card.active-card { border-color:rgba(167,139,250,0.4); }
+    .bq-card.active-card { border-color:rgba(185,200,245,0.45); }
+    html.dark .bq-card.active-card { border-color:rgba(143,167,236,0.4); }
     .bq-card.done-card { opacity:0.55; }
     .bq-card.soon-card { opacity:0.35; pointer-events:none; filter:grayscale(0.4); }
 
@@ -361,12 +361,12 @@
       color:var(--text);
       border-radius:0.6rem 0.6rem 2rem 0.6rem;
       background:radial-gradient(95% 115% at 12% -6%,
-        rgba(91,33,182,0.26) 0%, rgba(91,33,182,0.05) 52%, transparent 78%);
+        rgba(35,68,173,0.26) 0%, rgba(35,68,173,0.05) 52%, transparent 78%);
       transition:background .25s;
     }
     html.dark .bq-icon {
       background:radial-gradient(95% 115% at 12% -6%,
-        rgba(167,139,250,0.30) 0%, rgba(167,139,250,0.07) 52%, transparent 78%);
+        rgba(143,167,236,0.30) 0%, rgba(143,167,236,0.07) 52%, transparent 78%);
     }
     /* La brique en cours monte d'un cran — pic plus fort, assise plate
        tres legere — et son coin bas-droit SE REDRESSE : elle s'ancre la ou
@@ -375,16 +375,14 @@
        seraient egaux et on retomberait sur le carre arrondi uniforme. */
     .bq-card.active-card .bq-icon {
       border-radius:0.6rem 0.6rem 0.9rem 0.6rem;
-      background:
-        radial-gradient(95% 115% at 12% -6%,
-          rgba(91,33,182,0.36) 0%, rgba(91,33,182,0.07) 54%, transparent 80%),
-        linear-gradient(rgba(91,33,182,0.045), rgba(91,33,182,0.045));
+      background:radial-gradient(95% 115% at 12% -6%,
+          rgba(35,68,173,0.36) 0%, rgba(35,68,173,0.07) 54%, transparent 80%),
+        linear-gradient(rgba(35,68,173,0.045), rgba(35,68,173,0.045));
     }
     html.dark .bq-card.active-card .bq-icon {
-      background:
-        radial-gradient(95% 115% at 12% -6%,
-          rgba(167,139,250,0.40) 0%, rgba(167,139,250,0.09) 54%, transparent 80%),
-        linear-gradient(rgba(167,139,250,0.06), rgba(167,139,250,0.06));
+      background:radial-gradient(95% 115% at 12% -6%,
+          rgba(143,167,236,0.40) 0%, rgba(143,167,236,0.09) 54%, transparent 80%),
+        linear-gradient(rgba(143,167,236,0.06), rgba(143,167,236,0.06));
     }
     /* Le SVG partagé porte stroke="currentColor" : la couleur vient
        donc de .bq-icon, sans règle supplémentaire. */
@@ -420,7 +418,7 @@
       transition:width 0.6s ease;
     }
     .bq-pct { font-size:0.6875rem; color:var(--accent-strong); font-weight:600; flex-shrink:0; }
-    html.dark .bq-pct { color:#A78BFA; }
+    html.dark .bq-pct { color:#8FA7EC; }
     .bq-dash { font-size:0.6875rem; color:var(--text-faint); flex-shrink:0; }
 
     /* Compat legacy (non utilisé mais évite erreur) */
@@ -460,8 +458,8 @@
     }
     .ens-tete { display:flex; align-items:center; gap:0.4rem; margin-bottom:0.3rem; }
     .ens-type {
-      font-size:0.625rem; font-weight:700; letter-spacing:0.08em;
-      text-transform:uppercase; color:var(--ens-teinte,var(--accent-strong));
+      font-size:0.8125rem; font-weight:700; 
+       color:var(--ens-teinte,var(--accent-strong));
     }
     .ens-source { font-size:0.625rem; color:var(--text-muted); margin-left:auto; }
     .ens-titre { font-size:0.875rem; font-weight:600; color:var(--text); margin-bottom:0.2rem; }
@@ -475,7 +473,7 @@
       background:none; border:none; font-family:inherit; cursor:pointer;
       font-size:0.75rem; font-weight:600; color:var(--accent-strong); text-align:left;
     }
-    html.dark .mb-ens-tete { color:#C4B5FD; }
+    html.dark .mb-ens-tete { color:#B9C8F5; }
     .mb-ens-chevron { flex:0 0 auto; transition:transform var(--t) var(--ease-out); }
     .mb-ens.ouvert .mb-ens-chevron { transform:rotate(180deg); }
     /* Aperçu replié : une pastille par enseignement, à sa teinte de registre.
@@ -524,8 +522,8 @@
       width:2px; border-radius:2px; background:var(--ens-teinte,var(--accent-strong));
     }
     .mb-ens-registre {
-      font-size:0.5875rem; font-weight:700; letter-spacing:0.08em;
-      text-transform:uppercase; color:var(--ens-teinte,var(--accent-strong));
+      font-size:0.8125rem; font-weight:700; 
+       color:var(--ens-teinte,var(--accent-strong));
     }
     .mb-ens-titre { font-size:0.78rem; font-weight:600; color:var(--text); margin-top:0.1rem; }
     .mb-ens-texte { font-size:0.72rem; color:var(--text-muted); line-height:1.55; margin-top:0.15rem; }
@@ -535,23 +533,23 @@
       border:1px solid rgba(28,25,23,0.08);
       border-radius:1rem;
       padding:1.875rem 2rem;
-      box-shadow:0 1px 3px rgba(20,20,30,0.04), 0 4px 16px rgba(20,20,30,0.04);
+      box-shadow:0 1px 3px rgba(28,25,23,0.04), 0 4px 16px rgba(28,25,23,0.04);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
     html.dark .insight-card {
       background:rgba(255,255,255,0.04);
       border-color:rgba(255,255,255,0.07);
-      backdrop-filter:blur(12px);
-      -webkit-backdrop-filter:blur(12px);
+      
+      
     }
 
     .insight-kicker {
-      font-size:0.6875rem; font-weight:600;
-      letter-spacing:0.14em; text-transform:uppercase;
-      color:#5B21B6;
+      font-size:0.8125rem; font-weight:600;
+       
+      color:#2344AD;
       margin-bottom:1rem;
     }
-    html.dark .insight-kicker { color:#A78BFA; }
+    html.dark .insight-kicker { color:#8FA7EC; }
 
     /* Texte principal serif italic — corps romain, chiffres/durées en italic */
     .insight-figure {
@@ -574,12 +572,12 @@
     }
     .insight-link {
       font-size:0.8125rem; font-weight:500;
-      color:#5B21B6;
+      color:#2344AD;
       display:inline-flex; align-items:center; gap:0.3rem;
       transition:opacity var(--t);
       text-decoration:none;
     }
-    html.dark .insight-link { color:#A78BFA; }
+    html.dark .insight-link { color:#8FA7EC; }
     .insight-link:hover { opacity:0.7; }
 
     /* ══════════════════════════════════════════════════════════════
@@ -624,9 +622,9 @@
     }
     /* Rien a ouvrir ici : le curseur ne doit pas promettre une action. */
     .sim-card--off { cursor: default; }
-    .sim-card:hover { box-shadow: 0 4px 16px rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); }
+    .sim-card:hover { box-shadow:none; border-color: rgba(63,99,210,0.3); }
     html.dark .sim-card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
-    html.dark .sim-card:hover { border-color: rgba(139,92,246,0.4); }
+    html.dark .sim-card:hover { border-color: rgba(63,99,210,0.4); }
 
     .sim-card-header {
       display: flex;
@@ -682,7 +680,7 @@
       gap: 0.35rem;
       font-size: 0.8125rem;
       font-weight: 600;
-      /* Jeton, pas une valeur en dur : #8b5cf6 est la teinte du theme
+      /* Jeton, pas une valeur en dur : #3F63D2 est la teinte du theme
          clair et tombait a 3,49 sur le fond sombre. */
       color: var(--accent-strong);
       text-decoration: none;
@@ -709,7 +707,7 @@
       padding: 1.375rem;
       transition: box-shadow 0.15s;
     }
-    .pv-card:hover { box-shadow: 0 4px 16px rgba(99,102,241,0.08); }
+    .pv-card:hover { box-shadow:none; }
     html.dark .pv-card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
     .pv-card-name {
       font-family: var(--font-display);
@@ -773,7 +771,7 @@
 
     /* ── ADD ENGAGEMENT MODAL ── */
     .modal-overlay {
-      position:fixed; inset:0; background:rgba(0,0,0,0.45); backdrop-filter:blur(4px);
+      position:fixed; inset:0; background:rgba(0,0,0,0.45); 
       z-index:200; display:flex; align-items:center; justify-content:center; padding:1rem;
       opacity:0; pointer-events:none; transition:opacity 0.2s;
     }
@@ -786,7 +784,7 @@
       transform:translateY(20px); transition:transform 0.3s var(--ease-out);
       box-shadow:var(--shadow-hover);
     }
-    html.dark .modal { background:#161824; }
+    html.dark .modal { background:#1D1B18; }
     /* Avis : brouillon anonyme non repris */
     .draft-note { display:flex; align-items:flex-start; gap:0.75rem;
       padding:0.9rem 1.1rem; margin-bottom:1.25rem;
@@ -844,17 +842,17 @@
       border: 1px solid var(--border-subtle, rgba(28,25,23,0.07));
       border-radius: 14px;
       padding: 1rem 1.125rem;
-      box-shadow: var(--shadow-card);
+      box-shadow:var(--shadow-card);
       display: flex; flex-direction: column; gap: 0.5rem;
       transition: box-shadow 0.15s;
     }
-    .mb-card:hover { box-shadow: 0 2px 8px rgba(20,20,30,0.08), 0 8px 24px rgba(20,20,30,0.06); }
+    .mb-card:hover { box-shadow:0 2px 8px rgba(28,25,23,0.08), 0 8px 24px rgba(28,25,23,0.06); }
     .mb-card-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-    .mb-card-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+    .mb-card-title { font-size:0.8125rem; font-weight: 700;   color: var(--text-muted); }
     /* §1.10 — le statut redevient un mot en petites capitales sourdes.
        Il qualifie le chiffre juste en dessous ; pas besoin d'un fond. */
-    .mb-card-status { font-size: 0.66rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em;
+    .mb-card-status { font-size:0.8125rem; font-weight: 700;
+       
       color: var(--text-muted); }
 
     .mb-card-value { font-family: var(--font-display); font-size: 1.375rem; font-weight: 400; color: var(--text); line-height: 1.1; }
@@ -886,7 +884,7 @@
       /* Zone de touche : le texte garde sa taille, la cible grandit. */
       display:inline-flex; align-items:center; min-height:40px;
     }
-    html.dark .mb-card-cta { color: #A78BFA; }
+    html.dark .mb-card-cta { color: #8FA7EC; }
     .mb-card-cta:hover { opacity: 0.8; }
 
     .mb-card-animate {
@@ -917,13 +915,13 @@
     /* ═══ PANNEAUX VERRE DEPOLI ═══ */
     main{position:relative;z-index:1;}
     /* Panneaux principaux en verre depoli (mode clair aussi) */
-    html:not(.dark) .hero-cream{background:linear-gradient(160deg,rgba(246,241,232,.80),rgba(239,231,216,.66))!important;-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);border-color:rgba(255,255,255,.6)!important;}
-    html:not(.dark) .insight-card{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-color:rgba(255,255,255,.7)!important;}
-    html:not(.dark) .bq-card{background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);}
-    html:not(.dark) .mb-card{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);}
+    html:not(.dark) .hero-cream{background:var(--creme) !important;border-color:rgba(255,255,255,.6)!important;}
+    html:not(.dark) .insight-card{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.7)!important;}
+    html:not(.dark) .bq-card{background:rgba(255,255,255,.52)!important;}
+    html:not(.dark) .mb-card{background:rgba(255,255,255,.55)!important;}
     /* Renforce le verre existant cote sombre */
-    html.dark .hero-cream{background:rgba(22,22,42,.34)!important;border-color:rgba(255,255,255,.09)!important;-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);}
-    html.dark .insight-card{background:rgba(22,22,42,.34)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
+    html.dark .hero-cream{background:rgba(29,27,24,.34)!important;border-color:rgba(255,255,255,.09)!important;}
+    html.dark .insight-card{background:rgba(29,27,24,.34)!important;}
   
     /* ══════════════════════════════════════════════════════════════
        LE RAIL — en-tetes de section
@@ -947,7 +945,7 @@
       --pilule-fond:   transparent;
       --pilule-pad:    0;
       --pilule-pad-outils: 0 0.15rem;
-      --pilule-ombre:  none;
+      --pilule-ombre:none;
       --pilule-flou:   none;
 
       position:sticky; top:var(--rail-haut, 0px); z-index:6;
@@ -968,24 +966,24 @@
       --pilule-fond:  var(--pilule-teinte);
       --pilule-pad:   0.4rem 0.95rem;
       --pilule-pad-outils: 0 0.7rem;
-      --pilule-ombre: 0 2px 12px -6px rgba(0,0,0,0.22);
+      --pilule-ombre:0 2px 12px -6px rgba(0,0,0,0.22);
       --pilule-flou:  blur(12px);
     }
 
     /* La teinte de la pastille doit rester lisible par-dessus des cartes qui
        defilent : semi-opaque plus flou, pas un fond plein. */
     :root { --pilule-teinte: rgba(250,248,245,0.82); }
-    html.dark { --pilule-teinte: rgba(11,11,26,0.78); }
+    html.dark { --pilule-teinte: rgba(21,20,18,0.78); }
 
     .section-titre-bloc {
       display:flex; align-items:baseline; gap:0.6rem; min-width:0;
       background:var(--pilule-fond);
       padding:var(--pilule-pad);
       margin:calc(-1 * 0.4rem) 0 calc(-1 * 0.4rem) calc(-1 * 0.95rem);
-      border-radius:9999px;
+      border-radius:var(--r-btn);
       box-shadow:var(--pilule-ombre);
-      -webkit-backdrop-filter:var(--pilule-flou);
-      backdrop-filter:var(--pilule-flou);
+      
+      
       transition:background 0.22s var(--ease-out), padding 0.22s var(--ease-out),
                  box-shadow 0.22s var(--ease-out), margin 0.22s var(--ease-out);
     }
@@ -1003,7 +1001,7 @@
       transform:translateX(var(--rail-decale));
       transition:opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out);
     }
-    html.dark .section-chiffre { color:#C4B5FD; }
+    html.dark .section-chiffre { color:#B9C8F5; }
     .chiffre-fond { color:var(--text-faint); }
 
     /* Le complement s'escamote au collage : c'est ce qui rend le bandeau
@@ -1036,18 +1034,18 @@
       background:var(--pilule-fond);
       padding:var(--pilule-pad-outils);
       margin-right:calc(-1 * 0.7rem);
-      border-radius:9999px;
+      border-radius:var(--r-btn);
       box-shadow:var(--pilule-ombre);
-      -webkit-backdrop-filter:var(--pilule-flou);
-      backdrop-filter:var(--pilule-flou);
+      
+      
       transition:background 0.22s var(--ease-out), padding 0.22s var(--ease-out),
                  box-shadow 0.22s var(--ease-out), margin 0.22s var(--ease-out);
     }
 
     /* Une seule etiquette de groupe, la ou il y en avait trois. */
     .groupe-label {
-      font-size:0.6875rem; font-weight:600; letter-spacing:0.1em;
-      text-transform:uppercase; color:var(--text-faint);
+      font-size:0.8125rem; font-weight:600; 
+       color:var(--text-faint);
       margin:1.4rem 0 0.75rem;
     }
     .groupe-label-pilote { display:flex; align-items:center; gap:0.75rem; }
@@ -1772,7 +1770,7 @@
     conseil:    { mot: 'Conseil',    teinte: 'var(--accent-strong)' },
     info:       { mot: 'Repère',     teinte: 'var(--text-muted)' },
     chiffre:    { mot: 'Chiffre',    teinte: 'var(--accent-strong)' },
-    projection: { mot: 'Projection', teinte: '#6366F1' },
+    projection: { mot: 'Projection', teinte: '#3F63D2' },
     objectif:   { mot: 'Objectif',   teinte: 'var(--green)' }
   };
 

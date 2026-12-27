@@ -68,11 +68,11 @@
   font-weight: 400;
   font-size: clamp(190px, 30vw, 320px);
   line-height: 1;
-  color: rgba(139, 147, 184, .13);
+  color: rgba(93, 116, 184, .13);
   pointer-events: none;
   user-select: none;
 }
-html.dark .ec::after { color: rgba(143, 140, 212, .15); }
+html.dark .ec::after { color: rgba(143, 167, 236, .15); }
 
 /* Le carré de marque, identique au wordmark de la navigation.
    Invisible au départ : il n'apparaît que si l'attente dure. Sous le
@@ -84,7 +84,7 @@ html.dark .ec::after { color: rgba(143, 140, 212, .15); }
   width: 54px;
   height: 54px;
   border-radius: 15px;
-  background: var(--accent-strong, #5B21B6);
+  background: var(--accent-strong, #2344AD);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -106,8 +106,8 @@ html.dark .ec::after { color: rgba(143, 140, 212, .15); }
    assez vite pour qu'on y lise une mesure du temps restant — qu'on ne
    connaît pas. */
 @keyframes ecRespire {
-  0%, 100% { transform: scale(1);     box-shadow: 0 6px 20px rgba(91, 33, 182, .20); }
-  50%      { transform: scale(1.055); box-shadow: 0 11px 32px rgba(91, 33, 182, .32); }
+  0%, 100% { transform: scale(1);     box-shadow: 0 6px 20px rgba(35, 68, 173, .20); }
+  50%      { transform: scale(1.055); box-shadow: 0 11px 32px rgba(35, 68, 173, .32); }
 }
 
 .ec-mot {
@@ -141,11 +141,11 @@ html.dark .ec::after { color: rgba(143, 140, 212, .15); }
   padding: 0.6rem 1.05rem;
   border-radius: 0.7rem;
   cursor: pointer;
-  border: 1px solid var(--accent-strong, #5B21B6);
-  background: var(--accent-strong, #5B21B6);
+  border: 1px solid var(--accent-strong, #2344AD);
+  background: var(--accent-strong, #2344AD);
 
   /* L'encre est le FOND DE PAGE, pas du blanc en dur. --accent-strong
-     change de clarté avec le thème (#5B21B6 en clair, #A78BFA en
+     change de clarté avec le thème (#2344AD en clair, #8FA7EC en
      sombre) : du blanc fixe donnait 2,72 de contraste en sombre, sous
      le seuil. --bg est toujours l'opposé de l'accent en clarté, donc
      l'encre reste lisible dans les deux thèmes. */
@@ -154,7 +154,7 @@ html.dark .ec::after { color: rgba(143, 140, 212, .15); }
 .ec-btn.ec-btn-2 {
   background: transparent;
   color: var(--text, #1C1917);
-  border-color: var(--border-mid, rgba(20, 20, 30, .16));
+  border-color: var(--border-mid, rgba(28, 25, 23, .16));
 }
 
 /* Qui a désactivé les animations obtient un écran fixe : la marque est

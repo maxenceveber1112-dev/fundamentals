@@ -93,7 +93,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 0.68rem; font-weight: 800; color: #fff;
       flex-shrink: 0; letter-spacing: 0;
-      box-shadow: 0 0 0 2px rgba(99,102,241,0.3), 0 2px 6px rgba(99,102,241,0.25);
+      box-shadow: 0 0 0 2px rgba(63,99,210,0.3), 0 2px 6px rgba(63,99,210,0.25);
     }
 
     /* Email : visible seulement sur dashboard */
@@ -191,7 +191,7 @@
     .nav-dd-groupe {
       padding: 0.45rem 0.75rem 0.2rem;
       font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-faint);
+       color: var(--text-faint);
     }
 
     /* Le rouge au repos, pas seulement au survol : une action irreversible
@@ -215,7 +215,7 @@
        sur toutes les pages et ne peut pas supposer le motif popup local. */
     .nav-wipe-overlay {
       position: fixed; inset: 0; z-index: 9999;
-      background: rgba(15,15,26,0.55); backdrop-filter: blur(2px);
+      background: rgba(21,20,18,0.55); 
       display: none; align-items: center; justify-content: center; padding: 1.25rem;
     }
     .nav-wipe-overlay.open { display: flex; }

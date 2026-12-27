@@ -10,8 +10,8 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
   <!-- Polices auto-hébergées (voir fonts.css). Elles venaient de Google,
        ce qui transférait l'IP de chaque visiteur vers les États-Unis à
        chaque affichage de page, avant tout consentement. -->
@@ -34,24 +34,24 @@
   --v3-text-secondary: #57534E;
   /* Alias du jeton de plateforme. Ces deux-la portaient une copie figee
      de --text-faint / --text-muted, restee aux anciennes valeurs : le
-     clair a #A8A29E (2,4:1) et le sombre a #71717A (4,03). Les aliaser
+     clair a #A8A29E (2,4:1) et le sombre a #78716C (4,03). Les aliaser
      evite qu'une correction du theme oublie la moitie de la plateforme. */
   --v3-text-muted: var(--text-muted);
   --v3-text-faint: var(--text-faint);
-  --v3-accent-strong: #5B21B6;
-  --v3-accent-soft: rgba(196,181,253,.22);
+  --v3-accent-strong: #2344AD;
+  --v3-accent-soft: rgba(185,200,245,.22);
   --v3-track: #E7E5E4;
-  --v3-shadow-card: 0 1px 2px rgba(20,20,30,.04), 0 4px 16px rgba(20,20,30,.04);
+  --v3-shadow-card: 0 1px 2px rgba(28,25,23,.04), 0 4px 16px rgba(28,25,23,.04);
 }
 html.dark {
-  --v3-bg-elevated: #161824;
+  --v3-bg-elevated: #1D1B18;
   --v3-border-subtle: rgba(255,255,255,.08);
   --v3-text: #F5F5F4;
-  --v3-text-secondary: #D4D4D8;
+  --v3-text-secondary: #D6D3D1;
   --v3-text-muted: var(--text-muted);
   --v3-text-faint: var(--text-faint);
-  --v3-accent-strong: #A78BFA;
-  --v3-accent-soft: rgba(167,139,250,.14);
+  --v3-accent-strong: #8FA7EC;
+  --v3-accent-soft: rgba(143,167,236,.14);
   --v3-track: rgba(255,255,255,.08);
   --v3-shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 4px 24px rgba(0,0,0,.20);
 }
@@ -82,15 +82,15 @@ html.dark {
   border: 1px solid var(--v3-border-subtle);
   border-radius: 18px;
   padding: 1.5rem;
-  box-shadow: var(--v3-shadow-card);
+  box-shadow:var(--v3-shadow-card);
 }
 html.dark .brique-progress-card {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  
+  
 }
 .bpc-kicker {
-  font-size: 10px; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase;
+  font-size:0.8125rem; font-weight: 600;
+   
   color: var(--v3-text-faint); margin-bottom: 0.875rem;
 }
 .bpc-title {
@@ -174,7 +174,7 @@ html.dark .brique-progress-card {
       /* Les jetons communs viennent de theme.css. Ceux qui etaient
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
-      --indigo-dim:rgba(99,102,241,0.14);--indigo-glow:rgba(99,102,241,0.22);
+      --indigo-dim:rgba(63,99,210,0.14);--indigo-glow:rgba(63,99,210,0.22);
       --red:#f87171;
     }
 
@@ -188,7 +188,7 @@ html.dark .brique-progress-card {
     #bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.18;}
 
     /* ── Nav ── */
-    nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
+    nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
     .logo{display:flex;align-items:center;gap:0.5rem;font-weight:800;font-size:1rem;background:linear-gradient(135deg,var(--violet),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
     .nav-right{display:flex;align-items:center;gap:1rem;}
     .nav-link{font-size:0.8rem;color:var(--text-muted);text-decoration:none;padding:0.35rem 0.75rem;border-radius:var(--r-full);border:1px solid var(--border);transition:color var(--t),border-color var(--t);}
@@ -206,7 +206,7 @@ html.dark .brique-progress-card {
 
     /* ── Card surface ── */
     .brick-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;position:relative;overflow:hidden;}
-    .brick-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(99,102,241,0.06),transparent 70%);pointer-events:none;}
+    .brick-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(63,99,210,0.06),transparent 70%);pointer-events:none;}
 
     /* ── Titles ── */
     /* Aligne sur les autres briques : Fraunces italique, couleur de theme.
@@ -225,7 +225,7 @@ html.dark .brique-progress-card {
     .badge-gratuit{background:var(--green-dim);color:var(--green-text);border:1px solid var(--green-border);}
     .strategy-vide{padding:1.125rem;border:1px dashed var(--border);border-radius:var(--r-lg);
       font-size:0.85rem;color:var(--text-muted);line-height:1.6;text-align:center;}
-    .reassurance{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.875rem;border-radius:var(--r-full);background:var(--green-soft);border:1px solid var(--green-border);font-size:0.78rem;color:var(--green-text);margin-bottom:1.25rem;}
+    .reassurance{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.875rem;border-radius:var(--r-btn);background:var(--green-soft);border:1px solid var(--green-border);font-size:0.78rem;color:var(--green-text);margin-bottom:1.25rem;}
 
     /* ── Input fields ── */
     .field-group{margin-bottom:1.25rem;}
@@ -247,8 +247,8 @@ html.dark .brique-progress-card {
     .input-euro-sign{position:absolute;right:0.875rem;top:50%;transform:translateY(-50%);font-size:0.9rem;color:var(--text-muted);pointer-events:none;}
 
     /* ── Buttons ── */
-    .btn-primary{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:1rem;border-radius:var(--r-full);background:var(--accent-fill);font-size:0.95rem;font-weight:700;color:var(--accent-pill-text);border:none;box-shadow:0 0 28px rgba(99,102,241,0.35),0 4px 16px rgba(0,0,0,0.4);transition:box-shadow var(--t),transform 0.12s var(--ease-spring);margin-top:1.5rem;}
-    .btn-primary:hover{box-shadow:0 0 40px rgba(99,102,241,0.5),0 6px 20px rgba(0,0,0,0.5);}
+    .btn-primary{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:1rem;border-radius:var(--r-full);background:var(--accent-fill);font-size:0.95rem;font-weight:700;color:var(--accent-pill-text);border:none;box-shadow:0 4px 16px rgba(0,0,0,0.4);transition:box-shadow var(--t),transform 0.12s var(--ease-spring);margin-top:1.5rem;}
+    .btn-primary:hover{box-shadow:0 6px 20px rgba(0,0,0,0.5);}
     .btn-primary:active{transform:scale(0.98);}
     .btn-primary:disabled{opacity:0.4;cursor:not-allowed;box-shadow:none;}
     .btn-secondary{display:flex;align-items:center;justify-content:center;gap:0.4rem;width:100%;padding:0.75rem;font-size:0.82rem;color:var(--text-faint);text-decoration:underline;text-underline-offset:3px;transition:color var(--t);margin-top:0.5rem;}
@@ -278,7 +278,7 @@ html.dark .brique-progress-card {
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
 
     /* ── Info banner ── */
-    .info-banner{padding:0.875rem 1rem;background:var(--indigo-dim);border:1px solid rgba(99,102,241,0.25);border-radius:var(--r-md);font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;}
+    .info-banner{padding:0.875rem 1rem;background:var(--indigo-dim);border:1px solid rgba(63,99,210,0.25);border-radius:var(--r-md);font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;}
     .info-banner strong{color:var(--violet);}
 
     /* ── Stats blocks (screen 2) ── */
@@ -288,12 +288,12 @@ html.dark .brique-progress-card {
     /* ── Timeline ── */
 
     /* ── Strategy cards (screen 3) ── */
-    .strategy-badge{flex-shrink:0;font-size:0.68rem;font-weight:700;padding:0.25rem 0.625rem;border-radius:var(--r-full);text-transform:uppercase;letter-spacing:0.06em;}
+    .strategy-badge{flex-shrink:0;font-size:0.8125rem;font-weight:700;padding:0.25rem 0.625rem;border-radius:var(--r-btn);}
     /* --orange et --violet sont des APLATS : poses en `color` sur leur
        propre aplat, ils donnaient 2,32 et 3,88. Les jumeaux -text sont les
        encres, et ils basculent avec le theme. */
     .badge-rapide{background:var(--orange-dim);border:1px solid var(--orange-border);color:var(--orange-text);}
-    .badge-durable{background:var(--indigo-dim);border:1px solid rgba(99,102,241,0.3);color:var(--accent-strong);}
+    .badge-durable{background:var(--indigo-dim);border:1px solid rgba(63,99,210,0.3);color:var(--accent-strong);}
 
     /* ── Pedagogy cards (screen 4) ── */
 
@@ -340,7 +340,7 @@ html.dark .brique-progress-card {
     .exit-next{margin-top:0.75rem;padding:0.875rem 1.25rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);display:flex;align-items:center;gap:0.75rem;cursor:pointer;transition:border-color var(--t),background var(--t);width:100%;text-align:left;}
     .exit-next:hover{border-color:var(--border-hover);background:var(--surface-3);}
     .exit-next-text{flex:1;}
-    .exit-next-label{font-size:0.7rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;}
+    .exit-next-label{font-size:0.8125rem;color:var(--text-faint);font-weight:700;}
     .exit-next-name{font-size:0.9rem;font-weight:600;color:var(--text);}
 
     /* ── Nudge/tip ── */
@@ -349,7 +349,7 @@ html.dark .brique-progress-card {
     .skip-msg{display:none;font-size:0.82rem;color:var(--text-muted);text-align:center;padding:0.75rem 1rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);margin-top:0.5rem;line-height:1.5;animation:fadeSlideUp 0.25s var(--ease-out) both;}
 
     /* ── Profile variant tag ── */
-    .profile-variant{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.875rem;border-radius:var(--r-full);background:var(--indigo-dim);border:1px solid rgba(99,102,241,0.2);font-size:0.78rem;color:var(--violet);margin-bottom:1.25rem;font-style:italic;}
+    .profile-variant{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.875rem;border-radius:var(--r-btn);background:var(--indigo-dim);border:1px solid rgba(63,99,210,0.2);font-size:0.78rem;color:var(--violet);margin-bottom:1.25rem;font-style:italic;}
 
     @keyframes popIn{from{transform:scale(0.4);opacity:0;}to{transform:scale(1);opacity:1);}}
     @keyframes countUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
@@ -380,24 +380,24 @@ html.dark .brique-progress-card {
       position:relative;overflow:hidden;
       transition:background 0.3s ease,border-color 0.3s ease;
     }
-    html.dark .hero-cream{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
+    html.dark .hero-cream{}
     .hero-cream::after{
       content:'f';
       font-family:'Instrument Serif',Georgia,serif;
       font-style:italic;font-weight:300;
       position:absolute;right:-0.25rem;bottom:-1.5rem;
       font-size:14rem;line-height:1;
-      color:rgba(196,181,253,0.18);
+      color:rgba(185,200,245,0.18);
       pointer-events:none;user-select:none;
     }
     .hero-cream > *{position:relative;z-index:1;}
     .hero-kicker{
-      font-size:0.6875rem;font-weight:600;
-      letter-spacing:0.14em;text-transform:uppercase;
+      font-size:0.8125rem;font-weight:600;
+      
       color:var(--ink-soft);margin-bottom:1.125rem;
       display:flex;align-items:center;gap:0.5rem;
     }
-    html.dark .hero-kicker{color:#A5B4FC;}
+    html.dark .hero-kicker{color:#B9C8F5;}
     .hero-kicker .dot-cat{
       width:6px;height:6px;border-radius:50%;
       background:#f87171;flex-shrink:0;
@@ -424,11 +424,11 @@ html.dark .brique-progress-card {
        exactement le meme creme partout.
        Le bloc est apres theme.css, sinon il serait ecrase. */
     :root{
-      --cream-grad:linear-gradient(180deg,#F6F1E8 0%,#EFE7D8 100%);
+      --cream-grad: linear-gradient(180deg,#F6F1E8 0%,#EFE7D8 100%);
       --cream-border:rgba(184,159,113,0.18);
     }
     html.dark{
-      --cream-grad:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+      --cream-grad: linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
       --cream-border:rgba(255,255,255,0.08);
     }
     /* Les segments de la barre du mois. Le credit conso n'est pas vert :
@@ -508,8 +508,8 @@ html.dark .brique-progress-card {
         color-mix(in srgb, var(--indigo) 13%, transparent) 0%, transparent 70%);
     }
     .encours-label{
-      font-size:0.72rem;font-weight:600;letter-spacing:0.1em;
-      text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;
+      font-size:0.8125rem;font-weight:600;
+      color:var(--text-muted);margin-bottom:0.5rem;
     }
     .encours-val{
       font-family:var(--font-display,Georgia,serif);
@@ -537,7 +537,7 @@ html.dark .brique-progress-card {
       display:flex;flex-wrap:wrap;gap:0.375rem;
     }
     .accum-opt{
-      padding:0.4rem 0.75rem;border-radius:var(--r-full);
+      padding:0.4rem 0.75rem;border-radius:var(--r-btn);
       border:1px solid var(--border);background:transparent;
       font-size:0.74rem;font-weight:500;color:var(--text-muted);
       cursor:pointer;transition:color 160ms,border-color 160ms,background 160ms;
@@ -654,8 +654,8 @@ html.dark .brique-progress-card {
         color-mix(in srgb, var(--text) 6%, transparent) 0%, transparent 68%);
     }
     .fin-titre{
-      font-size:0.7rem;font-weight:600;letter-spacing:0.1em;
-      text-transform:uppercase;color:var(--text-muted);margin-bottom:0.875rem;
+      font-size:0.8125rem;font-weight:600;
+      color:var(--text-muted);margin-bottom:0.875rem;
     }
     .fin-item{
       display:grid;grid-template-columns:8px minmax(0,1fr) 1.1fr auto;
@@ -692,8 +692,7 @@ html.dark .brique-progress-card {
     .axe{
       padding:1.375rem;margin-bottom:1rem;
       border:1px solid var(--border);border-radius:var(--r-xl);
-      background:
-        radial-gradient(130% 150% at 90% 0%, var(--indigo-dim) 0%, transparent 58%),
+      background:radial-gradient(130% 150% at 90% 0%, var(--indigo-dim) 0%, transparent 58%),
         var(--surface-2);
     }
     .axe-tete{
@@ -702,8 +701,8 @@ html.dark .brique-progress-card {
     }
     /* Sur le lavis lavande du panneau, --text-muted tombe a 4,29 : les
        quatre textes qui s'y posent prennent l'encre du cran au-dessus. */
-    .axe-titre{font-size:0.72rem;font-weight:600;letter-spacing:0.09em;
-      text-transform:uppercase;color:var(--text-secondary);}
+    .axe-titre{font-size:0.8125rem;font-weight:600;
+      color:var(--text-secondary);}
     /* Le resultat vit ici, a cote du montant actuel : il n'a plus son
        propre bloc sous les options. */
     .axe-chiffres{display:flex;align-items:baseline;gap:0.5rem;}
@@ -1254,9 +1253,9 @@ suivreSaisie(BRICK_ID, function () {
 
 /* ── Type config (colors + labels) ── */
 const TYPE_CONFIG = {
-  'fractione': { label: 'Paiement 3x/4x',  color: '#818cf8' },
-  'carte':     { label: 'Carte magasin',    color: '#c084fc' },
-  'mini':      { label: 'Mini crédit',      color: '#60a5fa' },
+  'fractione': { label: 'Paiement 3x/4x',  color: '#8FA7EC' },
+  'carte':     { label: 'Carte magasin',    color: '#D9742B' },
+  'mini':      { label: 'Mini crédit',      color: '#17785A' },
   'conso':     { label: 'Crédit conso',     color: '#a8a29e', lourd: true },
 };
 
@@ -1500,7 +1499,7 @@ function validateMonthsField(card, value) {
 }
 
 function getColorForType(type) {
-  return TYPE_CONFIG[type] ? TYPE_CONFIG[type].color : '#818cf8';
+  return TYPE_CONFIG[type] ? TYPE_CONFIG[type].color : '#8FA7EC';
 }
 
 function checkSpecialState() {

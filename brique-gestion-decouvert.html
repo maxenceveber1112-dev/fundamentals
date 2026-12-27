@@ -10,8 +10,8 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
   <script>
     // Brique desactivee : on renvoie au tableau de bord, qui la presente
     // deja comme « Bientot » dans le catalogue. Pas de boite de dialogue
@@ -40,24 +40,24 @@
   --v3-text-secondary: #57534E;
   /* Alias du jeton de plateforme. Ces deux-la portaient une copie figee
      de --text-faint / --text-muted, restee aux anciennes valeurs : le
-     clair a #A8A29E (2,4:1) et le sombre a #71717A (4,03). Les aliaser
+     clair a #A8A29E (2,4:1) et le sombre a #78716C (4,03). Les aliaser
      evite qu'une correction du theme oublie la moitie de la plateforme. */
   --v3-text-muted: var(--text-muted);
   --v3-text-faint: var(--text-faint);
-  --v3-accent-strong: #5B21B6;
-  --v3-accent-soft: rgba(196,181,253,.22);
+  --v3-accent-strong: #2344AD;
+  --v3-accent-soft: rgba(185,200,245,.22);
   --v3-track: #E7E5E4;
-  --v3-shadow-card: 0 1px 2px rgba(20,20,30,.04), 0 4px 16px rgba(20,20,30,.04);
+  --v3-shadow-card: 0 1px 2px rgba(28,25,23,.04), 0 4px 16px rgba(28,25,23,.04);
 }
 html.dark {
-  --v3-bg-elevated: #161824;
+  --v3-bg-elevated: #1D1B18;
   --v3-border-subtle: rgba(255,255,255,.08);
   --v3-text: #F5F5F4;
-  --v3-text-secondary: #D4D4D8;
+  --v3-text-secondary: #D6D3D1;
   --v3-text-muted: var(--text-muted);
   --v3-text-faint: var(--text-faint);
-  --v3-accent-strong: #A78BFA;
-  --v3-accent-soft: rgba(167,139,250,.14);
+  --v3-accent-strong: #8FA7EC;
+  --v3-accent-soft: rgba(143,167,236,.14);
   --v3-track: rgba(255,255,255,.08);
   --v3-shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 4px 24px rgba(0,0,0,.20);
 }
@@ -88,15 +88,15 @@ html.dark {
   border: 1px solid var(--v3-border-subtle);
   border-radius: 18px;
   padding: 1.5rem;
-  box-shadow: var(--v3-shadow-card);
+  box-shadow:var(--v3-shadow-card);
 }
 html.dark .brique-progress-card {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  
+  
 }
 .bpc-kicker {
-  font-size: 10px; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase;
+  font-size:0.8125rem; font-weight: 600;
+   
   color: var(--v3-text-faint); margin-bottom: 0.875rem;
 }
 .bpc-title {
@@ -179,7 +179,7 @@ html.dark .brique-progress-card {
       /* Les jetons communs viennent de theme.css. Ceux qui etaient
          redeclares ici etaient sans effet : theme.css est charge apres
          et les ecrasait tous (verifie sur la page rendue). */
-      --indigo-dim:rgba(99,102,241,0.14);--indigo-glow:rgba(99,102,241,0.22);
+      --indigo-dim:rgba(63,99,210,0.14);--indigo-glow:rgba(63,99,210,0.22);
       --red:#f87171;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -192,7 +192,7 @@ html.dark .brique-progress-card {
     #bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.18;}
 
     /* NAV */
-    nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
+    nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
     .logo{display:flex;align-items:center;gap:0.5rem;font-weight:800;font-size:1rem;background:linear-gradient(135deg,var(--violet),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
     .nav-right{display:flex;align-items:center;gap:1rem;}
     .nav-link{font-size:0.8rem;color:var(--text-muted);text-decoration:none;padding:0.35rem 0.75rem;border-radius:var(--r-full);border:1px solid var(--border);transition:color var(--t),border-color var(--t);}
@@ -205,7 +205,7 @@ html.dark .brique-progress-card {
     .brick-progress{display:flex;gap:0.35rem;margin-bottom:2rem;}
     .bp-dot{flex:1;height:4px;border-radius:var(--r-full);background:var(--surface-3);transition:background 0.3s var(--ease-out);}
     .bp-dot.done{background:linear-gradient(90deg,var(--indigo),var(--purple));}
-    .bp-dot.active{background:var(--violet);box-shadow:0 0 8px rgba(129,140,248,0.4);}
+    .bp-dot.active{background:var(--violet);box-shadow:none;}
 
     /* SCREEN */
 
@@ -218,7 +218,7 @@ html.dark .brique-progress-card {
 
     /* CARD */
     .brick-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:2rem;position:relative;overflow:hidden;}
-    .brick-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(99,102,241,0.06),transparent 70%);pointer-events:none;}
+    .brick-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(63,99,210,0.06),transparent 70%);pointer-events:none;}
 
     /* TITLES */
     /* Blanc herite du temps ou la plateforme etait sombre : invisible en clair. */
@@ -226,7 +226,7 @@ html.dark .brique-progress-card {
     .brick-subtitle{font-size:0.9rem;color:var(--ink-soft);margin-bottom:1.5rem;line-height:1.5;}
 
     /* REASSURANCE */
-    .reassurance{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.875rem;border-radius:var(--r-full);background:var(--green-dim);border:1px solid var(--green-border);font-size:0.78rem;color:var(--green-text);margin-bottom:1.25rem;}
+    .reassurance{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 0.875rem;border-radius:var(--r-btn);background:var(--green-dim);border:1px solid var(--green-border);font-size:0.78rem;color:var(--green-text);margin-bottom:1.25rem;}
 
     /* FIELDS */
     .field-group{margin-bottom:1.25rem;}
@@ -242,16 +242,16 @@ html.dark .brique-progress-card {
 
     /* CHIPS */
     .chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
-    .chip{padding:0.5rem 1rem;border-radius:var(--r-full);background:var(--surface-2);border:1.5px solid var(--border);font-size:0.85rem;color:var(--text-muted);cursor:pointer;transition:all var(--t);}
+    .chip{padding:0.5rem 1rem;border-radius:var(--r-btn);background:var(--surface-2);border:1.5px solid var(--border);font-size:0.85rem;color:var(--text-muted);cursor:pointer;transition:all var(--t);}
     .chip:hover{border-color:var(--border-hover);color:var(--text);}
-    .chip.selected{background:var(--indigo-dim);border-color:rgba(99,102,241,0.4);color:#a5b4fc;font-weight:600;}
+    .chip.selected{background:var(--indigo-dim);border-color:rgba(63,99,210,0.4);color:#B9C8F5;font-weight:600;}
 
     /* BUTTONS */
     .btn-primary{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:1rem;border-radius:var(--r-full);/* Le bouton porte du blanc : ses deux bornes doivent tenir dans les deux
        themes. --indigo vire au clair en sombre et faisait tomber le blanc
        a 2,98 ; les bornes sont fixees. */
-    background:linear-gradient(135deg,#4F46E5,#6D28D9);font-size:0.95rem;font-weight:700;color:#fff;border:none;box-shadow:0 0 28px rgba(99,102,241,0.35),0 4px 16px rgba(0,0,0,0.4);transition:box-shadow var(--t),transform 0.12s var(--ease-spring);margin-top:1.5rem;}
-    .btn-primary:hover{box-shadow:0 0 40px rgba(99,102,241,0.5),0 6px 20px rgba(0,0,0,0.5);}
+    background:var(--accent-fill);font-size:0.95rem;font-weight:700;color:#fff;border:none;box-shadow:0 4px 16px rgba(0,0,0,0.4);transition:box-shadow var(--t),transform 0.12s var(--ease-spring);margin-top:1.5rem;}
+    .btn-primary:hover{box-shadow:0 6px 20px rgba(0,0,0,0.5);}
     .btn-primary:active{transform:scale(0.98);}
     .btn-primary:disabled{opacity:0.4;cursor:not-allowed;box-shadow:none;}
     .btn-secondary{display:flex;align-items:center;justify-content:center;gap:0.4rem;width:100%;padding:0.75rem;font-size:0.82rem;color:var(--text-faint);text-decoration:underline;text-underline-offset:3px;transition:color var(--t);margin-top:0.5rem;}
@@ -260,8 +260,8 @@ html.dark .brique-progress-card {
     /* SLIDER */
     .range-wrap{position:relative;margin:0.75rem 0;}
     .range-wrap input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:var(--surface-3);border-radius:var(--r-full);outline:none;}
-    .range-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:linear-gradient(135deg,var(--indigo),var(--purple));border-radius:50%;cursor:pointer;box-shadow:0 0 10px rgba(99,102,241,0.4);}
-    .range-wrap input[type=range]::-moz-range-thumb{width:20px;height:20px;background:linear-gradient(135deg,var(--indigo),var(--purple));border-radius:50%;cursor:pointer;border:none;box-shadow:0 0 10px rgba(99,102,241,0.4);}
+    .range-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:linear-gradient(135deg,var(--indigo),var(--purple));border-radius:50%;cursor:pointer;box-shadow:none;}
+    .range-wrap input[type=range]::-moz-range-thumb{width:20px;height:20px;background:linear-gradient(135deg,var(--indigo),var(--purple));border-radius:50%;cursor:pointer;border:none;box-shadow:none;}
     .range-labels{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-faint);margin-top:0.25rem;}
     .range-value{text-align:center;font-size:1.2rem;font-weight:800;color:var(--violet);margin-top:0.5rem;}
 
@@ -295,7 +295,7 @@ html.dark .brique-progress-card {
     .cost-block.annual{background:none;border-bottom-color:var(--indigo);}
     .cost-label{font-size:0.85rem;color:var(--text-muted);}
     .cost-value{font-size:1.1rem;font-weight:800;color:#fff;}
-    .cost-block.annual .cost-value{font-size:1.4rem;color:#a5b4fc;}
+    .cost-block.annual .cost-value{font-size:1.4rem;color:#B9C8F5;}
     /* Il portait DEJA un filet a gauche : la boite autour ne faisait que
        repeter ce que le trait disait. */
     .mental-box{padding:0.75rem 0 0.75rem 1.1rem;background:none;border:none;border-left:3px solid var(--violet);border-radius:0;font-size:0.875rem;color:var(--text-secondary);font-style:italic;margin-top:0.75rem;}
@@ -304,14 +304,14 @@ html.dark .brique-progress-card {
     .traj-cards{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:1.25rem 0;}
     .traj-card{padding:1.25rem;border:2px solid var(--border);border-radius:var(--r-lg);cursor:pointer;transition:all var(--t);position:relative;}
     .traj-card:hover{border-color:var(--border-hover);background:var(--surface-2);}
-    .traj-card.selected{border-color:rgba(99,102,241,0.5);background:var(--indigo-dim);}
+    .traj-card.selected{border-color:rgba(63,99,210,0.5);background:var(--indigo-dim);}
     /* Blanc pur sur fond clair : 1,00. Herite du temps ou la plateforme
        etait sombre, et invisible depuis. */
     .traj-card-title{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:0.35rem;}
     .traj-card-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.45;}
     .traj-timeline{font-size:0.8rem;font-weight:700;color:var(--violet);margin-top:0.625rem;display:none;}
     .traj-card.selected .traj-timeline{display:block;}
-    .traj-badge{position:absolute;top:-8px;right:10px;padding:0.2rem 0.6rem;border-radius:var(--r-full);background:linear-gradient(135deg,var(--green),#16a34a);font-size:0.68rem;font-weight:700;color:#fff;display:none;}
+    .traj-badge{position:absolute;top:-8px;right:10px;padding:0.2rem 0.6rem;border-radius:var(--r-btn);background:var(--green);font-size:0.68rem;font-weight:700;color:#fff;display:none;}
     .traj-badge.show{display:block;}
     .traj-neutral{font-size:0.8rem;color:var(--text-faint);text-align:center;margin-top:0.5rem;}
 
@@ -358,20 +358,20 @@ html.dark .brique-progress-card {
     .exit-next{margin-top:0.75rem;padding:0.875rem 1.25rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);display:flex;align-items:center;gap:0.75rem;cursor:pointer;transition:border-color var(--t),background var(--t);width:100%;text-align:left;}
     .exit-next:hover{border-color:var(--border-hover);background:var(--surface-3);}
     .exit-next-text{flex:1;}
-    .exit-next-label{font-size:0.7rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;}
+    .exit-next-label{font-size:0.8125rem;color:var(--text-faint);font-weight:700;}
     .exit-next-name{font-size:0.9rem;font-weight:600;color:var(--text);}
 
     /* SPECIAL STATES */
     .special-state{padding:1rem 1.25rem;background:var(--surface-2);border:1px solid var(--orange-border);border-radius:var(--r-md);font-size:0.85rem;color:var(--text-muted);margin-top:1rem;display:none;}
 
     /* MICRO-PEDAGOGY */
-    .micro-peda{padding:0.75rem 1rem;background:var(--indigo-dim);border:1px solid rgba(99,102,241,0.2);border-radius:var(--r-md);font-size:0.78rem;color:#a5b4fc;margin-bottom:1rem;display:none;}
+    .micro-peda{padding:0.75rem 1rem;background:var(--indigo-dim);border:1px solid rgba(63,99,210,0.2);border-radius:var(--r-md);font-size:0.78rem;color:#B9C8F5;margin-bottom:1rem;display:none;}
 
     /* ESTIMATION MODE */
     .estimation-scenarios{display:flex;flex-direction:column;gap:0.5rem;margin-top:0.75rem;}
     .scenario-btn{padding:0.75rem 1rem;background:var(--surface-2);border:1.5px solid var(--border);border-radius:var(--r-md);font-size:0.85rem;color:var(--text-muted);cursor:pointer;text-align:left;transition:all var(--t);}
     .scenario-btn:hover{border-color:var(--border-hover);color:var(--text);}
-    .scenario-btn.selected{background:var(--indigo-dim);border-color:rgba(99,102,241,0.4);color:#a5b4fc;}
+    .scenario-btn.selected{background:var(--indigo-dim);border-color:rgba(63,99,210,0.4);color:#B9C8F5;}
 
     @keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
     @keyframes popIn{from{transform:scale(0.4);opacity:0;}to{transform:scale(1);opacity:1;}}
@@ -592,25 +592,25 @@ html.dark .brique-progress-card {
       <div class="checklist" id="checklist" role="list">
         <div class="check-item" role="listitem" tabindex="0" data-idx="0" aria-pressed="false">
           <div class="check-box">
-            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#0b0d17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#121110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <span class="check-text">Décaler si possible un prélèvement important</span>
         </div>
         <div class="check-item" role="listitem" tabindex="0" data-idx="1" aria-pressed="false">
           <div class="check-box">
-            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#0b0d17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#121110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <span class="check-text">Créer un petit coussin à la paie</span>
         </div>
         <div class="check-item" role="listitem" tabindex="0" data-idx="2" aria-pressed="false">
           <div class="check-box">
-            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#0b0d17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#121110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <span class="check-text" id="check-text-alerte">Activer une alerte quand ton compte passe sous X €</span>
         </div>
         <div class="check-item" role="listitem" tabindex="0" data-idx="3" aria-pressed="false">
           <div class="check-box">
-            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#0b0d17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" class="check-icon" style="display:none;" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="#121110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <span class="check-text" id="check-text-limite">Limiter les dépenses variables sur les 7 jours rouges</span>
         </div>

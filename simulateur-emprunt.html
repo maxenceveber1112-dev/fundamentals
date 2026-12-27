@@ -37,8 +37,8 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7ff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412" />
   <!-- Polices auto-hébergées (voir fonts.css). Elles venaient de Google,
        ce qui transférait l'IP de chaque visiteur vers les États-Unis à
        chaque affichage de page, avant tout consentement. -->
@@ -57,7 +57,7 @@
 
     /* ── Layout ── */
     .sim-wrap { max-width:940px; margin:0 auto; padding:2.5rem 1.5rem 4rem; position:relative; z-index:1; }
-    .sim-kicker { font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-strong); }
+    .sim-kicker { font-size:0.8125rem; font-weight:700;   color:var(--accent-strong); }
     .sim-title { font-family:'Fraunces',Georgia,serif; font-weight:400; font-style:italic; font-size:2.15rem; line-height:1.1; margin:0.5rem 0 0.5rem; }
     .sim-sub { font-size:0.92rem; color:var(--text-muted); line-height:1.55; margin:0 0 1.75rem; max-width:52ch; }
 
@@ -95,7 +95,7 @@
       padding:0.55rem 0.5rem 0.55rem 0.7rem; background:var(--bg-elevated);
       border:1px solid color-mix(in srgb, var(--accent-strong) 35%, transparent);
       border-radius:0.7rem;
-      box-shadow:0 2px 4px rgba(20,20,30,0.05), 0 14px 30px -14px rgba(124,58,237,0.45);
+      box-shadow:0 2px 4px rgba(28,25,23,0.05);
       font-size:0.76rem; line-height:1.45; color:var(--text-muted);
       animation:simBulle .42s cubic-bezier(0.34,1.4,0.64,1) both; }
     .sim-bulle[hidden] { display:none; }
@@ -147,15 +147,13 @@
     .sim-typecard {
       position:relative; display:flex; flex-direction:column; gap:0.5rem;
       padding:1.05rem 1rem 0.95rem; border:none; border-radius:1.1rem;
-      background:
-        radial-gradient(120% 150% at 6% 0%, rgba(120,113,108,0.10) 0%, transparent 68%),
+      background:radial-gradient(120% 150% at 6% 0%, rgba(120,113,108,0.10) 0%, transparent 68%),
         linear-gradient(rgba(120,113,108,0.055), rgba(120,113,108,0.055));
       cursor:pointer; text-align:left; font-family:inherit;
       transition:transform .18s ease, background .25s, border-radius .25s;
     }
     html.dark .sim-typecard {
-      background:
-        radial-gradient(120% 150% at 6% 0%, rgba(255,255,255,0.075) 0%, transparent 68%),
+      background:radial-gradient(120% 150% at 6% 0%, rgba(255,255,255,0.075) 0%, transparent 68%),
         linear-gradient(rgba(255,255,255,0.045), rgba(255,255,255,0.045));
     }
     .sim-typecard:hover { transform:translateY(-2px); }
@@ -163,8 +161,7 @@
     .sim-typecard:focus-visible { outline:2px solid var(--accent-strong); outline-offset:3px; }
     .sim-typecard.active {
       border-radius:1.1rem 1.1rem 2.2rem 1.1rem;
-      background:
-        radial-gradient(120% 155% at 6% 0%, var(--accent-soft) 0%, transparent 70%),
+      background:radial-gradient(120% 155% at 6% 0%, var(--accent-soft) 0%, transparent 70%),
         radial-gradient(90% 130% at 96% 96%, color-mix(in srgb, var(--accent-soft) 62%, transparent) 0%, transparent 60%),
         linear-gradient(var(--accent-soft), var(--accent-soft));
     }
@@ -172,10 +169,9 @@
        — un point qui n'existe pas sur la carte — garde 4,5 sur le texte
        sourd. Le rendu ne bouge presque pas. */
     html.dark .sim-typecard.active {
-      background:
-        radial-gradient(120% 155% at 6% 0%, rgba(167,139,250,0.15) 0%, transparent 70%),
-        radial-gradient(90% 130% at 96% 96%, rgba(167,139,250,0.08) 0%, transparent 60%),
-        linear-gradient(rgba(167,139,250,0.06), rgba(167,139,250,0.06));
+      background:radial-gradient(120% 155% at 6% 0%, rgba(143,167,236,0.15) 0%, transparent 70%),
+        radial-gradient(90% 130% at 96% 96%, rgba(143,167,236,0.08) 0%, transparent 60%),
+        linear-gradient(rgba(143,167,236,0.06), rgba(143,167,236,0.06));
     }
     /* Le glyphe nu, sans rondelle derriere lui. */
     .sim-typecard-icon { height:24px; display:flex; align-items:center; color:var(--text-muted); transition:color .2s; }
@@ -189,19 +185,17 @@
     /* En sombre, --accent-strong pose sur son propre lavis tombe a 4,24.
        Le sombre prend son propre cran de la rampe plutot qu'un simple
        report du clair : violet-300 remonte a 6,2. */
-    html.dark .sim-typecard.active .sim-typecard-rate { color:#C4B5FD; }
+    html.dark .sim-typecard.active .sim-typecard-rate { color:#B9C8F5; }
 
     /* Résumé type (quand collapsed) */
     .sim-typesummary { display:none; width:100%; align-items:center; gap:0.7rem;
       padding:0.85rem 1rem; border:none; border-radius:1.1rem 1.1rem 2.2rem 1.1rem;
-      background:
-        radial-gradient(110% 170% at 4% 0%, var(--accent-soft) 0%, transparent 72%),
+      background:radial-gradient(110% 170% at 4% 0%, var(--accent-soft) 0%, transparent 72%),
         radial-gradient(80% 150% at 97% 96%, color-mix(in srgb, var(--accent-soft) 62%, transparent) 0%, transparent 62%);
       cursor:pointer; font-family:inherit; text-align:left; }
     html.dark .sim-typesummary {
-      background:
-        radial-gradient(110% 170% at 4% 0%, rgba(167,139,250,0.15) 0%, transparent 72%),
-        radial-gradient(80% 150% at 97% 96%, rgba(167,139,250,0.08) 0%, transparent 62%);
+      background:radial-gradient(110% 170% at 4% 0%, rgba(143,167,236,0.15) 0%, transparent 72%),
+        radial-gradient(80% 150% at 97% 96%, rgba(143,167,236,0.08) 0%, transparent 62%);
     }
     .sim-typesummary:focus-visible { outline:2px solid var(--accent-strong); outline-offset:3px; }
     .sim-typesummary:hover .sim-chev { transform:translateY(2px); }
@@ -227,7 +221,7 @@
       /* background-color opaque SOUS le dégradé : le contenu ne doit pas
          transparaître au défilement (le dégradé seul est semi-transparent) */
       .sim-cols > .sim-result-panel { order:0; position:sticky; top:56px; z-index:5; padding:1.1rem 1.2rem;
-        background-color:var(--bg); box-shadow:0 6px 16px rgba(20,20,30,0.10); }
+        background-color:var(--bg); box-shadow:0 6px 16px rgba(28,25,23,0.10); }
       /* Meme fond opaque en sombre : .sim-panel y pose un blanc
          translucide qui, plus specifique, effacerait celui d'au-dessus. */
       html.dark .sim-cols > .sim-result-panel { box-shadow:0 6px 18px rgba(0,0,0,0.55);
@@ -244,7 +238,7 @@
       background:var(--bg-elevated); border:none;
       border-radius:1.25rem 1.25rem 1.25rem 2.75rem;
       padding:1.5rem 1.5rem 1.4rem;
-      box-shadow:0 1px 2px rgba(20,20,30,0.05), 0 10px 26px rgba(20,20,30,0.045);
+      box-shadow:0 1px 2px rgba(28,25,23,0.05), 0 10px 26px rgba(28,25,23,0.045);
     }
     html.dark .sim-panel { background:rgba(255,255,255,0.038); box-shadow:none; }
 
@@ -271,7 +265,7 @@
 
     /* Slider */
     .sim-slider { -webkit-appearance:none; appearance:none; width:100%; height:7px; border-radius:9999px; background:var(--surface-3); outline:none; margin:0.4rem 0; cursor:pointer; }
-    .sim-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%; background:#fff; border:2.5px solid var(--accent-strong); box-shadow:0 1px 5px rgba(20,20,30,0.22); cursor:pointer; transition:transform .12s; }
+    .sim-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%; background:#fff; border:2.5px solid var(--accent-strong); box-shadow:0 1px 5px rgba(28,25,23,0.22); cursor:pointer; transition:transform .12s; }
     .sim-slider::-webkit-slider-thumb:active { transform:scale(1.15); }
     .sim-slider::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:2.5px solid var(--accent-strong); cursor:pointer; }
     /* Les bornes disent la plage reglable : de l'information, pas de
@@ -281,7 +275,7 @@
 
     /* Taux */
     /* Un mot, pas une gelule : c'etait la derniere pastille de la page. */
-    .sim-taux-badge { display:inline-block; font-size:0.64rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-muted); margin-left:0.45rem; vertical-align:middle; }
+    .sim-taux-badge { display:inline-block; font-size:0.8125rem; font-weight:700;   color:var(--text-muted); margin-left:0.45rem; vertical-align:middle; }
     .sim-taux-edit { font-size:0.76rem; font-weight:600; color:var(--accent-strong); background:none; border:none; cursor:pointer; padding:0; display:inline-flex; align-items:center; gap:0.3rem; }
     .sim-taux-edit:hover { text-decoration:underline; }
     .sim-taux-display { font-size:1.1rem; font-weight:700; color:var(--text); }
@@ -302,7 +296,7 @@
     .sim-hint { display:flex; align-items:flex-start; gap:0.45rem; margin-top:1.25rem;
       font-size:0.78rem; line-height:1.45; color:var(--text-muted); }
     .sim-hint svg { flex-shrink:0; margin-top:0.15rem; color:var(--text-faint); }
-    @keyframes simGlow { 0% { box-shadow:0 0 0 0 rgba(139,92,246,0); } 35% { box-shadow:0 0 0 4px rgba(139,92,246,0.22); } 100% { box-shadow:0 0 0 0 rgba(139,92,246,0); } }
+    @keyframes simGlow { 0% { box-shadow:0 0 0 0 rgba(63,99,210,0); } 35% { box-shadow:0 0 0 4px rgba(63,99,210,0.22); } 100% { box-shadow:0 0 0 0 rgba(63,99,210,0); } }
     .sim-slider.nudge { animation:simGlow 1.15s ease 2; border-radius:0.85rem; }
     /* Le champ n'a plus de boite a cercler : c'est son filet qui s'allume. */
     @keyframes simFilet { 0%,100% { border-bottom-color:var(--border-mid); } 40% { border-bottom-color:var(--accent-strong); } }
@@ -320,16 +314,14 @@
       border:none; box-shadow:none;
       background-color:transparent;
       border-radius:1.25rem 1.25rem 2.75rem 1.25rem;
-      background-image:
-        radial-gradient(115% 165% at 8% 12%, var(--accent-soft) 0%, transparent 64%),
+      background-image:radial-gradient(115% 165% at 8% 12%, var(--accent-soft) 0%, transparent 64%),
         radial-gradient(90% 140% at 96% 96%, color-mix(in srgb, var(--accent-soft) 55%, transparent) 0%, transparent 58%);
     }
     html.dark .sim-result-panel {
       box-shadow:none;
       background-color:transparent;
-      background-image:
-        radial-gradient(115% 165% at 8% 12%, rgba(167,139,250,0.16) 0%, transparent 64%),
-        radial-gradient(90% 140% at 96% 96%, rgba(167,139,250,0.09) 0%, transparent 58%);
+      background-image:radial-gradient(115% 165% at 8% 12%, rgba(143,167,236,0.16) 0%, transparent 64%),
+        radial-gradient(90% 140% at 96% 96%, rgba(143,167,236,0.09) 0%, transparent 58%);
     }
     .sim-result-label { font-size:0.82rem; font-weight:600; color:var(--accent-strong); letter-spacing:0.02em; }
     .sim-result-value { font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:3.4rem; line-height:1.03; color:var(--text); margin:0.4rem 0 0.2rem; letter-spacing:-0.01em; transition:opacity .12s; }

@@ -70,10 +70,10 @@
       '.f-skip{position:absolute;left:0.5rem;top:0.5rem;z-index:2147483001;' +
       'width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;' +
       'clip:rect(0 0 0 0);clip-path:inset(50%);' +
-      'background:var(--accent-strong,#5B21B6);color:var(--bg,#fff);' +
+      'background:var(--accent-strong,#2344AD);color:var(--bg,#fff);' +
       'font:600 0.875rem/1 var(--font-body,Inter,system-ui,sans-serif);' +
       'border-radius:0.6rem;text-decoration:none;' +
-      'box-shadow:0 6px 20px rgba(20,20,30,.22)}' +
+      'box-shadow:0 6px 20px rgba(28,25,23,.22)}' +
       /* Il n'apparaît qu'au focus clavier : invisible à la souris, donc
          aucun changement pour le parcours voyant habituel. */
       '.f-skip:focus{width:auto;height:auto;padding:0.7rem 1.05rem;overflow:visible;' +

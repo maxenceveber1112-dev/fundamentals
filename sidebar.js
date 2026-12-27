@@ -71,9 +71,9 @@
       overflow: hidden;
     }
     html.dark .f-sidebar {
-      background: var(--bg-elevated, #161824);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-elevated, #1D1B18);
+      
+      
     }
     .f-sidebar:hover {
       width: 240px;
@@ -90,14 +90,14 @@
     .f-sb-mark {
       width: 32px; height: 32px; flex-shrink: 0;
       border-radius: 9px;
-      background: #8B93B8;
+      background: #5D74B8;
       border: none;
       display: flex; align-items: center; justify-content: center;
       color: #ffffff;
       font-family: 'Fraunces', serif;
       font-style: italic; font-weight: 500; font-size: 19px;
       line-height: 1;
-      box-shadow: 0 4px 14px rgba(90,100,170,.35);
+      box-shadow: 0 4px 14px rgba(28,25,23,.35);
     }
     html.dark .f-sb-mark {
       background: #17172e;
@@ -160,47 +160,47 @@
       transform: translateX(-6px);
       transition: opacity 120ms ease 60ms, transform 150ms ease 60ms;
     }
-    html.dark .f-sb-label { color: var(--text-secondary, #D4D4D8); }
+    html.dark .f-sb-label { color: var(--text-secondary, #D6D3D1); }
     .f-sidebar:hover .f-sb-label { opacity: 1; transform: translateX(0); }
 
     .f-sidebar-item.active {
-      background: var(--accent-soft, rgba(196,181,253,.22));
-      color: var(--accent-strong, #5B21B6);
+      background: var(--accent-soft, rgba(185,200,245,.22));
+      color: var(--accent-strong, #2344AD);
     }
     html.dark .f-sidebar-item.active {
-      background: rgba(167,139,250,.14);
-      color: #C4B5FD;
+      background: rgba(143,167,236,.14);
+      color: #B9C8F5;
     }
     .f-sidebar-item.active::before {
       content: '';
       position: absolute; left: -8px; top: 8px; bottom: 8px;
       width: 2px;
-      background: var(--accent-strong, #5B21B6);
+      background: var(--accent-strong, #2344AD);
       border-radius: 0 2px 2px 0;
     }
-    html.dark .f-sidebar-item.active::before { background: #A78BFA; }
+    html.dark .f-sidebar-item.active::before { background: #8FA7EC; }
     .f-sidebar-item.active .f-sb-label {
-      color: var(--accent-strong, #5B21B6);
+      color: var(--accent-strong, #2344AD);
     }
-    html.dark .f-sidebar-item.active .f-sb-label { color: #C4B5FD; }
+    html.dark .f-sidebar-item.active .f-sb-label { color: #B9C8F5; }
 
     /* New dot */
     .f-sb-newdot {
       position: absolute; top: 10px; left: 36px;
       width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent-strong, #5B21B6);
+      background: var(--accent-strong, #2344AD);
     }
-    html.dark .f-sb-newdot { background: #A78BFA; }
+    html.dark .f-sb-newdot { background: #8FA7EC; }
 
     /* Invitation (mode anonyme) */
     .f-sb-invite { padding: 10px 14px 4px; }
     .f-sb-invite-txt { font-size: 11.5px; line-height: 1.45;
       color: var(--text-muted, #78716C); white-space: normal; }
-    html.dark .f-sb-invite-txt { color: var(--text-muted, #A1A1AA); }
+    html.dark .f-sb-invite-txt { color: var(--text-muted, #A8A29E); }
     .f-sb-invite-cta { display: inline-block; margin-top: 7px; font-size: 12px;
-      font-weight: 600; color: var(--accent-strong, #5B21B6); text-decoration: none;
+      font-weight: 600; color: var(--accent-strong, #2344AD); text-decoration: none;
       white-space: nowrap; }
-    html.dark .f-sb-invite-cta { color: #A78BFA; }
+    html.dark .f-sb-invite-cta { color: #8FA7EC; }
     .f-sb-invite-cta:hover { text-decoration: underline; }
     /* Replie (rail 64px) : on n'affiche qu'une icone discrete */
     .f-sb-invite-mini { display: flex; align-items: center; justify-content: center;
@@ -228,15 +228,15 @@
     }
     .f-sb-avatar-circle {
       width: 36px; height: 36px; border-radius: 50%;
-      background: var(--accent-soft, rgba(196,181,253,.22));
+      background: var(--accent-soft, rgba(185,200,245,.22));
       border: 1px solid var(--border-subtle, rgba(28,25,23,.07));
-      color: var(--accent-strong, #5B21B6);
+      color: var(--accent-strong, #2344AD);
       display: flex; align-items: center; justify-content: center;
       font-size: 12px; font-weight: 700;
       flex-shrink: 0;
     }
     html.dark .f-sb-avatar-circle {
-      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      background: linear-gradient(135deg, #3F63D2, #2F55C8);
       color: #fff;
       border-color: rgba(255,255,255,.08);
     }
@@ -266,12 +266,12 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 2rem;
       background: var(--nav-bg, rgba(250,248,245,.88));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      
+      
       border-bottom: 1px solid var(--border-subtle, rgba(28,25,23,.07));
     }
     html.dark .f-ctx-header {
-      background: var(--nav-bg, rgba(11,11,26,.82));
+      background: var(--nav-bg, rgba(21,20,18,.82));
       border-color: rgba(255,255,255,.08);
     }
 
@@ -285,7 +285,7 @@
       font-size: 12.5px;
       color: var(--text-muted, #78716C);
     }
-    html.dark .f-ctx-breadcrumb { color: var(--text-muted, #A1A1AA); }
+    html.dark .f-ctx-breadcrumb { color: var(--text-muted, #A8A29E); }
     .f-ctx-breadcrumb b {
       color: var(--text, #1C1917); font-weight: 500;
     }
@@ -333,7 +333,7 @@
       transition: opacity .25s;
     }
     html.dark .f-tt-sun { opacity: .35; }
-    html.dark .f-tt-moon { opacity: 1; color: #C4B5FD; }
+    html.dark .f-tt-moon { opacity: 1; color: #B9C8F5; }
 
     /* Compat tokens pour nav-avatar.js */
     /* Ce composant declarait ici --indigo, --violet, --indigo-dim et
@@ -369,8 +369,8 @@
     body.f-nav-open .f-nav-backdrop { opacity: 1; pointer-events: auto; }
 
     /* Item "Reprendre" (affiché seulement si une brique est en cours) */
-    .f-sb-resume .f-sb-ico { color: var(--accent-strong, #5B21B6); }
-    html.dark .f-sb-resume .f-sb-ico { color: #A78BFA; }
+    .f-sb-resume .f-sb-ico { color: var(--accent-strong, #2344AD); }
+    html.dark .f-sb-resume .f-sb-ico { color: #8FA7EC; }
     .f-sb-resume-sub { display: block; font-size: 11px; font-weight: 400; opacity: .62;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
 
@@ -398,12 +398,12 @@
 
     /* Fond discret : filigrane "f" + voile de couleur (hors dashboard) */
     .f-bg-fx { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
-      background:radial-gradient(72vw 58vh at 88% -6%, rgba(139,92,246,0.05), transparent 60%); }
-    html.dark .f-bg-fx { background:radial-gradient(72vw 58vh at 88% -6%, rgba(139,92,246,0.12), transparent 60%); }
+      background:radial-gradient(72vw 58vh at 88% -6%, rgba(63,99,210,0.05), transparent 60%); }
+    html.dark .f-bg-fx { background:radial-gradient(72vw 58vh at 88% -6%, rgba(63,99,210,0.12), transparent 60%); }
     .f-bg-fx::after { content:'f'; position:absolute; right:3vw; bottom:-8vh;
       font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400;
-      font-size:60vh; line-height:1; color:rgba(139,147,184,0.05); }
-    html.dark .f-bg-fx::after { color:rgba(143,140,212,0.075); }
+      font-size:60vh; line-height:1; color:rgba(93,116,184,0.05); }
+    html.dark .f-bg-fx::after { color:rgba(143,167,236,0.075); }
   `;
   document.head.appendChild(style);
 
