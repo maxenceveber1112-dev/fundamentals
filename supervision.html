@@ -30,10 +30,9 @@
 <body>
 <h1>Supervision — erreurs JavaScript remontées par la production</h1>
 <p class="intro">
-  Cette page ne contient aucune clé. Colle ici une clé de <strong>service</strong>
-  Supabase pour lire la table : elle reste dans ce navigateur, le temps de
-  l'onglet. La table n'a volontairement aucune politique de lecture publique —
-  la clé anon, qui est publique, peut signaler une erreur mais pas en lire une.
+  Seul un compte administrateur peut lire ces erreurs : connecte-toi sur le
+  site avec le tien, puis reviens ici. Aucune clé à coller. Pour rendre un
+  compte administrateur, voir la fin de <code>schema.sql</code>.
 </p>
 
 <h2>1 · La collecte est-elle en place ?</h2>
@@ -41,7 +40,6 @@
 
 <h2>2 · Lire les erreurs</h2>
 <p>
-  <input id="cle" type="password" placeholder="clé de service Supabase (service_role)" autocomplete="off">
   <button onclick="charger()">Charger</button>
   <span id="etat" class="gris"></span>
 </p>
@@ -52,8 +50,10 @@
 </tr></table>
 <div id="detail"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="shared.js"></script>
+<script src="supabase.js"></script>
 <script>
-var URL_SB = 'https://avnxkfthqgeehcjuxoej.supabase.co';
 
 /* ── 1. Le collecteur est-il servi et actif ? ─────────────────────── */
 (async function () {
@@ -82,30 +82,27 @@ var URL_SB = 'https://avnxkfthqgeehcjuxoej.supabase.co';
 
 /* ── 2. Lecture de la table ───────────────────────────────────────── */
 async function charger() {
-  var cle = document.getElementById('cle').value.trim();
   var etat = document.getElementById('etat');
   var t = document.getElementById('t');
   [].slice.call(t.querySelectorAll('tr')).slice(1).forEach(function (r) { r.remove(); });
   document.getElementById('resume').innerHTML = '';
   document.getElementById('detail').innerHTML = '';
-  if (!cle) { etat.innerHTML = '<span class="attente">colle une clé de service</span>'; return; }
   etat.textContent = 'lecture…';
 
-  var r;
-  try {
-    r = await fetch(URL_SB + '/rest/v1/js_errors?select=*&order=cree_le.desc&limit=1000',
-      { headers: { apikey: cle, Authorization: 'Bearer ' + cle } });
-  } catch (e) {
-    etat.innerHTML = '<span class="ko">réseau : ' + e.message + '</span>'; return;
+  var session = await getSession();
+  if (!session) {
+    etat.innerHTML = '<span class="attente">Tu n\'es pas connecté : <a href="auth.html?next=/supervision.html" style="color:inherit">se connecter</a>.</span>'; return;
   }
-  if (!r.ok) {
-    var txt = await r.text();
-    etat.innerHTML = /relation .* does not exist|PGRST205/.test(txt)
-      ? '<span class="attente">La table n\'existe pas encore — exécute <code>supervision.sql</code> dans l\'éditeur SQL de Supabase.</span>'
-      : '<span class="ko">HTTP ' + r.status + ' — ' + txt.slice(0, 200) + '</span>';
-    return;
+  // La base filtre d'elle-meme : sans ce role, elle repondrait « aucune
+  // ligne », qu'on prendrait pour « aucune erreur ».
+  if (((session.user || {}).app_metadata || {}).role !== 'admin') {
+    etat.innerHTML = '<span class="attente">Ce compte n\'est pas administrateur (voir la fin de <code>schema.sql</code>, puis reconnecte-toi).</span>'; return;
   }
-  var lignes = await r.json();
+  var rep = await getClient().from('js_errors').select('*').order('cree_le', { ascending: false }).limit(1000);
+  if (rep.error) {
+    etat.innerHTML = '<span class="ko">' + echapper(rep.error.message) + '</span>'; return;
+  }
+  var lignes = rep.data;
   etat.textContent = '';
 
   if (!lignes.length) {
@@ -147,9 +144,9 @@ async function charger() {
       + '<span class="gris">' + echapper(e.fichier || '?') + ':' + (e.ligne || '?') + '</span></td>'
       + '<td class="n">' + v.n + '</td>'
       + '<td class="gris">' + new Date(v.derniere).toLocaleString('fr-FR') + '</td>'
-      + '<td class="gris">' + Object.keys(v.pages).join('<br>') + '</td>'
-      + '<td class="gris">' + Object.keys(v.navs).join(', ') + '</td>'
-      + '<td class="gris">' + Object.keys(v.versions).join(', ') + '</td></tr>'
+      + '<td class="gris">' + Object.keys(v.pages).map(echapper).join('<br>') + '</td>'
+      + '<td class="gris">' + Object.keys(v.navs).map(echapper).join(', ') + '</td>'
+      + '<td class="gris">' + Object.keys(v.versions).map(echapper).join(', ') + '</td></tr>'
       + (e.pile ? '<tr><td colspan="6"><details><summary>pile d\'appel</summary><pre>'
          + echapper(e.pile) + '</pre></details></td></tr>' : ''));
   });

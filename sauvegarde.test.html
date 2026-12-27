@@ -126,7 +126,7 @@ function colonnesSQL(sql) {
 }
 
 (async function () {
-  var sql = await Promise.all(['schema.sql', 'migration_v2.sql'].map(function (f) { return fetch(f).then(function (r) { return r.ok ? r.text() : ''; }); }));
+  var sql = await Promise.all(['schema.sql'].map(function (f) { return fetch(f).then(function (r) { return r.ok ? r.text() : ''; }); }));
   colonnesSQL(sql.join('\n'));
 
   /* ══ 1. Le profil et la base disent la même chose ════════════════ */

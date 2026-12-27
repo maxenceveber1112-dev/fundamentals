@@ -10,11 +10,11 @@ Plateforme d'éducation financière personnalisée.
 ## Setup
 
 ### 1. Supabase
-Applique le fichier `schema.sql` dans l'éditeur SQL de Supabase :
+Un seul fichier, à appliquer une fois sur un projet vide, dans l'éditeur SQL de Supabase :
 - Supabase Dashboard → SQL Editor → New query → coller le contenu → Run
 
 ### 2. Variables
-Les clés Supabase sont dans `supabase.js`. En production, les déplacer dans des variables d'environnement Netlify.
+L'adresse du projet et sa clé publique (`sb_publishable_…`) sont dans `supabase.js` ; l'adresse figure aussi dans la CSP de `netlify.toml`. Cette clé est faite pour être visible : ce sont les règles d'accès de `schema.sql` qui protègent les données. La clé secrète (`sb_secret_…`) ne doit jamais entrer dans ce dépôt.
 
 ### 3. Auth Google (optionnel)
 Supabase → Authentication → Providers → Google → activer + ajouter les credentials OAuth.
@@ -29,6 +29,6 @@ shared.js           → Metadata briques, utilitaires profil, helpers
 supabase.js         → Couche data (auth + CRUD Supabase)
 feedback-widget.js  → Widget feedback bêta (FAB bas-droite)
 brique-*.html       → Modules de formation
-schema.sql          → Schéma PostgreSQL à appliquer dans Supabase
+schema.sql          → Schéma complet de la base (tables, droits, suppression de compte)
 netlify.toml        → Config déploiement Netlify
 ```

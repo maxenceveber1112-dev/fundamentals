@@ -1994,7 +1994,7 @@ function checkPrerequisitesAndStart() {
   console.debug('[dettes] fbData:', { revenus: fbData.revenus, dettes: fbData.dettes?.length });
 
   // Récupérer les revenus : toutes les clés possibles dans l'ordre de priorité
-  // fp.revenus_nets_mensuel = col profiles (migration_v2 appliquée)
+  // fp.revenus_nets_mensuel = colonne de profiles
   // fbData.revenus = budgetData.revenus (clé interne brique budget)
   const revRaw = parseFloat(fp.revenus_nets_mensuel)
     || parseFloat(fp.revenus_nets_mensuel_saisi)

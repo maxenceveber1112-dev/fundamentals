@@ -580,7 +580,7 @@ function suivreSaisie(brickId, lireEtat) {
 // Remplace completeBrick pour les nouvelles implémentations.
 // Fait tout en une passe : dashboard, profil, brick_data, insights.
 //
-//   profileFields : champs profil enrichis (voir migration_v2.sql)
+//   profileFields : champs profil enrichis (voir schema.sql)
 //   rawData       : état final de la brique
 //   engagements   : [{id, type, label, detail, montant_actuel, montant_cible, brique_id}]
 //   insights      : [{id, type, titre, contenu}] (utiliser buildInsights())

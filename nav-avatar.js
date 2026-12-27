@@ -473,8 +473,16 @@
       annuler.disabled = true;
       confirmer.textContent = 'Effacement\u2026';
       try {
-        if (typeof resetUserData === 'function') await resetUserData();
-      } catch (e) { console.warn('[nav] resetUserData failed:', e); }
+        await resetUserData();
+      } catch (e) {   // rien n'est annonce efface si la base a refuse
+        console.warn('[nav] resetUserData failed:', e);
+        overlayEffacement.querySelector('.nav-wipe-txt').textContent =
+          'L\u2019effacement a \u00e9chou\u00e9 : tes donn\u00e9es sont toujours l\u00e0. V\u00e9rifie ta connexion et r\u00e9essaie.';
+        confirmer.disabled = false;
+        annuler.disabled = false;
+        confirmer.textContent = 'R\u00e9essayer';
+        return;
+      }
       window.location.href = 'index.html';
     });
 

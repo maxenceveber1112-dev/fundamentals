@@ -262,6 +262,7 @@
       transition: background .15s, border-color .15s;
     }
     .btn-danger:hover { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.7); }
+    .profil-danger-choix { display: flex; flex-wrap: wrap; gap: .75rem; }
     .btn-danger:disabled { opacity: .5; cursor: not-allowed; }
 
     .profil-confirm-box {
@@ -507,21 +508,24 @@
     </div>
   </div>
 
-  <!-- Zone de danger — suppression du compte -->
+  <!-- Zone de danger : ses données, ou le compte entier -->
   <div class="profil-danger-zone">
     <p class="profil-danger-title">Zone de danger</p>
     <p class="profil-danger-desc">
-      Supprimer mes données efface définitivement ton profil, ta progression et toutes tes simulations sauvegardées. Cette action est <strong>irréversible</strong>. Ton compte e-mail restera actif ; tu pourras te réinscrire.
+      Tu peux effacer tes données et repartir de zéro avec le même compte, ou supprimer aussi le compte. Dans les deux cas, c’est <strong>irréversible</strong>.
     </p>
-    <button class="btn-danger" id="btn-delete-init" onclick="showDeleteConfirm()">
+    <div class="profil-danger-choix" id="delete-choix">
+    <button class="btn-danger" onclick="showDeleteConfirm('donnees')">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
       Supprimer mes données
     </button>
+    <button class="btn-danger" onclick="showDeleteConfirm('compte')">Supprimer mon compte</button>
+    </div>
 
     <div class="profil-confirm-box" id="delete-confirm-box">
-      <p>Es-tu sûr(e) ? Toutes tes briques, ton profil et ta progression seront supprimés. <strong>Impossible d'annuler.</strong></p>
+      <p id="delete-confirm-texte"></p>
       <div class="profil-confirm-actions">
-        <button class="btn-confirm-delete" id="btn-delete-confirm" onclick="executeDeleteData()">Oui, supprimer définitivement</button>
+        <button class="btn-confirm-delete" id="btn-delete-confirm" onclick="executeDelete()">Oui, supprimer définitivement</button>
         <button class="btn-cancel" onclick="hideDeleteConfirm()">Annuler</button>
       </div>
     </div>
@@ -676,24 +680,28 @@
     });
   });
 
-  function showDeleteConfirm() {
+  let _aSupprimer = 'donnees';
+  function showDeleteConfirm(quoi) {
+    _aSupprimer = quoi;
+    document.getElementById('delete-confirm-texte').innerHTML = quoi === 'compte'
+      ? 'Ton compte, ton profil, tes briques et tes avis seront supprimés. Tu ne pourras plus te connecter avec cette adresse, sauf à recréer un compte. <strong>Impossible d’annuler.</strong>'
+      : 'Toutes tes briques, ton profil et ta progression seront supprimés. Ton compte reste ouvert. <strong>Impossible d’annuler.</strong>';
     document.getElementById('delete-confirm-box').style.display = 'block';
-    document.getElementById('btn-delete-init').style.display = 'none';
+    document.getElementById('delete-choix').style.display = 'none';
+    document.querySelector('#delete-confirm-box .btn-cancel').focus();   // jamais Entrée par réflexe sur « supprimer »
   }
 
   function hideDeleteConfirm() {
     document.getElementById('delete-confirm-box').style.display = 'none';
-    document.getElementById('btn-delete-init').style.display = 'inline-flex';
+    document.getElementById('delete-choix').style.display = '';
   }
 
-  async function executeDeleteData() {
+  async function executeDelete() {
     const btn = document.getElementById('btn-delete-confirm');
     btn.disabled = true;
     btn.textContent = 'Suppression en cours…';
     try {
-      if (typeof resetUserData === 'function') {
-        await resetUserData();
-      }
+      await (_aSupprimer === 'compte' ? supprimerCompte() : resetUserData());
       window.location.href = 'auth.html';
     } catch (e) {
       btn.disabled = false;

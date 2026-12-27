@@ -3,8 +3,9 @@
 // Remplace l'ancien _STORE / localStorage / hash-encoding
 // ═══════════════════════════════════════════════════════════════════
 
-const SUPABASE_URL = 'https://avnxkfthqgeehcjuxoej.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF2bnhrZnRocWdlZWhjanV4b2VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNjUyMTgsImV4cCI6MjA5MzY0MTIxOH0.q_Tdnum6_i88oVprOmxfIflCHnM_jz8iwCRNKV70sqE';
+const SUPABASE_URL = 'https://neosldggtcaqbumzpwes.supabase.co';
+// Cle publique : faite pour etre visible, elle n'ouvre que ce que schema.sql autorise.
+const SUPABASE_KEY = 'sb_publishable_4BDKcXuRUXJldCrVgi-B3w_8xpTcIUA';
 
 // SDK Supabase v2 (chargé via CDN dans chaque page HTML)
 // window.supabase doit être disponible avant ce script
@@ -174,12 +175,12 @@ function _signalerEcriture(erreur) {
 const _lu = { dashboard: false, complement: false, briques: {} };
 
 // ─── PROFIL ────────────────────────────────────────────────────────
-// Colonnes reelles de public.profiles (schema.sql + migration_v2.sql).
+// Colonnes reelles de public.profiles (schema.sql).
 // PostgREST refuse la ligne ENTIERE des qu'un champ est inconnu ou qu'une
 // valeur n'a pas le bon type : un « mars 2027 » dans une colonne date
 // suffisait a perdre tout le profil. Ce qui ne rentre pas dans une colonne
 // est donc range a part, dans brick_data sous l'identifiant « _profil ».
-// sauvegarde.test.html verifie que cette liste suit les fichiers SQL.
+// sauvegarde.test.html verifie que cette liste suit schema.sql.
 const PROFIL_COLONNES = {
   id:'texte', age_group:'texte', status_pro:'texte', revenu_sentiment:'texte',
   stress_budget:'entier', logement_situation:'texte', logement_projet:'texte',
@@ -433,9 +434,31 @@ async function resetUserData() {
   if (!user) return;
   const sb = getClient();
   await ecrituresTerminees();   // une ecriture en retard recreerait la ligne effacee
-  await sb.from('user_dashboard').delete().eq('user_id', user.id);
-  await sb.from('brick_data').delete().eq('user_id', user.id);
-  await sb.from('profiles').delete().eq('id', user.id);
+  // Un refus se dit : la page ne doit pas annoncer « supprime » si ce n'est
+  // pas le cas. On s'arrete avant de vider le navigateur.
+  const refus = (await Promise.all([
+    sb.from('user_dashboard').delete().eq('user_id', user.id),
+    sb.from('brick_data').delete().eq('user_id', user.id),
+    sb.from('profiles').delete().eq('id', user.id)
+  ])).find(function (r) { return r.error; });
+  if (refus) throw new Error(refus.error.message);
+  _oublierNavigateur();
+}
+
+// Supprime le compte lui-meme, et tout ce qui en depend (schema.sql, §8).
+async function supprimerCompte() {
+  const sb = getClient(); if (!sb) throw new Error('SDK manquant');
+  await ecrituresTerminees();
+  const { error } = await sb.rpc('supprimer_mon_compte');
+  if (error) throw new Error(error.message);
+  _oublierNavigateur();
+  clearAnonDraft();
+  // Le compte n'existe plus : on ferme la session ici, sans l'annoncer au serveur.
+  try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+  try { localStorage.removeItem('fund_auth'); } catch (e) {}
+}
+
+function _oublierNavigateur() {
   Object.keys(_MEM).forEach(function(k) { delete _MEM[k]; });
   _complement = {};
   _lu.briques = {};
@@ -451,7 +474,7 @@ async function resetUserData() {
   // demain sera couverte sans qu'on ait a y penser.
   //
   // DEUX EXCEPTIONS, deliberees :
-  //   fund_auth          jeton de session Supabase. executeDeleteData
+  //   fund_auth          jeton de session Supabase. executeDelete
   //                      renvoie vers auth.html en gardant la personne
   //                      connectee ; le retirer la deconnecterait.
   //   fundamental-theme  preference d'affichage, pas une donnee

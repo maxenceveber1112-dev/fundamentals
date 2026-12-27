@@ -39,12 +39,12 @@
   function buildMeta(includeError) {
     let screen = null;
     if (window.S && typeof window.S.currentScreen === 'number') screen = String(window.S.currentScreen);
-    else if (window.location.hash) screen = window.location.hash;
     return {
       theme: document.documentElement.classList.contains('dark') ? 'sombre' : 'clair',
       device: (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) ? 'mobile' : 'desktop',
       screen: screen,
-      path: window.location.pathname + window.location.search + window.location.hash,
+      // Le chemin seul : la suite de l'adresse peut porter un jeton de connexion.
+      path: window.location.pathname,
       consoleError: (includeError && lastError) ? lastError.slice(0, 500) : null
     };
   }
@@ -145,6 +145,8 @@
        le panneau clair. Une seule valeur ne peut pas servir les deux
        themes, d'ou cette classe. */
     .fb-page { color: #7E22CE; }
+    #fb-panel .fb-echec { color: #B91C1C; margin: 0 0 0.6rem; }
+    html.dark #fb-panel .fb-echec { color: #FCA5A5; }
     html.dark .fb-page { color: #C084FC; }
     html.dark .fb-count { color: #7B82AE; }   /* 2,68 -> 4,79 */
 
@@ -212,6 +214,7 @@
       <input type="checkbox" id="fb-bug-check" checked>
       <span>🐞 Joindre l'erreur technique détectée</span>
     </label>
+    <p class="fb-echec" id="fb-echec" role="alert" style="display:none;">Ton avis n’est pas parti. Vérifie ta connexion et réessaie.</p>
     <button class="fb-submit" id="fb-send">Envoyer</button>
     <div class="fb-success" id="fb-success">
       <div class="fb-s-ico" aria-hidden="true">🙏</div>
@@ -273,11 +276,18 @@
     btn.innerHTML = '<div style="width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:fbSpin 0.7s linear infinite;"></div>';
 
     const includeError = lastError && bugRow.style.display !== 'none' && bugCheck.checked;
+    const echec = document.getElementById('fb-echec');
+    echec.style.display = 'none';
+    let parti = false;
     try {
-      if (typeof submitFeedback === 'function') {
-        await submitFeedback(pageName, selectedRating || null, message || null, buildMeta(includeError));
-      }
+      const r = await submitFeedback(pageName, selectedRating || null, message || null, buildMeta(includeError));
+      parti = !!r && !r.error;
     } catch(e) {}
+    if (!parti) {   // on garde la note et le message pour un second essai
+      echec.style.display = '';
+      btn.disabled = false; btn.textContent = 'Réessayer';
+      return;
+    }
 
     btn.style.display = 'none';
     document.getElementById('fb-success').style.display = 'block';
