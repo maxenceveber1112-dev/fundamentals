@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundamentals — Gestion des dettes</title>
+  <title>Gestion des dettes | Fundamentals</title>
   <!-- Page derriere authentification : l'indexer ne montrerait qu'un
        formulaire de connexion dans les resultats. Pas de Disallow dans
        robots.txt en revanche, sinon Google ne pourrait pas lire ce noindex. -->
@@ -380,7 +380,6 @@
   html.dark .peda-card.vert   { background:rgba(74,222,128,0.08); }
   html.dark .peda-card.orange { background:rgba(249,115,22,0.08); }
   html.dark .peda-card.rouge  { background:rgba(239,68,68,0.08); }
-  .peda-icon { font-size:1.25rem; margin-top:0.1rem; flex-shrink:0; }
   .peda-content {}
   .peda-title { font-size:0.875rem; font-weight:700; margin-bottom:0.25rem; }
   .peda-card.vert   .peda-title { color:var(--dette-vert-text); }
@@ -1268,7 +1267,7 @@
         </p>
         <div class="hero-actions">
           <button class="btn-hero-primary" onclick="checkPrerequisitesAndStart()">
-            Commencer →
+            Commencer
           </button>
         </div>
       </div><!-- /hero-cream -->
@@ -1279,9 +1278,9 @@
     <section class="screen" id="screen-1">
 
       <div class="brick-card">
-        <div class="brick-kicker">Étape 1 · Tes dettes</div>
+        <div class="brick-kicker">Tes dettes</div>
         <h2 class="brick-title">Parlons de ce que tu dois.</h2>
-        <p class="brick-subtitle">Saisis chaque crédit en cours — on calcule ton taux en temps réel.</p>
+        <p class="brick-subtitle">Saisis chaque crédit en cours. On calcule ton taux en temps réel.</p>
 
         <!-- Bloc ctx questionnaire — pattern brique budget -->
         <div class="ctx-confirm-bloc" id="ctx-confirm-bloc">
@@ -1416,9 +1415,8 @@
 
         <!-- ═══ CARTE PÉDAGOGIQUE 35% ═══ -->
         <div class="peda-card vert" id="peda-card">
-          <div class="peda-icon" id="peda-icon">✅</div>
           <div class="peda-content">
-            <div class="peda-title" id="peda-title">La règle des 35% — Tu es dans les clous</div>
+            <div class="peda-title" id="peda-title">Règle des 35 % : tu es dans les clous</div>
             <div class="peda-text" id="peda-text">
               Le taux d'endettement, c'est simple : <strong>mensualités crédit ÷ revenus nets</strong>.
               Les banques fixent la limite à <strong>35%</strong>. En dessous, tu es en zone verte.
@@ -1437,14 +1435,14 @@
             <div class="sticky-recap-taux vert" id="recap-taux">—</div>
           </div>
           <button class="btn-primary" id="btn-s1-next" onclick="goToScreen(2)" disabled>
-            Voir mon analyse →
+            Voir mon analyse
           </button>
         </div>
 
       </div><!-- /brick-card -->
 
       <div class="nav-btns" style="padding:0 0.25rem;">
-        <button class="btn-back" onclick="goToScreen(0)">← Retour</button>
+        <button class="btn-back" onclick="goToScreen(0)">Retour</button>
       </div>
 
     </section><!-- /screen-1 -->
@@ -1452,7 +1450,7 @@
     <!-- ─── SCREEN 2 : STRATÉGIE (bifurcation Route A / Route B) ── -->
     <section class="screen" id="screen-2">
       <div class="brick-card">
-        <div class="brick-kicker" id="s2-kicker">Étape 2 · Stratégie</div>
+        <div class="brick-kicker" id="s2-kicker">Stratégie</div>
         <h2 class="brick-title" id="s2-title">Voici l'ordre d'attaque.</h2>
         <p class="brick-subtitle" id="s2-subtitle">Les dettes les plus coûteuses d'abord : on s'en débarrasse méthodiquement.</p>
 
@@ -1461,7 +1459,6 @@
 
           <!-- Bloc rassurant vert -->
           <div class="route-a-sain-bloc">
-            <div class="route-a-sain-icon">✅</div>
             <div class="route-a-sain-content">
               <div class="route-a-sain-title">Tes dettes sont saines</div>
               <div class="route-a-sain-text" id="s2-ra-text">
@@ -1483,7 +1480,6 @@
 
           <!-- Ctx narrative cross-brique -->
           <div class="ctx-card" id="s2-ctx-card" style="display:none;">
-            <div class="ctx-icon">💡</div>
             <div class="ctx-text" id="s2-ctx-text">Chargement&hellip;</div>
           </div>
 
@@ -1497,7 +1493,6 @@
               <div class="methode-card-tick">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <div class="methode-card-emoji">⛄</div>
               <div class="methode-card-name">Boule de neige</div>
               <div class="methode-card-tagline">Rembourse la plus <strong>petite</strong> dette en premier. Chaque victoire motive la suivante.</div>
               <div class="methode-card-avantage">Motivation rapide</div>
@@ -1506,11 +1501,10 @@
             <!-- Avalanche -->
             <div class="methode-card" id="card-avalanche" role="button" tabindex="0"
               onclick="selectMethode('avalanche')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMethode('avalanche')">
-              <div class="methode-reco-pill" id="avalanche-reco" style="display:none;">★ Recommandé</div>
+              <div class="methode-reco-pill" id="avalanche-reco" style="display:none;">Recommandé</div>
               <div class="methode-card-tick">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <div class="methode-card-emoji">🏔️</div>
               <div class="methode-card-name">Avalanche</div>
               <div class="methode-card-tagline">Attaque le <strong>TAEG le plus élevé</strong> d'abord. Tu paies moins d'intérêts au total.</div>
               <div class="methode-card-avantage" id="avalanche-avantage">Moins d'intérêts</div>
@@ -1519,7 +1513,7 @@
           </div>
 
           <!-- Titre liste ordonnée -->
-          <div class="section-label" id="s2-liste-label">Ordre d'attaque — Boule de neige</div>
+          <div class="section-label" id="s2-liste-label">Ordre d'attaque : Boule de neige</div>
 
           <!-- Liste ordonnée des mauvaises dettes -->
           <div class="mauvaises-list" id="s2-mauvaises-list">
@@ -1581,7 +1575,6 @@
 
           <!-- Card surplus épargne (conditionnel) -->
           <div class="surplus-epargne-card" id="s2-surplus-card" style="display:none;">
-            <div class="surplus-icon">💰</div>
             <div class="surplus-content">
               <div class="surplus-title">Tu as un surplus d'épargne disponible</div>
               <div class="surplus-text" id="s2-surplus-text">
@@ -1594,20 +1587,20 @@
 
         <!-- ═══ CTA commun (Route A → S4, Route B → S3) ═══ -->
         <button class="btn-methode" id="btn-s2-next" onclick="onS2Next()" disabled>
-          <span id="btn-s2-label">Choisir cette méthode →</span>
+          <span id="btn-s2-label">Choisir cette méthode</span>
         </button>
 
       </div>
 
       <div class="nav-btns" style="padding:0 0.25rem;">
-        <button class="btn-back" onclick="goToScreen(1)">← Retour</button>
+        <button class="btn-back" onclick="goToScreen(1)">Retour</button>
       </div>
     </section>
 
     <!-- ─── SCREEN 3 : SIMULATION ── -->
     <section class="screen" id="screen-3">
       <div class="brick-card">
-        <div class="brick-kicker" id="s3-kicker">Étape 3 · Simulation</div>
+        <div class="brick-kicker" id="s3-kicker">Simulation</div>
         <h2 class="brick-title" id="s3-title">Combien de mois pour être libre ?</h2>
         <p class="brick-subtitle" id="s3-subtitle">Ajuste ton effort mensuel pour voir l'impact sur chaque dette.</p>
 
@@ -1624,17 +1617,15 @@
               oninput="onS3SliderInput(this.value)"
               aria-label="Surplus mensuel de remboursement" />
           </div>
-          <div class="s3-slider-hint" id="s3-slider-hint">En plus de tes mensualités actuelles — chaque euro supplémentaire réduit la durée.</div>
+          <div class="s3-slider-hint" id="s3-slider-hint">En plus de tes mensualités actuelles. Chaque euro supplémentaire réduit la durée.</div>
         </div>
 
         <!-- Synthèse liberté -->
         <div class="s3-liberte-bloc" id="s3-liberte-bloc">
-          <div class="s3-liberte-icon">🗓️</div>
           <div>
             <div class="s3-liberte-date" id="s3-liberte-date">—</div>
             <div class="s3-liberte-sub" id="s3-liberte-sub">Date estimée de remboursement complet</div>
             <div class="s3-economies-pill" id="s3-economies-pill" style="display:none;">
-              <span>💚</span>
               <span id="s3-economies-val">—</span> économisés vs. l'autre méthode
             </div>
           </div>
@@ -1659,7 +1650,6 @@
 
         <!-- Économies d'intérêts (si TAEG connus) -->
         <div class="s3-economies-card" id="s3-economies-card" style="display:none;">
-          <div class="s3-eco-icon">💚</div>
           <div>
             <div class="s3-eco-val" id="s3-eco-val">—</div>
             <div class="s3-eco-label" id="s3-eco-label">économisés en intérêts avec la méthode Avalanche</div>
@@ -1674,12 +1664,12 @@
 
         <!-- CTA -->
         <button class="btn-primary" id="btn-s3-next" onclick="onS3Next()" style="width:100%;">
-          <span id="btn-s3-label">Valider et continuer →</span>
+          <span id="btn-s3-label">Valider et continuer</span>
         </button>
 
       </div>
       <div class="nav-btns" style="padding:0 0.25rem;">
-        <button class="btn-back" onclick="goToScreen(2)">← Retour</button>
+        <button class="btn-back" onclick="goToScreen(2)">Retour</button>
       </div>
     </section>
 
@@ -1687,7 +1677,7 @@
     <section class="screen" id="screen-4">
 
       <div class="brick-card">
-        <div class="brick-kicker">Étape 4 · Engagement</div>
+        <div class="brick-kicker">Engagement</div>
         <h2 class="brick-title">Ton plan, et ce que tu en fais.</h2>
         <p class="brick-subtitle">Relis ce que tu viens de décider, puis choisis
           la seule chose que tu t'engages à tenir.</p>
@@ -1717,7 +1707,7 @@
       </div>
 
       <div class="nav-btns" style="padding:0 0.25rem;">
-        <button class="btn-back" onclick="goToScreen(s2Route === 'A' ? 2 : 3)">← Retour</button>
+        <button class="btn-back" onclick="goToScreen(s2Route === 'A' ? 2 : 3)">Retour</button>
       </div>
     </section>
 
@@ -1743,7 +1733,7 @@
           <div class="bpc-ring-pct" id="bpc-pct">0%</div>
         </div>
         <div>
-          <div class="bpc-kicker">Progression</div>
+          <div class="bpc-kicker">Ta progression</div>
           <div class="bpc-title">Gestion des dettes</div>
         </div>
       </div>
@@ -1816,7 +1806,7 @@ const DETTE_CONFIG = {
   },
   pret_etudiant: {
     label: 'Prêt étudiant', badge: 'jaune', badgeLabel: 'Contexte spécifique',
-    desc: 'Taux généralement faible — à surveiller.', color: '#FBBF24', taux: 1.5
+    desc: 'Taux généralement faible, à surveiller.', color: '#FBBF24', taux: 1.5
   },
   credit_conso: {
     label: 'Crédit conso', badge: 'orange', badgeLabel: 'Alerte',
@@ -1824,11 +1814,11 @@ const DETTE_CONFIG = {
   },
   decouvert_regulier: {
     label: 'Découvert régulier', badge: 'rouge', badgeLabel: 'Alerte forte',
-    desc: 'Frais élevés — à solder en priorité.', color: '#f87171', taux: 16
+    desc: 'Frais élevés, à solder en priorité.', color: '#f87171', taux: 16
   },
   credit_renouvelable: {
     label: 'Crédit renouvelable', badge: 'rouge', badgeLabel: 'Piège à intérêts',
-    desc: 'Taux très élevé — priorité absolue.', color: '#f87171', taux: 19.5
+    desc: 'Taux très élevé : priorité absolue.', color: '#f87171', taux: 19.5
   },
   paiement_fractionne: {
     label: 'Paiement fractionné (BNPL)', badge: 'orange', badgeLabel: 'Engagement court',
@@ -1923,16 +1913,15 @@ function checkPrerequisitesAndStart() {
         box-shadow:0 8px 40px rgba(0,0,0,.18); text-align:center;
         display:flex; flex-direction:column; gap:1rem;
       ">
-        <div style="font-size:1.5rem;">⚠️</div>
         <div style="font-family:'Inter',sans-serif; font-size:0.95rem; font-weight:600; color:var(--text,#1C1917);">
           La brique <strong>${missing}</strong> n'est pas encore terminée.
         </div>
         <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
-          Certaines données manqueront — les résultats seront moins précis.
+          Certaines données manqueront : les résultats seront moins précis.
         </div>
         <div style="display:flex; flex-direction:column; gap:0.625rem;">
           <a href="${ctaHref}" style="display:block;padding:0.75rem 1rem;background:var(--accent-strong,#2344AD);color:#fff;border-radius:var(--r-btn);font-weight:600;font-size:0.88rem;text-decoration:none;">
-            ${ctaLabel} →
+            ${ctaLabel}
           </a>
           <button onclick="document.getElementById('gate-overlay').remove(); goToScreen(1);"
             style="background:none;border:1px solid var(--border-subtle,#e5e7eb);border-radius:var(--r-btn);padding:0.65rem 1rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer;font-family:inherit;">
@@ -2399,13 +2388,13 @@ function updateSpeedometer() {
   const pillText = document.getElementById('speedo-pill-text');
   if (taux === null) {
     pill.className = 'speedo-status-pill vert';
-    pillText.textContent = 'Revenus non renseignés — taux non calculable';
+    pillText.textContent = 'Revenus non renseignés : taux non calculable';
   } else if (taux === 0) {
     pill.className = 'speedo-status-pill vert';
     pillText.textContent = 'En attente de saisie';
   } else if (taux < 20) {
     pill.className = 'speedo-status-pill vert';
-    pillText.textContent = 'Tu es largement dans les clous ✓';
+    pillText.textContent = 'Tu es largement dans les clous';
   } else if (taux < 35) {
     pill.className = 'speedo-status-pill orange';
     pillText.textContent = 'Attention, tu te rapproches de la limite';
@@ -2461,7 +2450,6 @@ function updateSpeedometer() {
 
 function updatePedaCard(taux, totalMens) {
   const card = document.getElementById('peda-card');
-  const icon = document.getElementById('peda-icon');
   const title = document.getElementById('peda-title');
   const text = document.getElementById('peda-text');
   const revenus = profil.revenus;
@@ -2470,25 +2458,21 @@ function updatePedaCard(taux, totalMens) {
 
   if (taux === null || taux === 0) {
     card.className = 'peda-card vert';
-    icon.textContent = '💡';
-    title.textContent = 'La règle des 35% — Comment ça marche ?';
+    title.textContent = 'La règle des 35 %, comment ça marche ?';
     text.innerHTML = `Le taux d'endettement = <strong>mensualités crédit ÷ revenus nets</strong>. La limite bancaire est fixée à <strong>35%</strong>.
       Saisis tes crédits en cours pour voir où tu en es.`;
   } else if (taux < 20) {
     card.className = 'peda-card vert';
-    icon.textContent = '✅';
-    title.textContent = 'La règle des 35% — Tu es dans les clous';
+    title.textContent = 'Règle des 35 % : tu es dans les clous';
     text.innerHTML = `Ton taux de <strong>${taux.toFixed(1)}%</strong> est bien en dessous de la limite des 35%.
       ${restCapacite !== null ? 'Il te reste <strong>' + restCapacite.toFixed(0) + ' €/mois</strong> de capacité d\'emprunt supplémentaire. Tu es en bonne position pour un projet immo si tu le souhaites.' : 'Tu es en bonne position. Renseigne tes revenus pour voir ta marge exacte.'}`;
   } else if (taux < 35) {
     card.className = 'peda-card orange';
-    icon.textContent = '⚠️';
-    title.textContent = 'La règle des 35% — Attention à la limite';
-    text.innerHTML = `Ton taux est à <strong>${taux.toFixed(1)}%</strong> — ${restCapacite !== null ? 'il te reste seulement <strong>' + restCapacite.toFixed(0) + ' €/mois</strong> de marge avant la limite bancaire de 35%' : 'marge avant la limite à calculer (renseigne tes revenus)'}. Un nouveau crédit (prêt immo notamment) pourrait être difficile à obtenir.`;
+    title.textContent = 'Règle des 35 % : tu approches de la limite';
+    text.innerHTML = `Ton taux est à <strong>${taux.toFixed(1)}%</strong> : ${restCapacite !== null ? 'il te reste seulement <strong>' + restCapacite.toFixed(0) + ' €/mois</strong> de marge avant la limite bancaire de 35%' : 'marge avant la limite à calculer (renseigne tes revenus)'}. Un nouveau crédit (prêt immo notamment) pourrait être difficile à obtenir.`;
   } else {
     card.className = 'peda-card rouge';
-    icon.textContent = '🚨';
-    title.textContent = 'La règle des 35% — Tu es au-delà de la limite';
+    title.textContent = 'Règle des 35 % : tu dépasses la limite';
     text.innerHTML = `Ton taux est à <strong>${taux.toFixed(1)}%</strong>, au-dessus de la limite bancaire des 35%.
       Dans cet état, obtenir un crédit supplémentaire est très difficile. On va construire un plan pour réduire ce taux.`;
   }
@@ -2610,7 +2594,7 @@ function buildScreen2RouteA() {
   methodeChoisie = 'route_a';
   const btn = document.getElementById('btn-s2-next');
   btn.disabled = false;
-  document.getElementById('btn-s2-label').textContent = 'Continuer →';
+  document.getElementById('btn-s2-label').textContent = 'Continuer';
 
   // Autosave S2
   autosaveS2();
@@ -2635,7 +2619,7 @@ function buildScreen2RouteB(mauvaises) {
     document.getElementById('avalanche-avantage').textContent = 'Ordre partiel (TAEG incomplets)';
   } else {
     // Aucun TAEG : mention sur avalanche que les données sont insuffisantes
-    document.getElementById('avalanche-avantage').textContent = 'TAEG manquant — ordre approximatif';
+    document.getElementById('avalanche-avantage').textContent = 'TAEG manquant : ordre approximatif';
   }
 
   // Ctx narrative : surplus épargne ?
@@ -2649,7 +2633,7 @@ function buildScreen2RouteB(mauvaises) {
   // Bouton désactivé jusqu'à sélection
   const btn = document.getElementById('btn-s2-next');
   btn.disabled = true;
-  document.getElementById('btn-s2-label').textContent = 'Choisir cette méthode →';
+  document.getElementById('btn-s2-label').textContent = 'Choisir cette méthode';
 }
 
 /* ─── Rendre la liste ordonnée des mauvaises dettes ─── */
@@ -2660,11 +2644,11 @@ function renderMauvaisesList(methode) {
   if (methode === 'boule_de_neige') {
     // Plus petit capital en premier — même critère que le moteur de simulation.
     mauvaises.sort((a, b) => capitalRestant(a) - capitalRestant(b));
-    document.getElementById('s2-liste-label').textContent = 'Ordre d\'attaque — Boule de neige';
+    document.getElementById('s2-liste-label').textContent = 'Ordre d\'attaque : Boule de neige';
   } else {
     // TAEG le plus élevé en premier.
     mauvaises.sort((a, b) => taegEffectif(b) - taegEffectif(a));
-    document.getElementById('s2-liste-label').textContent = 'Ordre d\'attaque — Avalanche';
+    document.getElementById('s2-liste-label').textContent = 'Ordre d\'attaque : Avalanche';
   }
 
   const list = document.getElementById('s2-mauvaises-list');
@@ -2691,8 +2675,8 @@ function renderMauvaisesList(methode) {
     // méthode désigne. L'écrire sur chaque ligne revenait à qualifier la dette
     // la moins chère de « plus coûteuse ».
     const pourquoi = i > 0 ? '' : (methode === 'boule_de_neige'
-      ? 'La plus petite — soldée en premier, pour la première victoire'
-      : 'La plus chère — attaquée en premier, pour payer moins d\'intérêts');
+      ? 'La plus petite, soldée en premier, pour la première victoire'
+      : 'La plus chère, attaquée en premier, pour payer moins d\'intérêts');
 
     const row = document.createElement('div');
     row.className = 'mauvaise-row';
@@ -2734,7 +2718,7 @@ function selectMethode(m) {
   // Activer le bouton CTA
   const btn = document.getElementById('btn-s2-next');
   btn.disabled = false;
-  document.getElementById('btn-s2-label').textContent = `Je choisis la méthode ${m === 'boule_de_neige' ? 'Boule de neige' : 'Avalanche'} →`;
+  document.getElementById('btn-s2-label').textContent = `Je choisis la méthode ${m === 'boule_de_neige' ? 'Boule de neige' : 'Avalanche'}`;
 
   // Autosave
   autosaveS2();
@@ -3336,7 +3320,7 @@ let s4Engagement = null;
 const S4_NOTIONS = [
   {
     titre: 'Toutes les dettes ne jouent pas le même rôle',
-    corps: '<p>Une dette qui finance quelque chose de durable — un logement, des études — '
+    corps: '<p>Une dette qui finance quelque chose de durable (un logement, des études) '
          + 'ne joue pas le même rôle qu\'une dette qui finance une dépense déjà consommée.</p>'
          + '<p>Ce n\'est pas une question de morale, mais de <strong>garantie</strong>. '
          + 'Un crédit immobilier a un taux bas parce que la banque a le bien en face. '
@@ -3345,7 +3329,7 @@ const S4_NOTIONS = [
   {
     titre: 'Le TAEG : le seul chiffre qui permet de comparer',
     corps: '<p>Un crédit ne se juge pas à sa mensualité. Une mensualité basse peut simplement '
-         + 'cacher une durée longue — et un coût total plus élevé.</p>'
+         + 'cacher une durée longue, et un coût total plus élevé.</p>'
          + '<p>Le <strong>TAEG</strong> (taux annuel effectif global) réunit le taux, les frais '
          + 'de dossier et l\'assurance obligatoire en un seul pourcentage. C\'est le seul chiffre '
          + 'qui met deux offres côte à côte, et il doit figurer sur toute offre de crédit.</p>'
@@ -3381,19 +3365,19 @@ function buildScreen4() {
   /* ─── Le plan relu ─── */
   const lignes = [];
   lignes.push(['Méthode', nomMethode + (methodeChoisie === 'avalanche'
-    ? ' — la dette la plus chère d\'abord'
-    : ' — la plus petite dette d\'abord')]);
+    ? ', la dette la plus chère d\'abord'
+    : ', la plus petite dette d\'abord')]);
   if (prem) {
-    lignes.push(['Tu attaques', '<strong>' + cfgP.label + '</strong> — '
+    lignes.push(['Tu attaques', '<strong>' + cfgP.label + '</strong> : '
       + Math.round(prem.capital).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' € restants']);
   }
   lignes.push(['Effort mensuel', '<strong>'
     + Math.round(totalMens + s3SurplusMensuel).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0') + ' €</strong>/mois'
     + (s3SurplusMensuel > 0
-        ? ' — dont ' + s3SurplusMensuel + ' € que tu ajoutes'
-        : ' — tes mensualités actuelles')]);
+        ? ', dont ' + s3SurplusMensuel + ' € que tu ajoutes'
+        : ', tes mensualités actuelles')]);
   if (sim) {
-    lignes.push(['Libre en', '<strong>' + moisToDateLiberte(sim.moisLiberte) + '</strong> — dans '
+    lignes.push(['Libre en', '<strong>' + moisToDateLiberte(sim.moisLiberte) + '</strong> : dans '
       + sim.moisLiberte + ' mois']);
     if (sim.hasTaeg) {
       lignes.push(['Intérêts restants', Math.round(sim.totalInterets).toLocaleString('fr-FR').replace(/\u202F/g,'\u00A0')
@@ -3465,7 +3449,7 @@ function choisirEngagement(id) {
   });
   const btn = document.getElementById('btn-s4-finir');
   btn.disabled = false;
-  document.getElementById('btn-s4-label').textContent = 'Je m\'engage — terminer la brique →';
+  document.getElementById('btn-s4-label').textContent = 'Terminer la brique';
 }
 
 /* ─── Terminer : la brique écrit enfin dans la plateforme ─── */
@@ -3601,12 +3585,7 @@ function updateProgressPanel(screenIdx) {
     }
     dots.innerHTML = html;
   }
-  const circ = 176; // 2π × 28
-  const pct = Math.round((screenIdx / TOTAL) * 100);
-  const arc = document.getElementById('bpc-ring-arc');
-  if (arc) arc.style.strokeDashoffset = circ * (1 - pct / 100);
-  const pctEl = document.getElementById('bpc-pct');
-  if (pctEl) pctEl.textContent = pct + '%';
+  majAnneau(screenIdx, TOTAL);   // l'ecran 0 est l'accueil
 
   for (let i = 1; i <= TOTAL; i++) {
     const step = document.getElementById(`step-${i}`);

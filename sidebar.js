@@ -21,22 +21,22 @@
   // index.html = onboarding pré-auth, auth.html = connexion → pas de sidebar
   if (!isDashboard && !isPlan && !isBrique && !isProfil && !isSimulateur) return;
 
-  // ── Breadcrumb & titre contextuels ───────────────────────────
+  // ── Titre contextuel ───────────────────────────
   function getBreadcrumb() {
-    if (isDashboard) return { title: 'Dashboard', crumb: '' };
-    if (isPlan)      return { title: 'Mon plan', crumb: '\u00b7\u00a0\u00a0Dashboard\u00a0/\u00a0<b>Mon plan</b>' };
-    if (isProfil)    return { title: 'Profil', crumb: '\u00b7\u00a0\u00a0Dashboard\u00a0/\u00a0<b>Profil</b>' };
-    if (isSimulateur) { var st = page === 'simulateur-budget.html' ? 'Simulateur de budget' : "Simulateur d'emprunt"; return { title: 'Simulateur', crumb: '\u00b7\u00a0\u00a0Dashboard\u00a0/\u00a0<b>' + st + '</b>' }; }
+    if (isDashboard) return { title: 'Tableau de bord' };
+    if (isPlan)      return { title: 'Mon plan' };
+    if (isProfil)    return { title: 'Profil' };
+    if (isSimulateur) return { title: page === 'simulateur-budget.html' ? 'Simulateur de budget' : "Simulateur d'emprunt" };
     if (isBrique) {
       // Priorité 1 : attribut data-brick-name sur le <body>
       const bodyName = document.body.getAttribute('data-brick-name');
-      if (bodyName) return { title: bodyName, crumb: '\u00b7\u00a0\u00a0Dashboard\u00a0/\u00a0<b>' + bodyName + '</b>' };
+      if (bodyName) return { title: bodyName };
       // Priorité 2 : premier élément avec .brick-title ou .brique-title (pas h1 générique)
       const el = document.querySelector('.brick-title, .brique-title');
       const nom = el ? el.textContent.trim().slice(0, 40) : 'Brique';
-      return { title: nom, crumb: '\u00b7\u00a0\u00a0Dashboard\u00a0/\u00a0<b>' + nom + '</b>' };
+      return { title: nom };
     }
-    return { title: 'Fundamentals', crumb: '' };
+    return { title: 'Fundamentals' };
   }
 
   function getActiveNav() {
@@ -100,8 +100,8 @@
       box-shadow: 0 4px 14px rgba(28,25,23,.35);
     }
     html.dark .f-sb-mark {
-      background: #17172e;
-      color: #8F8CD4;
+      background: #272420;
+      color: #8FA7EC;
       border: none;
     }
     .f-sb-wordmark {
@@ -224,7 +224,7 @@
     .f-sb-avatar-row {
       display: flex; align-items: center;
       height: 48px; padding: 0 14px;
-      overflow: hidden;
+      overflow: hidden; text-decoration: none;
     }
     .f-sb-avatar-circle {
       width: 36px; height: 36px; border-radius: 50%;
@@ -236,7 +236,7 @@
       flex-shrink: 0;
     }
     html.dark .f-sb-avatar-circle {
-      background: linear-gradient(135deg, #3F63D2, #2F55C8);
+      background: var(--accent-fill, #2344AD);
       color: #fff;
       border-color: rgba(255,255,255,.08);
     }
@@ -281,15 +281,6 @@
       color: var(--text, #1C1917); letter-spacing: -.01em;
     }
     html.dark .f-ctx-title { color: var(--text, #F5F5F4); }
-    .f-ctx-breadcrumb {
-      font-size: 12.5px;
-      color: var(--text-muted, #78716C);
-    }
-    html.dark .f-ctx-breadcrumb { color: var(--text-muted, #A8A29E); }
-    .f-ctx-breadcrumb b {
-      color: var(--text, #1C1917); font-weight: 500;
-    }
-    html.dark .f-ctx-breadcrumb b { color: var(--text, #F5F5F4); }
 
     .f-ctx-right {
       display: flex; align-items: center; gap: 8px;
@@ -318,7 +309,7 @@
       transition: transform 200ms cubic-bezier(.4,0,.2,1);
     }
     html.dark .f-tt-knob {
-      background: #1C1B33;
+      background: #24211D;
       transform: translateX(20px);
     }
     .f-tt-sun {
@@ -392,7 +383,6 @@
       .f-ctx-header { padding: 0 1rem; gap: 10px; }
       .f-ctx-left { min-width: 0; flex: 1 1 auto; overflow: hidden; }
       .f-ctx-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .f-ctx-breadcrumb { display: none; }
       .f-ctx-right { flex: 0 0 auto; }
     }
 
@@ -427,7 +417,7 @@
             <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
           </svg>
         </span>
-        <span class="f-sb-label">Dashboard</span>
+        <span class="f-sb-label">Tableau de bord</span>
       </a>
       <a href="dashboard.html#explorer-section" class="f-sidebar-item${activeNav==='explorer'?' active':''}" id="f-sidebar-explorer">
         <span class="f-sb-ico" aria-hidden="true">
@@ -440,19 +430,19 @@
       </a>
     </div>
     <div class="f-sidebar-bottom">
-      <div class="f-sb-avatar-row">
+      <a class="f-sb-avatar-row" href="profil.html">
         <div class="f-sb-avatar-circle" id="f-sb-avatar-circle">?</div>
         <div class="f-sb-avatar-info">
-          <div class="f-sb-avatar-name" id="f-sb-avatar-name">—</div>
-          <div class="f-sb-avatar-sub">Bêta</div>
+          <div class="f-sb-avatar-name" id="f-sb-avatar-name"></div>
+          <div class="f-sb-avatar-sub">Mon profil</div>
         </div>
-      </div>
+      </a>
     </div>
   `;
   document.body.appendChild(sidebar);
 
   // ── Ctx-header ────────────────────────────────────────────────
-  const { title, crumb } = getBreadcrumb();
+  const { title } = getBreadcrumb();
   const ctxHeader = document.createElement('div');
   ctxHeader.className = 'f-ctx-header';
   ctxHeader.id = 'f-ctx-header';
@@ -462,7 +452,6 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
       <span class="f-ctx-title">${title}</span>
-      ${crumb ? `<span class="f-ctx-breadcrumb">${crumb}</span>` : ''}
     </div>
     <div class="f-ctx-right nav-right" id="nav-right-slot">
       <button class="f-theme-toggle" id="f-theme-toggle" type="button" aria-label="Basculer le thème">
@@ -584,7 +573,7 @@
         '</div>' +
         '<div class="f-sb-invite">' +
           '<p class="f-sb-invite-txt">Connecte-toi ou cr\u00e9e un compte pour retrouver ton parcours et conserver ta progression.</p>' +
-          '<a class="f-sb-invite-cta" href="auth.html?signup=1">Cr\u00e9er mon compte \u2192</a>' +
+          '<a class="f-sb-invite-cta" href="auth.html?signup=1">Cr\u00e9er mon compte</a>' +
         '</div>';
     }
   }

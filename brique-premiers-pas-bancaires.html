@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fundamentals — Premiers pas bancaires</title>
+<title>Premiers pas bancaires | Fundamentals</title>
   <!-- Page derriere authentification : l'indexer ne montrerait qu'un
        formulaire de connexion dans les resultats. Pas de Disallow dans
        robots.txt en revanche, sinon Google ne pourrait pas lire ce noindex. -->
@@ -493,7 +493,6 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
           <p class="kick" style="margin:.5rem 0 .75rem">Qu&rsquo;est-ce qui t&rsquo;am&egrave;ne&nbsp;?</p>
           <div class="q-opts" id="motifs" style="margin-bottom:1.75rem"></div>
           <button type="button" class="btn-hero" onclick="goToScreen(1)">Commencer par les bases
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div></div>
       </section>
@@ -635,43 +634,43 @@ function preremplir() {
 
 /* ═══ Le schéma ═══ */
 const NOTIONS = {
-  compte: { e:'🏦', t:'Ton compte courant', r:'Là où tout passe',
+  compte: { t:'Ton compte courant', r:'Là où tout passe',
     p:'C’est le point de passage de tout : ce que tu reçois y atterrit, ce que tu dépenses en sort. ' +
-      'Il ne rapporte rien — ce n’est pas son rôle. Son rôle est de faire circuler.',
-    sm:'💼', st:'Tu commences un job ou tu touches une bourse. On te demande un <b>RIB</b> : ' +
+      'Il ne rapporte rien : ce n’est pas son rôle. Son rôle est de faire circuler.',
+    st:'Tu commences un job ou tu touches une bourse. On te demande un <b>RIB</b> : ' +
       'c’est la carte d’identité de ton compte, celle qu’on donne pour être payé.',
-    mot:'<b>IBAN</b> — le numéro de ton compte, celui du RIB. On le donne sans crainte pour ' +
+    mot:'<b>IBAN</b> : le numéro de ton compte, celui du RIB. On le donne sans crainte pour ' +
       '<b>recevoir</b> de l’argent : il ne permet à personne de se servir.' },
-  paiement: { e:'💳', t:'Payer', r:'Carte, virement, prélèvement',
+  paiement: { t:'Payer', r:'Carte, virement, prélèvement',
     p:'La <b>carte</b> sert à payer sur le moment. Le <b>virement</b>, c’est toi qui envoies quand ' +
       'tu veux. Le <b>prélèvement</b>, c’est l’inverse : tu autorises quelqu’un à venir se servir ' +
       'chaque mois. C’est pratique, et c’est ce qui demande le plus d’attention.',
-    sm:'🏠', st:'Ton loyer part tout seul le 5 : c’est un <b>prélèvement</b>. ' +
+    st:'Ton loyer part tout seul le 5 : c’est un <b>prélèvement</b>. ' +
       'Tu rembourses 20 € à un ami : c’est un <b>virement</b>.',
-    mot:'<b>Autorisation de prélèvement</b> — révocable quand tu veux, et un prélèvement contesté ' +
+    mot:'<b>Autorisation de prélèvement</b> : révocable quand tu veux, et un prélèvement contesté ' +
       'peut être remboursé dans les semaines qui suivent.' },
-  decouvert: { e:'📉', t:'Manquer', r:'Le découvert et ses frais',
+  decouvert: { t:'Manquer', r:'Le découvert et ses frais',
     p:'Deux situations très différentes. Le découvert <b>autorisé</b> : convenu d’avance, avec un ' +
       'plafond et un tarif connus. Le découvert <b>non autorisé</b> : tu passes en dessous sans ' +
       'accord, et là chaque opération peut déclencher des frais.',
-    sm:'⚠️', st:'Un prélèvement se présente alors que le compte est vide. Sans découvert autorisé, ' +
-      'il est <b>rejeté</b> — et le rejet se facture.',
-    mot:'<b>Agios</b> — le prix du découvert, calculé au jour le jour. Trois jours dans le rouge ' +
+    st:'Un prélèvement se présente alors que le compte est vide. Sans découvert autorisé, ' +
+      'il est <b>rejeté</b>, et le rejet se facture.',
+    mot:'<b>Agios</b> : le prix du découvert, calculé au jour le jour. Trois jours dans le rouge ' +
       'coûtent moins que trente : c’est une durée, pas une amende fixe.' },
-  epargne: { e:'🐖', t:'Mettre de côté', r:'L’épargne comme barrière',
+  epargne: { t:'Mettre de côté', r:'L’épargne comme barrière',
     p:'L’intérêt n’est pas le rendement, il est faible. L’intérêt, c’est que l’argent n’est plus ' +
       'sur le compte courant, donc plus à portée de carte. C’est une barrière, pas un placement.',
-    sm:'🔧', st:'Ton téléphone tombe. Si tu as 200 € de côté, c’est un ennui. ' +
+    st:'Ton téléphone tombe. Si tu as 200 € de côté, c’est un ennui. ' +
       'Sinon, c’est un découvert, puis des frais.',
-    mot:'<b>Livret</b> — disponible à tout moment, sans frais et sans risque. Le premier produit ' +
+    mot:'<b>Livret</b> : disponible à tout moment, sans frais et sans risque. Le premier produit ' +
       'd’épargne, et souvent le seul dont on a besoin au début.' },
-  credit: { e:'🔑', t:'Emprunter', r:'Le crédit, plus tard',
+  credit: { t:'Emprunter', r:'Le crédit, plus tard',
     p:'Un jour tu voudras une voiture, financer des études, plus tard un logement. La banque dira ' +
       'oui ou non en regardant ce que tu as fait <b>avant</b>. C’est le seul service où ton ' +
       'passé compte vraiment.',
-    sm:'🗓️', st:'Quelques années plus tard, tu demandes un prêt. On regarde tes relevés des derniers mois : revenus ' +
+    st:'Quelques années plus tard, tu demandes un prêt. On regarde tes relevés des derniers mois : revenus ' +
       'réguliers, pas d’incident, un peu d’épargne. <b>Tout se joue avant.</b>',
-    mot:'<b>Taux d’endettement</b> — la part de tes revenus qui part en remboursements. ' +
+    mot:'<b>Taux d’endettement</b> : la part de tes revenus qui part en remboursements. ' +
       'C’est le premier chiffre que la banque calcule.' }
 };
 /* L'ordre des satellites suit ce que la personne a dit : celui qui la
@@ -724,8 +723,7 @@ function buildComprendre() {
   const jauges = (k !== 'credit') ? '' :
     '<div class="obs-in"><p class="obs-h">Ce qu’elle regarde, concrètement</p>' +
     '<div class="obs-g">' + OBSERVE.map(function (o) {
-      return '<div class="og"><span class="e" aria-hidden="true">' + o[0] + '</span>' +
-             '<b>' + o[1] + '</b><span>' + o[2] + '</span></div>';
+      return '<div class="og"><b>' + o[0] + '</b><span>' + o[1] + '</span></div>';
     }).join('') + '</div></div>';
 
   const prio = estPrioritaire(k) ? '<span class="nt-pr">pour toi</span>' : '';
@@ -734,10 +732,10 @@ function buildComprendre() {
     '<div class="nt">' +
       '<div class="rail">' + rail + '</div>' +
       '<div class="nt-b" aria-live="polite">' +
-        '<div class="nt-h"><span class="nt-e" aria-hidden="true">' + n.e + '</span>' +
+        '<div class="nt-h"><span class="nt-e" aria-hidden="true">' + (notionIdx + 1) + '</span>' +
           '<span class="nt-t"><b>' + n.t + '</b><span>' + n.r + '</span></span>' + prio + '</div>' +
         '<p class="nt-p">' + n.p + '</p>' +
-        '<div class="nt-sit"><span class="m">' + n.sm + '</span><span class="t">' + n.st + '</span></div>' +
+        '<div class="nt-sit"><span class="t">' + n.st + '</span></div>' +
         jauges +
         '<p class="nt-mot">' + n.mot + '</p>' +
       '</div>' +
@@ -878,14 +876,14 @@ function buildToi() {
 
 /* portrait vivant, dans le panneau latéral */
 const PORTRAIT = {
-  statut:  { lycee:['🎓','Au lycée'], etudiant:['🎓','Étudiant'], alternance:['🔧','En alternance'],
-             emploi:['💼','En emploi'], autre:['•','Autre situation'] },
-  logement:{ parents:['🏡','Chez tes parents'], seul:['🔑','Tu vis seul ou en coloc'] },
-  revenus: { regulier:['📅','Rentrées régulières'], irregulier:['〰️','Rentrées irrégulières'],
-             variable:['〰️','Rentrées variables'] },
-  voyage:  { jamais:['🇪🇺','Zone euro uniquement'], parfois:['✈️','Parfois hors zone euro'],
-             souvent:['✈️','Souvent hors zone euro'] },
-  findemois:{ jamais:['✅','Jamais à zéro'], parfois:['⚠️','Parfois à zéro'], souvent:['⚠️','Souvent à zéro'] }
+  statut:  { lycee:'Au lycée', etudiant:'Étudiant', alternance:'En alternance',
+             emploi:'En emploi', autre:'Autre situation' },
+  logement:{ parents:'Chez tes parents', seul:'Tu vis seul ou en coloc' },
+  revenus: { regulier:'Rentrées régulières', irregulier:'Rentrées irrégulières',
+             variable:'Rentrées variables' },
+  voyage:  { jamais:'Zone euro uniquement', parfois:'Parfois hors zone euro',
+             souvent:'Souvent hors zone euro' },
+  findemois:{ jamais:'Jamais à zéro', parfois:'Parfois à zéro', souvent:'Souvent à zéro' }
 };
 
 function majPortrait() {
@@ -896,8 +894,8 @@ function majPortrait() {
     const v = A[q.cle];
     const p = v && PORTRAIT[q.cle] ? PORTRAIT[q.cle][v] : null;
     return '<div class="pt-i' + (p ? ' on' : '') + '">' +
-      '<span class="pt-m">' + (p ? p[0] : '·') + '</span>' +
-      '<span class="pt-t">' + (p ? '<b>' + p[1] + '</b>' : '—') + '</span></div>';
+      '<span class="pt-m">' + (p ? '&#10003;' : '·') + '</span>' +
+      '<span class="pt-t">' + (p ? '<b>' + p + '</b>' : '—') + '</span></div>';
   }).join('');
   const rien = !QUESTIONS.some(function (q) { return !!A[q.cle]; });
   document.getElementById('portrait').innerHTML = rien
@@ -976,10 +974,10 @@ function besoins() {
 }
 
 const OBSERVE = [
-  ['📅','La régularité','Un revenu qui tombe à date rassure plus qu’un gros revenu irrégulier.'],
-  ['⚠️','Les incidents','C’est ce qui marque le plus, et s’efface le plus lentement.'],
-  ['⏳','L’ancienneté','Une relation qui dure compte. En changer chaque année pèse.'],
-  ['🐖','Ton épargne','Même de petites sommes régulières : tu sais tenir un engagement.']
+  ['La régularité','Un revenu qui tombe à date rassure plus qu’un gros revenu irrégulier.'],
+  ['Les incidents','C’est ce qui marque le plus, et s’efface le plus lentement.'],
+  ['L’ancienneté','Une relation qui dure compte. En changer chaque année pèse.'],
+  ['Ton épargne','Même de petites sommes régulières : tu sais tenir un engagement.']
 ];
 
 function buildScreen3() {
@@ -1032,7 +1030,7 @@ function buildScreen3() {
       : '<p>Chaque banque doit t’envoyer une fois par an un <b>récapitulatif des frais</b> ' +
         'qu’elle t’a prélevés. Trois lignes suffisent à le lire : la <b>tenue de compte</b>, la ' +
         '<b>cotisation de carte</b>, et les <b>frais d’incident</b>. ' +
-        (jeune ? 'À ton âge, les deux premières sont souvent allégées — vérifie que c’est bien le cas chez toi.' : '') +
+        (jeune ? 'À ton âge, les deux premières sont souvent allégées. Vérifie que c’est bien le cas chez toi.' : '') +
         '</p><em>Ces trois lignes sont sur ton relevé annuel de frais : c’est là qu’il faut regarder. ' +
         'On n’affiche pas de montants ici, ils changent chaque année et d’une banque à l’autre.</em>') + '</div>';
 
@@ -1114,7 +1112,7 @@ function buildScreen4() {
       '<p class="kick" style="margin-bottom:.5rem">On referme</p>' +
       '<p class="boucle-t">' + ouverture + '</p>' +
       '<p class="boucle-p">Tu sais maintenant ce que fait chaque pièce, ce qui te va, et ce que ' +
-      'ta banque regarde. La suite, c’est de savoir où va ton argent — c’est exactement ' +
+      'ta banque regarde. La suite, c’est de savoir où va ton argent. C’est exactement ' +
       'l’objet de la brique <b>Stabilise ton mois</b>.</p></div></div>';
   }
 

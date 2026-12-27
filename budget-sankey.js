@@ -281,9 +281,9 @@
 
     // ── Titres ──
     if (incomeHasChildren) html += title(xIncLeaf + barW / 2, 'DÉTAIL');
-    html += title(xIncGroup + barW / 2, 'REVENUS');
-    html += title(xBudget + barW / 2, 'BUDGET');
-    html += title(xExpGroup + barW / 2, expenseHasChildren ? 'CATÉGORIES' : 'RÉPARTITION');
+    html += title(xIncGroup + barW / 2, 'Revenus');
+    html += title(xBudget + barW / 2, 'Budget');
+    html += title(xExpGroup + barW / 2, expenseHasChildren ? 'Catégories' : 'Répartition');
     if (expenseHasChildren) html += title(xExpLeaf + barW / 2, 'DÉTAIL');
 
     // ── Étiquettes ──

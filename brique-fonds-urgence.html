@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Fundamentals — Épargne de précaution</title>
+  <title>Épargne de précaution | Fundamentals</title>
   <!-- Page derriere authentification : l'indexer ne montrerait qu'un
        formulaire de connexion dans les resultats. Pas de Disallow dans
        robots.txt en revanche, sinon Google ne pourrait pas lire ce noindex. -->
@@ -1711,7 +1711,7 @@
           </div>
         </div>
         <div class="shield-stack" id="shield-stack-header">
-          <div class="shield-slot locked" data-slot="3" data-palier-key="solide" role="button" tabindex="0" aria-label="Palier 3 — sécurité solide">
+          <div class="shield-slot locked" data-slot="3" data-palier-key="solide" role="button" tabindex="0" aria-label="Palier 3 : sécurité solide">
             <div class="shield-tooltip" data-tooltip-for="3">Palier 3 verrouillé</div>
             <svg class="shield-svg" viewBox="0 0 64 78" aria-hidden="true">
               <path class="shield-bg" d="M32 2 L60 12 L60 38 Q60 62 32 76 Q4 62 4 38 L4 12 Z"/>
@@ -1719,7 +1719,7 @@
               <text class="shield-amount" x="32" y="48" data-amount-slot="3">—</text>
             </svg>
           </div>
-          <div class="shield-slot locked" data-slot="2" data-palier-key="utile" role="button" tabindex="0" aria-label="Palier 2 — sécurité utile (recommandé)">
+          <div class="shield-slot locked" data-slot="2" data-palier-key="utile" role="button" tabindex="0" aria-label="Palier 2 : sécurité utile (recommandé)">
             <div class="shield-tooltip" data-tooltip-for="2">Palier 2 verrouillé</div>
             <svg class="shield-svg" viewBox="0 0 64 78" aria-hidden="true">
               <path class="shield-bg" d="M32 2 L60 12 L60 38 Q60 62 32 76 Q4 62 4 38 L4 12 Z"/>
@@ -1727,7 +1727,7 @@
               <text class="shield-amount" x="32" y="48" data-amount-slot="2">—</text>
             </svg>
           </div>
-          <div class="shield-slot locked" data-slot="1" data-palier-key="coussin" role="button" tabindex="0" aria-label="Palier 1 — premier coussin">
+          <div class="shield-slot locked" data-slot="1" data-palier-key="coussin" role="button" tabindex="0" aria-label="Palier 1 : premier coussin">
             <div class="shield-tooltip" data-tooltip-for="1">Palier 1 verrouillé</div>
             <svg class="shield-svg" viewBox="0 0 64 78" aria-hidden="true">
               <path class="shield-bg" d="M32 2 L60 12 L60 38 Q60 62 32 76 Q4 62 4 38 L4 12 Z"/>
@@ -1741,7 +1741,7 @@
       <!-- ═══ SCREEN 1 — Ce qu'on sait déjà ═══ -->
       <div id="screen-1" class="screen active-screen">
         <div class="brick-card">
-          <div class="brick-kicker">ÉTAPE 1 / 4 · CE QU'ON SAIT DÉJÀ</div>
+          <div class="brick-kicker">Ce qu'on sait déjà</div>
           <h2 class="brick-title">On reprend ton profil.</h2>
           <p class="brick-subtitle">Tu peux corriger. Le calcul s'ajuste.</p>
 
@@ -1750,11 +1750,11 @@
             <!-- Watermark bouclier SVG -->
             <svg class="bmc-watermark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l7 4v6c0 4.4-3.1 8.1-7 9.9C8.1 20.1 5 16.4 5 12V6l7-4z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
             <!-- Kicker texte nu -->
-            <div class="bmc-kicker">• ÉTAPE PRÉALABLE</div>
+            <div class="bmc-kicker">Étape préalable</div>
             <div class="bmc-title">Un budget précis, des résultats fiables.</div>
-            <div class="bmc-sub">Complète la brique Budget pour que tes charges vitales soient calculées automatiquement — ou saisis un montant manuellement.</div>
+            <div class="bmc-sub">Complète la brique Budget pour que tes charges vitales soient calculées automatiquement, ou saisis un montant manuellement.</div>
             <div class="bmc-actions">
-              <a href="brique-budget-base.html" class="bmc-btn-primary">Commencer le Budget →</a>
+              <a href="brique-budget-base.html" class="bmc-btn-primary">Commencer le Budget</a>
               <span id="bmc-dismiss" class="bmc-manual">Saisir manuellement</span>
             </div>
           </div>
@@ -1764,7 +1764,7 @@
             <div class="resume-kicker">Reprendre où tu t'es arrêté·e</div>
             <p class="resume-text">Tu avais commencé cette brique. <em>Continuer ?</em></p>
             <div class="resume-actions">
-              <button class="btn-hero-primary" id="btn-resume" style="padding:0.5rem 1.125rem;font-size:0.825rem;">Reprendre →</button>
+              <button class="btn-hero-primary" id="btn-resume" style="padding:0.5rem 1.125rem;font-size:0.825rem;">Reprendre</button>
               <button class="btn-hero-secondary" onclick="dismissResume()">Recommencer</button>
             </div>
           </div>
@@ -1781,7 +1781,7 @@
             <div class="field-group">
               <label class="field-label" for="input-epargne">
                 Épargne disponible
-                <span class="badge-prefilled" id="badge-epargne" style="display:none">✓ Pré-rempli</span>
+                <span class="badge-prefilled" id="badge-epargne" style="display:none">Pré-rempli</span>
               </label>
               <div class="euro-wrap">
                 <input type="number" id="input-epargne" class="field-input" placeholder="ex : 500" min="0" inputmode="numeric" aria-label="Épargne disponible en euros"/>
@@ -1794,7 +1794,7 @@
             <div class="field-group">
               <label class="field-label" for="input-charges-vitales">
                 Charges vitales, chaque mois
-                <span class="badge-prefilled" id="badge-charges" style="display:none">✓ Pré-rempli</span>
+                <span class="badge-prefilled" id="badge-charges" style="display:none">Pré-rempli</span>
               </label>
               <div class="euro-wrap">
                 <input type="number" id="input-charges-vitales" class="field-input" placeholder="ex : 900" min="0" inputmode="numeric" aria-label="Charges vitales mensuelles"/>
@@ -1820,7 +1820,7 @@
                 <input type="number" id="input-epargne-mensuelle" class="field-input" placeholder="optionnel" min="0" inputmode="numeric" aria-label="Épargne mensuelle actuelle"/>
                 <span class="euro-suffix">€</span>
               </div>
-              <div class="field-help">Facultatif — même 5 € par mois comptent.</div>
+              <div class="field-help">Facultatif. Même 5 € par mois comptent.</div>
             </div>
           </div>
 
@@ -1828,7 +1828,7 @@
           <div class="nav-btns" style="margin-top:1.5rem;">
             <span></span>
             <button class="btn-hero-primary" id="btn-calculer" aria-label="Calculer mon palier">
-              Calculer mon palier →
+              Calculer mon palier
             </button>
           </div>
         </div>
@@ -1837,7 +1837,7 @@
       <!-- ═══ SCREEN 2 — Ton prochain palier ═══ -->
       <div id="screen-2" class="screen" style="display:none">
         <div class="brick-card">
-          <div class="brick-kicker">ÉTAPE 2 / 4 · TON PROCHAIN PALIER</div>
+          <div class="brick-kicker">Ton prochain palier</div>
           <h2 class="brick-title">Choisis ton niveau cible.</h2>
           <p class="brick-subtitle">Trois paliers de protection. Tu peux changer d'avis à tout moment.</p>
 
@@ -1863,7 +1863,7 @@
                 <text x="32" y="46" text-anchor="middle" fill="white" font-family="Inter" font-weight="700" font-size="13" data-pick-amount="utile">—</text>
               </svg>
               <div class="shield-pick-label">
-                <span class="reco-pill" data-reco-pill>★ Recommandé</span>
+                <span class="reco-pill" data-reco-pill>Recommandé</span>
                 <span>Sécurité utile</span>
               </div>
               <div class="shield-pick-desc" data-pick-desc="utile">≈ 1 mois de charges vitales</div>
@@ -1894,9 +1894,9 @@
           </div>
 
           <div class="nav-btns">
-            <button class="btn-back" onclick="goToScreen(1)" aria-label="Retour">← Retour</button>
+            <button class="btn-back" onclick="goToScreen(1)" aria-label="Retour">Retour</button>
             <button class="btn-hero-primary" id="btn-choisir-rythme" aria-label="Choisir mon rythme">
-              Choisir mon rythme →
+              Choisir mon rythme
             </button>
           </div>
         </div>
@@ -1905,7 +1905,7 @@
       <!-- ═══ SCREEN 3 — Ton rythme ═══ -->
       <div id="screen-3" class="screen" style="display:none">
         <div class="brick-card">
-          <div class="brick-kicker">ÉTAPE 3 / 4 · TON RYTHME</div>
+          <div class="brick-kicker">Ton rythme</div>
           <h2 class="brick-title">Choisis un montant tenable.</h2>
           <p class="brick-subtitle">Le bon rythme, c'est celui que tu gardes.</p>
 
@@ -1952,14 +1952,13 @@
 
           <!-- Budget serré warning -->
           <div class="warning-serre" id="warning-serre">
-            <span>⚠</span>
             <span>Ton budget est serré. On garde un rythme bas. Le but est de tenir.</span>
           </div>
 
           <div class="nav-btns">
-            <button class="btn-back" onclick="goToScreen(2)" aria-label="Retour">← Retour</button>
+            <button class="btn-back" onclick="goToScreen(2)" aria-label="Retour">Retour</button>
             <button class="btn-hero-primary" id="btn-valider-rythme" aria-label="Valider ce rythme">
-              Valider ce rythme →
+              Valider ce rythme
             </button>
           </div>
         </div>
@@ -1968,7 +1967,7 @@
       <!-- ═══ SCREEN 4 — Où le garder ═══ -->
       <div id="screen-4" class="screen" style="display:none">
         <div class="brick-card">
-          <div class="brick-kicker">ÉTAPE 4 / 4 · OÙ LE GARDER</div>
+          <div class="brick-kicker">Où le garder</div>
           <h2 class="brick-title">Disponible. Séparé. Sans prise de risque.</h2>
           <p class="brick-subtitle" id="s4-subtitle">L'endroit où ton épargne de précaution sera la plus utile.</p>
 
@@ -1983,7 +1982,7 @@
             <span class="badge-source">Tu as un livret déclaré</span>
             <p>C'est l'endroit cohérent pour cette épargne de précaution.</p>
             <div style="display:flex;flex-direction:column;gap:0.5rem;">
-              <button class="btn-hero-primary" style="width:100%;justify-content:center;" onclick="selectPlacement('livret');lancerMatelas();" aria-label="Confirmer le livret">Confirmer →</button>
+              <button class="btn-hero-primary" style="width:100%;justify-content:center;" onclick="selectPlacement('livret');lancerMatelas();" aria-label="Confirmer le livret">Confirmer</button>
               <button class="btn-hero-secondary" onclick="showAllPlacements()" aria-label="Choisir autrement">Choisir autrement</button>
             </div>
           </div>
@@ -2031,9 +2030,9 @@
           </div>
 
           <div class="nav-btns" id="nav-btns-s4">
-            <button class="btn-back" onclick="goToScreen(3)" aria-label="Retour">← Retour</button>
+            <button class="btn-back" onclick="goToScreen(3)" aria-label="Retour">Retour</button>
             <button class="btn-hero-primary" id="btn-lancer" aria-label="Lancer mon épargne de précaution" onclick="lancerMatelas()">
-              Lancer mon épargne de précaution →
+              Lancer mon épargne de précaution
             </button>
           </div>
         </div>
@@ -2047,8 +2046,7 @@
     ════════════════════════════════════════════════════════ -->
     <div class="brique-side-panel" id="side-panel">
       <div class="brique-progress-card" id="progress-card">
-        <div class="bpc-kicker">TA PROGRESSION</div>
-        <div class="bpc-title" id="bpc-step-title">On reprend ton profil…</div>
+        <div class="bpc-kicker">Ta progression</div>
 
         <div class="bpc-ring-wrap">
           <svg class="bpc-ring" width="80" height="80" aria-hidden="true">
@@ -2081,13 +2079,6 @@
             <span class="bpc-step-num">4</span>
             <span class="bpc-step-label">Où le garder</span>
           </button>
-        </div>
-
-        <div class="bpc-nav">
-          <a href="dashboard.html" class="bpc-dashboard-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-            Dashboard
-          </a>
         </div>
       </div>
     </div>
@@ -2163,13 +2154,6 @@ function getBudgetBrick() {
   }
   return _budgetBrickCache;
 }
-
-const STEP_TITLES = {
-  1: 'On reprend ton profil…',
-  2: 'Ton prochain palier',
-  3: 'Ton rythme d\'épargne',
-  4: 'Où garder ton épargne de précaution'
-};
 
 /* ══════════════════════════════════════════════════════════════
    calculateMatelasSecurity
@@ -2318,7 +2302,7 @@ function calculateMatelasSecurity(d) {
   raisonsPersonnalisation.push('Stabilité : ' + stabLabels[stabilite]);
   if (chargesBase > 0) raisonsPersonnalisation.push('Charges vitales : ' + formatEuro(chargesBase) + '/mois');
   if (epargneDisponible > 0) raisonsPersonnalisation.push('Déjà disponible : ' + formatEuro(epargneDisponible));
-  if (hasDecouvert) raisonsPersonnalisation.push('Découvert récurrent — mini-épargne de précaution anti-rechute prioritaire');
+  if (hasDecouvert) raisonsPersonnalisation.push('Découvert récurrent : mini-épargne de précaution anti-rechute prioritaire');
 
   return {
     epargneDisponible: epargneDisponible,
@@ -2725,7 +2709,7 @@ function renderShieldStackHeader(opts) {
       slotEl.classList.remove('target','reached');
       slotEl.classList.add('locked');
       var tip = slotEl.querySelector('.shield-tooltip');
-      tip.textContent = 'Palier ' + slot + ' — à révéler';
+      tip.textContent = 'Palier ' + slot + ', à révéler';
     });
     var subEl0 = document.getElementById('shield-header-sub');
     if (subEl0) subEl0.textContent = 'Tes boucliers se révèleront à l\'étape suivante.';
@@ -2756,7 +2740,7 @@ function renderShieldStackHeader(opts) {
     if (reached) {
       slotEl.classList.add('reached');
       tip.innerHTML = isTarget
-        ? '<strong>✓ Cible atteinte</strong> · ' + formatEuro(palierAmt)
+        ? '<strong>Cible atteinte</strong> · ' + formatEuro(palierAmt)
         : '<strong>Palier ' + slot + ' atteint</strong> · ' + formatEuro(palierAmt);
     } else if (isTarget) {
       slotEl.classList.add('target');
@@ -2792,7 +2776,7 @@ function renderShieldStackHeader(opts) {
     } else if (currentScreen === 4) {
       subEl.textContent = 'Choisis où garder ton épargne de précaution.';
     } else {
-      subEl.textContent = 'Construis le fonds d\'urgence qui change tout.';
+      subEl.textContent = 'De quoi payer un imprévu sans crédit ni découvert.';
     }
   }
 
@@ -2829,7 +2813,7 @@ function renderShieldSelector() {
     var pill = document.createElement('span');
     pill.className = 'reco-pill';
     pill.setAttribute('data-reco-pill', '');
-    pill.textContent = '★ Recommandé';
+    pill.textContent = 'Recommandé';
     hostLabel.insertBefore(pill, hostLabel.firstChild);
   }
 
@@ -2922,17 +2906,15 @@ function buildScreen2() {
     document.getElementById('atteint-sub').innerHTML = bigSurplus
       ? 'Tu as ' + formatEuro(surplus) + ' au-delà de ton objectif.<br>C\'est le bon moment de passer à la suite.'
       : 'Ton épargne de précaution est en place.<br>Tu peux passer à la suite.';
-    document.getElementById('atteint-actions').innerHTML = nextBriqueSolide.bientot
-      ? '<span class="btn-hero-primary" style="display:inline-flex;margin-top:0.75rem;opacity:0.5;cursor:not-allowed;pointer-events:none;">Prochaine étape : ' + escapeHtml(nextBriqueSolide.label) + '</span><span style="display:block;margin-top:0.4rem;font-size:12px;color:#999;">Bientôt disponible</span>'
-      : '<button onclick="validerPalierSolideAtteint()" class="btn-hero-primary" style="display:inline-flex;margin-top:0.75rem;">Prochaine étape : ' + escapeHtml(nextBriqueSolide.label) + ' →</button>';
+    document.getElementById('atteint-actions').innerHTML = '<button onclick="validerPalierSolideAtteint()" class="btn-hero-primary" style="display:inline-flex;margin-top:0.75rem;">' + escapeHtml(libelleSuite(nextBriqueSolide)) + '</button>';
   } else if (atteintUtile) {
     atteintBlock.style.display = 'block';
-    document.getElementById('atteint-title').textContent = '✓ Sécurité utile atteinte.';
+    document.getElementById('atteint-title').textContent = 'Sécurité utile atteinte.';
     document.getElementById('atteint-sub').textContent = 'Tu as un matelas solide. Tu peux valider cette étape et passer à la suite.';
     // CTA : valider la brique (marque terminée) OU continuer vers palier solide
     document.getElementById('atteint-actions').innerHTML =
       '<div style="display:flex;flex-direction:column;gap:0.625rem;margin-top:0.75rem;">' +
-        '<button onclick="validerDepuisPalierUtile()" class="btn-hero-primary" style="width:100%;">Valider et retourner au dashboard →</button>' +
+        '<button onclick="validerDepuisPalierUtile()" class="btn-hero-primary" style="width:100%;">Valider et retourner au tableau de bord</button>' +
         '<button onclick="document.getElementById(\"btn-choisir-rythme\").click();" style="background:none;border:1px solid var(--border-subtle);border-radius:var(--r-btn);padding:0.6rem 1rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer;font-family:inherit;">Viser le palier solide (' + formatEuro(calcResult.palierSecuriteSolide) + ')</button>' +
       '</div>';
     // Désactiver le CTA principal "Choisir mon rythme" pour ne pas confondre
@@ -3175,7 +3157,7 @@ function drawProjectionChart(activeKey) {
   var objectifTotal = getSelectedPalierAmount();
 
   if (cible <= 0) {
-    svg.innerHTML = '<text x="180" y="90" text-anchor="middle" fill="var(--green)" font-family="Inter" font-size="13" font-weight="600">Objectif d\u00e9j\u00e0 atteint \u2713</text>';
+    svg.innerHTML = '<text x="180" y="90" text-anchor="middle" fill="var(--green)" font-family="Inter" font-size="13" font-weight="600">Objectif d\u00e9j\u00e0 atteint</text>';
     if (synthText) synthText.innerHTML = 'Tu as d\u00e9j\u00e0 ce qu\u2019il faut pour ce palier.';
     if (synthPill) synthPill.textContent = 'OK';
     return;
@@ -3386,6 +3368,9 @@ function updatePlacementCards() {
 /* ══════════════════════════════════════════════════════════════
    getNextBrique — routing vers la brique suivante selon le profil
    ══════════════════════════════════════════════════════════════ */
+// « Prochaine étape : » seulement quand il y en a une : le retour au tableau de bord n'en est pas une.
+function libelleSuite(b) { return b.url === 'dashboard.html' ? b.label : 'Prochaine étape : ' + b.label; }
+
 function getNextBrique() {
   var profil = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_profil') : null) || {};
   var budgetData = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_brick_budget_base') : null);
@@ -3402,14 +3387,14 @@ function getNextBrique() {
 
   // Priorité 2 : dettes importantes
   var totalDettes = budget.total_dettes || 0;
-  if (totalDettes > 500) return { url: 'dashboard.html', label: 'Gérer mes dettes', bientot: true };
+  if (totalDettes > 500) return { url: 'brique-plan-desendettement.html', label: 'Gérer mes dettes' };
 
   // Priorité 3 : paiements fractionnés
   var hasFractionne = budget.has_paiements_fractionnes || false;
-  if (hasFractionne) return { url: 'dashboard.html', label: 'Maîtriser les paiements fractionnés', bientot: true };
+  if (hasFractionne) return { url: 'brique-paiements-fractionnes.html', label: 'Paiements fractionnés' };
 
   // Par défaut
-  return { url: 'dashboard.html', label: 'Retour au dashboard' };
+  return { url: 'dashboard.html', label: 'Retour au tableau de bord' };
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -3439,9 +3424,7 @@ function lancerMatelas() {
     var nextBriqueHtml = '';
     var nextBrique = getNextBrique();
 
-    var bientotCta = nextBrique.bientot
-      ? '<span class="btn-hero-primary modal-next-cta" style="opacity:0.5;cursor:not-allowed;pointer-events:none;">Prochaine étape : ' + escapeHtml(nextBrique.label) + '</span><span style="display:block;margin-top:0.4rem;font-size:12px;color:#999;">Bientôt disponible</span>'
-      : '<a href="' + escapeHtml(nextBrique.url) + '" class="btn-hero-primary modal-next-cta">Prochaine étape : ' + escapeHtml(nextBrique.label) + ' →</a>';
+    var bientotCta = '<a href="' + escapeHtml(nextBrique.url) + '" class="btn-hero-primary modal-next-cta">' + escapeHtml(libelleSuite(nextBrique)) + '</a>';
 
     if (resteModal <= 0 && epargne >= solideAmt) {
       nextBriqueHtml =
@@ -3536,7 +3519,7 @@ async function validerDepuisPalierUtile() {
     id: 'eng_fonds_urgence',
     type: 'fonds_urgence',
     label: 'Matelas de sécurité',
-    detail: 'Palier utile atteint — ' + formatEuro(palierAmt),
+    detail: 'Palier utile atteint : ' + formatEuro(palierAmt),
     montant_actuel: calcResult.epargneDisponible,
     montant_cible: palierAmt,
     versement: null,
@@ -3585,7 +3568,7 @@ async function validerPalierSolideAtteint() {
     id: 'eng_fonds_urgence',
     type: 'fonds_urgence',
     label: 'Matelas de sécurité',
-    detail: 'Palier solide atteint — ' + formatEuro(palierAmt),
+    detail: 'Palier solide atteint : ' + formatEuro(palierAmt),
     montant_actuel: calcResult.epargneDisponible,
     montant_cible: palierAmt,
     versement: null,
@@ -3688,18 +3671,7 @@ function revenirEtape(n) {
 }
 
 function updateProgressPanel(screenIdx) {
-  // Title
-  var titleEl = document.getElementById('bpc-step-title');
-  if (titleEl) titleEl.textContent = STEP_TITLES[screenIdx] || STEP_TITLES[1];
-
-  // Ring
-  var circ = 201;
-  var pct = Math.round((screenIdx / 4) * 100);
-  var offset = circ - (pct / 100) * circ;
-  var fill = document.getElementById('bpc-ring-fill');
-  var pctEl = document.getElementById('bpc-ring-pct');
-  if (fill) fill.style.strokeDashoffset = offset;
-  if (pctEl) pctEl.textContent = pct + '%';
+  majAnneau(screenIdx, 4);
 
   // Steps
   for (var i = 1; i <= 4; i++) {
@@ -3726,7 +3698,7 @@ function buildPrintBilan(palierAmt, rythme, dateEstimee) {
   var placementLabels = { livret:'Livret', compte_separe:'Compte séparé', compte_courant:'Compte courant' };
 
   el.innerHTML =
-    '<h1>Épargne de précaution — Bilan</h1>' +
+    '<h1>Épargne de précaution : bilan</h1>' +
     '<div class="pb-date">' + now + '</div>' +
 
     '<div class="pb-section">' +
@@ -3752,7 +3724,7 @@ function buildPrintBilan(palierAmt, rythme, dateEstimee) {
       '<div class="pb-row"><span class="pb-row-label">Sécurité solide</span><span class="pb-row-val">' + formatEuro(calcResult.palierSecuriteSolide) + '</span></div>' +
     '</div>' +
 
-    '<div class="pb-footer">Fundamentals — épargne de précaution · ' + now + '</div>';
+    '<div class="pb-footer">Fundamentals : épargne de précaution · ' + now + '</div>';
 }
 
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundamentals — Dashboard</title>
+  <title>Dashboard | Fundamentals</title>
   <!-- Page derriere authentification : l'indexer ne montrerait qu'un
        formulaire de connexion dans les resultats. Pas de Disallow dans
        robots.txt en revanche, sinon Google ne pourrait pas lire ce noindex. -->
@@ -386,7 +386,6 @@
     }
     /* Le SVG partagé porte stroke="currentColor" : la couleur vient
        donc de .bq-icon, sans règle supplémentaire. */
-    .bq-icon.emoji { font-size:1.5rem; line-height:1; }
     .bq-cat {
       display:flex; align-items:center; gap:0.35rem;
     }
@@ -1136,7 +1135,6 @@
     <div class="hero-actions">
       <button class="btn-hero-primary" onclick="resumeBrique()" id="btn-resume">
         Commencer
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
 
     </div>
@@ -1153,7 +1151,7 @@
         <span class="section-chiffre" id="chiffre-briques"></span>
       </div>
       <div class="section-outils">
-        <button type="button" class="section-action" id="briques-voir-tout-action" onclick="toggleAllBriques()" style="display:none;">Voir tout →</button>
+        <button type="button" class="section-action" id="briques-voir-tout-action" onclick="toggleAllBriques()" style="display:none;">Voir tout</button>
         <button type="button" class="section-action" id="briques-ajuster-action" onclick="openAdjust()">Ajuster</button>
       </div>
     </div>
@@ -1168,7 +1166,7 @@
         <span class="section-chiffre" id="chiffre-donnees"></span>
       </div>
     </div>
-    <p class="section-sub">Mis à jour à chaque brique · Objectifs et projets bientôt disponibles</p>
+    <p class="section-sub">Mis à jour à chaque brique</p>
     <div class="mes-briques-grid" id="mes-briques-grid"></div>
   </section>
 
@@ -1188,11 +1186,11 @@
   ════════════════════════════════════════════════════════════ -->
   <div class="zone-insight" id="zone-insight" style="display:none;">
     <div class="insight-card">
-      <div class="insight-kicker" id="insight-kicker">INSIGHT PERSONNALISÉ</div>
+      <div class="insight-kicker" id="insight-kicker">D’après tes réponses</div>
       <div class="insight-figure" id="insight-text">—</div>
       <p class="insight-sub" id="insight-sub" style="display:none;"></p>
       <a href="#" class="insight-link" id="insight-cta" style="display:none;">
-        <span id="insight-cta-text">Voir le plan détaillé</span> →
+        <span id="insight-cta-text">Voir le plan détaillé</span>
       </a>
     </div>
   </div>
@@ -1338,7 +1336,7 @@
       const row = document.createElement('div');
       row.className = 'adj-item';
       row.innerHTML =
-        '<span class="adj-icon" aria-hidden="true">' + (m.icon || '') + '</span>' +
+        '<span class="adj-icon" aria-hidden="true">' + iconeBriqueSVG(id, { taille: 18 }) + '</span>' +
         '<span class="adj-text">' + m.nom + '</span>' +
         (etat ? '<span class="adj-state">' + etat + '</span>' : '') +
         '<div class="adj-ctrls">' +
@@ -1431,10 +1429,8 @@
      accès. Ici on ne fait que les habiller.
      Le repli sur l'emoji est conservé : une brique sans icône reste
      affichée plutôt que de disparaître. */
-  function iconeBrique(id, emoji){
-    const svg = (typeof iconeBriqueSVG === 'function') ? iconeBriqueSVG(id) : null;
-    if (!svg) return '<span class="bq-icon emoji" aria-hidden="true">' + (emoji || '') + '</span>';
-    return '<span class="bq-icon" aria-hidden="true">' + svg + '</span>';
+  function iconeBrique(id) {
+    return '<span class="bq-icon" aria-hidden="true">' + (iconeBriqueSVG(id) || '') + '</span>';
   }
 
   /* ─── ZONE 1 — HERO ─────────────────────────────────── */
@@ -1559,7 +1555,7 @@
     }
     el.innerHTML = `
       <div class="bq-top">
-        ${iconeBrique(item.id, meta.icon)}
+        ${iconeBrique(item.id)}
         <div class="bq-cat">
           <span class="bq-cat-label">${meta.pack}</span>
         </div>
@@ -1572,7 +1568,7 @@
 
   function briqData_ariaLabel(item, meta) {
     const pct = item.progression || 0;
-    if (item.statut === 'terminee') return `${meta.nom} — terminée`;
+    if (item.statut === 'terminee') return `${meta.nom} : terminée`;
     if (pct > 0) return `Reprendre ${meta.nom}, ${pct}% complété`;
     return `Commencer ${meta.nom}`;
   }
@@ -1615,7 +1611,7 @@
       actionEl.style.display = nbDeplie > 0 ? '' : 'none';
       actionEl.textContent = briquesExpanded
         ? 'Réduire ↑'
-        : `Voir tout (${nbDeplie}) →`;
+        : `Voir tout (${nbDeplie})`;
     }
 
     /* Grid disponibles — toujours toutes affichées, à gauche */
@@ -1722,40 +1718,40 @@
   const INSIGHTS = [
     {
       trigger: (p, d) => p.revenu_sentiment === 'difficile_fin_mois' && !(d.briques||[]).find(b=>b.id==='budget_base'&&b.statut==='terminee'),
-      kicker:'PRIORITÉ BUDGÉTAIRE',
+      kicker:'Priorité budgétaire',
       text:'Commencer par la brique <strong>Budget de base</strong> te permettra de cartographier tes dépenses et identifier les premiers leviers d\'action.',
       sub:'C\'est l\'étape fondatrice de tout parcours financier solide.',
       cta:'Commencer Budget de base', ctaHref:'brique-budget-base.html'
     },
     {
       trigger: (p, d) => (p.dettes_types||[]).includes('decouvert_regulier') && !(d.briques||[]).find(b=>b.id==='gestion_decouvert'&&b.statut==='terminee'),
-      kicker:'DÉCOUVERT BANCAIRE',
+      kicker:'Découvert bancaire',
       text:'Tu as signalé un découvert régulier. La brique <strong>Sortir du découvert</strong> te donnera un plan concret pour repasser dans le vert durablement.',
       sub:null,
       cta:null, ctaHref:null
     },
     {
       trigger: (p, d) => (p.objectifs||[]).includes('investir_long_terme') && (d.briques||[]).filter(b=>b.statut==='terminee').length >= 2,
-      kicker:'PRÊT POUR L\'INVESTISSEMENT',
+      kicker:'Prêt pour l\'INVESTISSEMENT',
       text:'Tu progresses bien dans ton parcours. Les bases posées te permettront d\'aborder l\'<strong>investissement long terme</strong> sur des fondations solides.',
       sub:null, cta:null, ctaHref:null
     },
     {
       trigger: (p, d) => (p.objectifs||[]).includes('acheter_logement') && (d.briques||[]).filter(b=>b.statut==='terminee').length >= 1,
-      kicker:'PARCOURS RÉSIDENCE PRINCIPALE',
+      kicker:'Parcours résidence principale',
       text:'Ton objectif d\'achat immobilier est dans ton radar. Après la brique Projet Immobilier, un simulateur de capacité d\'emprunt sera disponible dans Explorer.',
       sub:null, cta:null, ctaHref:null
     },
     {
       trigger: (p, d) => p.age_group === '18_24' || p.status_pro === 'etudiant',
-      kicker:'FONDATIONS FINANCIÈRES',
-      text:'Mettre en place de bonnes habitudes tôt est le levier le plus puissant. Tes premières briques te donnent une longueur d\'avance significative.',
+      kicker:'Fondations financières',
+      text:'Tu commences tôt : une petite somme mise de côté chaque mois a plus de temps pour grossir.',
       sub:'Basé sur ton profil.',
       cta:null, ctaHref:null
     },
     {
       trigger: (p, d) => (p.dettes_types||[]).includes('paiement_fractionne_mini_credit'),
-      kicker:'PAIEMENTS FRACTIONNÉS',
+      kicker:'Paiements fractionnés',
       text:'Les paiements en plusieurs fois s\'accumulent discrètement. La brique <strong>Paiements fractionnés</strong> explique comment reprendre le contrôle sur ces micro-dettes.',
       sub:null,
       cta:'Voir la brique', ctaHref:'brique-paiements-fractionnes.html'
@@ -1809,8 +1805,8 @@
     }).join('');
 
     const nom = acquis.length > 1
-      ? 'Ce qu\'on en a compris — ' + acquis.length + ' enseignements'
-      : 'Ce qu\'on en a compris — 1 enseignement';
+      ? 'Ce qu\'on en a compris : ' + acquis.length + ' enseignements'
+      : 'Ce qu\'on en a compris : 1 enseignement';
 
     return '<div class="mb-ens" id="mb-ens-' + i + '">'
       + '<button type="button" class="mb-ens-tete" aria-expanded="false"'
@@ -1881,7 +1877,7 @@
     const zone = document.getElementById('zone-insight');
     if (!match) { zone.style.display = 'none'; return; }
     zone.style.display = '';
-    document.getElementById('insight-kicker').textContent = 'INSIGHT PERSONNALISÉ';
+    document.getElementById('insight-kicker').textContent = 'D’après tes réponses';
     document.getElementById('insight-text').innerHTML = match.text;
     const subEl = document.getElementById('insight-sub');
     if (match.sub) { subEl.textContent = match.sub; subEl.style.display = ''; }
@@ -1980,24 +1976,6 @@
     });
     container.appendChild(simDettes);
 
-    // 3. Coût réel d'un crédit
-    const tauxHypo = immoData?.financing?.rate || null;
-    const duree = immoData?.financing?.duration || null;
-    const simCredit = makeSimCard({
-      id: 'sim_credit',
-      icon: iconSVG('percent'),
-      colorClass: 'violet',
-      name: 'Coût réel d\'un crédit',
-      sub: 'Intérêts totaux sur la durée',
-      faits: (borrowing && tauxHypo && duree) ? [
-        { cle: 'intérêts', val: formatEuro(Math.round(mensualite * duree * 12 - borrowing)) },
-        { cle: 'sur', val: duree + ' ans à ' + (tauxHypo * 100).toFixed(2).replace('.', ',') + ' %' },
-      ] : [],
-      ctaLabel: 'Bientôt disponible',
-      ctaHref: null,
-      ctaDisabled: true,
-    });
-    container.appendChild(simCredit);
 
   }
 
@@ -2005,8 +1983,6 @@
     const card = document.createElement('div');
     card.className = 'sim-card' + (cfg.ctaDisabled ? ' sim-card--off' : '');
     card.id = cfg.id;
-
-    const fleche = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
 
     card.innerHTML = `
       <div class="sim-card-header">
@@ -2022,7 +1998,7 @@
       <div class="sim-card-foot">
         ${cfg.ctaDisabled
           ? `<span class="sim-cta-disabled">${cfg.ctaLabel}</span>`
-          : `<a class="sim-cta" href="${cfg.ctaHref}">${cfg.ctaLabel} ${fleche}</a>`
+          : `<a class="sim-cta" href="${cfg.ctaHref}">${cfg.ctaLabel}</a>`
         }
       </div>
     `;
@@ -2059,7 +2035,7 @@
         'Chercher & financer',
         'Signer et emménager',
       ],
-      ctaLabel: hasImmo ? 'Reprendre mon projet →' : 'Commencer →',
+      ctaLabel: hasImmo ? 'Reprendre mon projet' : 'Commencer',
       ctaHref: 'brique-achat-immobilier.html',
       ctaDisabled: false,
     });
@@ -2077,27 +2053,12 @@
         'Cibler la bonne zone & typologie',
         'Préparer la mise en location',
       ],
-      ctaLabel: hasLoc ? 'Reprendre mon projet →' : 'Commencer →',
+      ctaLabel: hasLoc ? 'Reprendre mon projet' : 'Commencer',
       ctaHref: 'brique-immo-locatif.html',
       ctaDisabled: false,
     });
     container.appendChild(pvLocatif);
 
-    // 2. Préparer sa retraite
-    const pvRetraite = makePvCard({
-      name: 'Préparer sa retraite',
-      sub: 'Droits, enveloppes fiscales, automatisation.',
-      steps: [
-        'Estimer ses droits acquis',
-        'Choisir ses enveloppes (PER, AV)',
-        'Automatiser l\'épargne long terme',
-        'Diversifier ses placements',
-      ],
-      ctaLabel: 'Bientôt disponible',
-      ctaHref: null,
-      ctaDisabled: true,
-    });
-    container.appendChild(pvRetraite);
   }
 
   function makePvCard(cfg) {
@@ -2113,7 +2074,7 @@
 
     const ctaHTML = cfg.ctaDisabled
       ? `<span class="pv-cta-disabled">${cfg.ctaLabel}</span>`
-      : `<a class="pv-cta" href="${cfg.ctaHref}">${cfg.ctaLabel} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>`;
+      : `<a class="pv-cta" href="${cfg.ctaHref}">${cfg.ctaLabel}</a>`;
 
     card.innerHTML = `
       <div class="pv-card-name">${cfg.name}</div>
@@ -2311,7 +2272,7 @@
           { label: 'Effort mensuel', val: rythme > 0 ? formatEuro(rythme) + '/mois' : '—', color: '' },
         ],
         progress: null,
-        cta: { href: 'dashboard.html', label: 'Bientôt disponible' }
+        cta: { href: 'dashboard.html', label: 'Revoir ma situation' }
       });
     }
 
@@ -2477,7 +2438,7 @@
           </div>
         ` : ''}
         ${plisEnseignements(card.brique, i)}
-        ${card.cta ? `<a href="${card.cta.href}" class="mb-card-cta">${card.cta.label} →</a>` : ''}
+        ${card.cta ? `<a href="${card.cta.href}" class="mb-card-cta">${card.cta.label}</a>` : ''}
       </div>
     `).join('');
 

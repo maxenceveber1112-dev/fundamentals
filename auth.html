@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundamentals — apprends à gérer ton argent, brique par brique</title>
+  <title>Fundamentals : apprends à gérer ton argent, brique par brique</title>
   <meta name="description" content="Plateforme d’éducation financière personnalisée : budget, épargne, dettes, crédit, investissement. Un parcours calibré sur ta situation." />
   <link rel="canonical" href="https://fundamentals-education.com/" />
 
@@ -36,7 +36,7 @@
   <meta property="og:site_name" content="Fundamentals" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fundamentals — apprends à gérer ton argent, brique par brique" />
+  <meta property="og:title" content="Fundamentals : apprends à gérer ton argent, brique par brique" />
   <meta property="og:description" content="Plateforme d’éducation financière personnalisée : budget, épargne, dettes, crédit, investissement. Un parcours calibré sur ta situation." />
   <meta property="og:url" content="https://fundamentals-education.com/" />
   <meta property="og:image" content="https://fundamentals-education.com/og-image.png" />
@@ -355,17 +355,17 @@
     .auth-right{background:transparent;}
     .auth-divider-v{opacity:.5;}
     .auth-card{border-radius:26px;}
-    html.dark .auth-card{background:rgba(29,27,24,.20);border:1px solid rgba(255,255,255,.10);box-shadow:0 20px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);}
-    html:not(.dark) .auth-card{background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.75);}
+    html.dark .auth-card{background:var(--bg-elevated);border:1px solid var(--border-mid);box-shadow:var(--shadow-card);}
+    html:not(.dark) .auth-card{background:var(--bg-elevated);border:1px solid var(--border-mid);box-shadow:var(--shadow-card);}
     html.dark input[type=email],html.dark input[type=password]{background:rgba(255,255,255,.04);}
-    html:not(.dark) input[type=email],html:not(.dark) input[type=password]{background:rgba(255,255,255,.32);}
+    html:not(.dark) input[type=email],html:not(.dark) input[type=password]{background:#fff;}
     html.dark .btn-social:not(.btn-apple){background:rgba(255,255,255,.06);}
-    html:not(.dark) .btn-social:not(.btn-apple){background:rgba(255,255,255,.32);}
+    html:not(.dark) .btn-social:not(.btn-apple){background:#fff;}
     input:focus{box-shadow:0 0 0 3px var(--accent-soft);}
     .wordmark .mark{width:40px;height:40px;background:none!important;box-shadow:none;border-radius:0;padding:0;font-size:0;}
     .wordmark .mark svg{display:block;width:40px;height:40px;filter:drop-shadow(0 6px 16px rgba(28,25,23,.45));}
-    .mark-sq{fill:#5D74B8;} html.dark .mark-sq{fill:#17172e;}
-    .mark-f{fill:#fff;} html.dark .mark-f{fill:#8F8CD4;}
+    .mark-sq{fill:#5D74B8;} html.dark .mark-sq{fill:#272420;}
+    .mark-f{fill:#fff;} html.dark .mark-f{fill:#8FA7EC;}
     .wordmark .name{font-size:17px;}
     .auth-features{position:relative;display:flex;flex-direction:column;
       gap:clamp(0.6rem, 1.9vh, 1.7rem);margin-top:clamp(0.6rem, 2vh, 2.25rem);}
@@ -383,9 +383,6 @@
       margin-top:clamp(0.6rem, 2vh, 2rem)!important;}
     html:not(.dark) .auth-quote{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.6)!important;}
     .btn-primary{position:relative;overflow:hidden;}
-    .btn-primary::after{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);}
-    .btn-primary:hover::after{animation:sheen .85s ease;}
-    @keyframes sheen{to{left:130%;}}
 
     /* ══ ESSAI SANS COMPTE ═══════════════════════════════════════
        Le panneau conclut la colonne editoriale, toujours deplie : texte
@@ -545,7 +542,7 @@
       <div class="auth-features">
         <div class="auth-feat">
           <strong>Tes chiffres, pas une moyenne</strong>
-          <span>Revenus, dettes, projets — le parcours se calibre dessus.</span>
+          <span>Revenus, dettes, projets : le parcours se calibre dessus.</span>
         </div>
         <div class="auth-feat">
           <strong>Du découvert au placement</strong>
@@ -567,18 +564,16 @@
               <p class="try-sub">Deux minutes sur ta situation. Le parcours se r&#232;gle dessus,
               et t&#8217;attend le jour o&#249; tu ouvres un compte.</p>
             </div>
-            <a class="try-cta" href="index.html">Construire mon parcours<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a class="try-cta" href="index.html">Construire mon parcours</a>
           </div>
           <div class="try-links">
             <a class="try-link" href="simulateur-budget.html">
               <span class="try-link-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
               Simulateur de budget
-              <span class="try-link-go" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
             </a>
             <a class="try-link" href="simulateur-emprunt.html">
               <span class="try-link-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg></span>
               Capacit&#233; d&#8217;emprunt
-              <span class="try-link-go" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
             </a>
           </div>
           <!-- Les trois objections d'un premier visiteur, dans l'ordre ou
@@ -592,9 +587,9 @@
       <div class="auth-quote" style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border-subtle);">
         <div class="auth-quote-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p style="font-family:'Fraunces','Instrument Serif',Georgia,serif;font-style:italic;font-size:16px;color:var(--text-secondary);line-height:1.5;margin-bottom:0.75rem;">
-          &ldquo;Pour la première fois, j&rsquo;ai vraiment compris mes finances — et j&rsquo;ai pu agir dès le lendemain.&rdquo;
+          &ldquo;Pour la première fois, j&rsquo;ai vraiment compris mes finances, et j&rsquo;ai pu agir dès le lendemain.&rdquo;
         </p>
-        <p style="font-size:12px;color:var(--text-faint);font-weight:500;">— Camille, 27 ans · Bêta testeur</p>
+        <p style="font-size:12px;color:var(--text-faint);font-weight:500;">Camille, 27 ans · Bêta testeur</p>
       </div>
     </div>
   </div>
@@ -667,7 +662,6 @@
           <button type="button" class="lien-oubli" id="lien-oubli" onclick="setVue('oubli')">Mot de passe oublié&nbsp;?</button>
           <button type="submit" class="btn-primary" id="btn-submit">
             <span id="btn-label">Se connecter</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
       </form>

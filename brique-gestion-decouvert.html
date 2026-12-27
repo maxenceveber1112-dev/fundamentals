@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundamentals — Gestion du découvert</title>
+  <title>Gestion du découvert | Fundamentals</title>
   <!-- Page derriere authentification : l'indexer ne montrerait qu'un
        formulaire de connexion dans les resultats. Pas de Disallow dans
        robots.txt en revanche, sinon Google ne pourrait pas lire ce noindex. -->
@@ -445,7 +445,6 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-1" style="display:none;">
     <div class="brick-card">
-      <div class="step-indicator">Étape 1 / 5</div>
       <p class="brick-title">Comment ça se passe, concrètement ?</p>
       <p class="brick-subtitle">Quelques questions rapides pour mieux cerner ta situation.</p>
 
@@ -469,9 +468,9 @@ html.dark .brique-progress-card {
         <div id="estimation-toggle" style="margin-top:0.75rem;display:none;">
           <p style="font-size:0.78rem;color:var(--text-faint);margin-bottom:0.5rem;">Pas sûr·e du montant ? Choisis un scénario :</p>
           <div class="estimation-scenarios">
-            <button class="scenario-btn" data-val="-100">Faible — environ -100 €</button>
-            <button class="scenario-btn" data-val="-300">Moyen — environ -300 €</button>
-            <button class="scenario-btn" data-val="-600">Élevé — environ -600 €</button>
+            <button class="scenario-btn" data-val="-100">Faible : environ -100 €</button>
+            <button class="scenario-btn" data-val="-300">Moyen : environ -300 €</button>
+            <button class="scenario-btn" data-val="-600">Élevé : environ -600 €</button>
           </div>
         </div>
         <button class="btn-secondary" id="btn-no-idea" style="margin-top:0.5rem;font-size:0.78rem;">Je n'ai pas d'idée précise</button>
@@ -501,7 +500,6 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-2" style="display:none;">
     <div class="brick-card">
-      <div class="step-indicator">Étape 2 / 5</div>
       <p class="brick-title">Voici à quoi ressemble ton mois quand le découvert revient souvent.</p>
       <p class="brick-subtitle">Plus il dure, plus il mange ta marge et ton calme.</p>
 
@@ -527,7 +525,6 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-3" style="display:none;">
     <div class="brick-card">
-      <div class="step-indicator">Étape 3 / 5</div>
       <p class="brick-title">Même "petit", le découvert peut coûter cher.</p>
       <p class="brick-subtitle">On parle ici d'un ordre de grandeur pour te donner une base concrète.</p>
 
@@ -553,19 +550,18 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-4" style="display:none;">
     <div class="brick-card">
-      <div class="step-indicator">Étape 4 / 5</div>
       <p class="brick-title">Tu préfères quelle trajectoire ?</p>
 
       <div class="traj-cards" role="group" aria-label="Choix de trajectoire">
         <div class="traj-card" id="traj-rapide" tabindex="0" role="button" aria-pressed="false" aria-label="Sortie rapide">
           <div class="traj-badge" id="badge-rapide">plus réaliste</div>
-          <div class="traj-card-title">⚡ Sortie rapide</div>
+          <div class="traj-card-title">Sortie rapide</div>
           <div class="traj-card-desc">Plus d'effort maintenant, plus de respiration plus vite.</div>
           <div class="traj-timeline" id="timeline-rapide">Objectif atteint en 2 mois</div>
         </div>
         <div class="traj-card" id="traj-progressive" tabindex="0" role="button" aria-pressed="false" aria-label="Sortie progressive">
           <div class="traj-badge" id="badge-progressive">plus réaliste</div>
-          <div class="traj-card-title">🌿 Sortie progressive</div>
+          <div class="traj-card-title">Sortie progressive</div>
           <div class="traj-card-desc">Moins d'effort chaque mois, mais plus long.</div>
           <div class="traj-timeline" id="timeline-progressive">Objectif atteint en 5 mois</div>
         </div>
@@ -585,7 +581,6 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-5" style="display:none;">
     <div class="brick-card">
-      <div class="step-indicator">Étape 5 / 5</div>
       <p class="brick-title">Ton plan de sortie, très concret.</p>
       <p class="brick-subtitle">On vise moins de jours dans le rouge et une baisse progressive du montant.</p>
 
@@ -637,35 +632,31 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-6" style="display:none;">
     <div class="exit-card">
-      <div class="exit-icon">🎯</div>
       <h1 class="exit-title">Tu as maintenant un plan pour reprendre de l'air.</h1>
       <p class="exit-subtitle">Voici ce que tu as mis en place :</p>
 
       <div class="exit-summary" id="exit-summary">
         <div class="exit-item">
-          <span class="exit-item-icon">📅</span>
           <span class="exit-item-text" id="exit-obj-jours">Objectif : moins de X jours dans le rouge</span>
         </div>
         <div class="exit-item">
-          <span class="exit-item-icon">🔔</span>
           <span class="exit-item-text" id="exit-alerte">Action de sécurité : alerte à Y €</span>
         </div>
         <div class="exit-item">
-          <span class="exit-item-icon">➡️</span>
           <span class="exit-item-text" id="exit-next-brick-text">Prochaine brique recommandée : Épargne de précaution</span>
         </div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:0.625rem;">
         <button class="exit-next" id="btn-next-brick" style="display:none;">
-          <span style="font-size:1.25rem;">→</span>
+          <span style="font-size:1.25rem;"></span>
           <span class="exit-next-text">
             <span class="exit-next-label">Prochaine étape</span>
             <span class="exit-next-name" id="next-brick-name">Épargne de précaution</span>
           </span>
         </button>
         <button class="btn-primary" onclick="window.location.href='dashboard.html'">
-          Retour au dashboard
+          Retour au tableau de bord
         </button>
       </div>
     </div>
@@ -674,8 +665,7 @@ html.dark .brique-progress-card {
   <!-- Colonne droite 40% — panel de progression -->
   <aside class="brique-side-panel">
     <div class="brique-progress-card">
-      <div class="bpc-kicker">TA PROGRESSION</div>
-      <div class="bpc-title" id="bpc-step-title">Étape 1</div>
+      <div class="bpc-kicker">Ta progression</div>
       
       <!-- Ring de progression -->
       <div class="bpc-ring-wrap">
@@ -689,14 +679,6 @@ html.dark .brique-progress-card {
 
       <!-- Steps list (remplie par JS) -->
       <div class="bpc-steps" id="bpc-steps-list"></div>
-
-      <!-- Nav -->
-      <div class="bpc-nav">
-        <a href="dashboard.html" class="bpc-dashboard-link">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          Dashboard
-        </a>
-      </div>
     </div>
   </aside>
 </div>
@@ -1124,23 +1106,8 @@ html.dark .brique-progress-card {
 
   function updatePanel(activeIdx) {
     const screens = document.querySelectorAll('.screen');
-    const total = screens.length;
     const labels = getScreenLabels();
-    const pct = total > 1 ? Math.round((activeIdx / (total - 1)) * 100) : 0;
-    const clampedPct = Math.min(pct, 100);
-
-    // Ring
-    const arc = document.getElementById('bpc-ring-arc');
-    const pctEl = document.getElementById('bpc-ring-pct');
-    if (arc) {
-      const circ = 188.5;
-      arc.setAttribute('stroke-dashoffset', String(circ - (circ * clampedPct / 100)));
-    }
-    if (pctEl) pctEl.textContent = clampedPct + '%';
-
-    // Title
-    const titleEl = document.getElementById('bpc-step-title');
-    if (titleEl) titleEl.textContent = labels[activeIdx] || 'Étape ' + (activeIdx + 1);
+    majAnneau(activeIdx + 1, Math.min(screens.length, labels.length, 7));
 
     // Steps list
     const list = document.getElementById('bpc-steps-list');

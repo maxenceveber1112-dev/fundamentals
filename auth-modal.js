@@ -172,7 +172,7 @@
       // Deux animations : l'entrée en cascade, puis la respiration décalée
       // d'une pastille à l'autre — l'ensemble ondule au lieu de pulser.
       return '<span class="am-draft-chip" style="animation-delay:' + (i * 70) + 'ms,'
-           + (620 + i * 150) + 'ms">' + (BRIQUES_META[id].icon || '•') + '</span>';
+           + (620 + i * 150) + 'ms">' + ((typeof iconeBriqueSVG === 'function' && iconeBriqueSVG(id, { taille: 18 })) || '•') + '</span>';
     }).join('');
     if (reste > 0) {
       chips += '<span class="am-draft-chip am-draft-more" style="animation-delay:'
@@ -387,8 +387,7 @@
       +     '<input type="password" id="am-confirm" placeholder="••••••••" autocomplete="new-password"></div>'
       +   '<a class="am-oubli" id="am-oubli" href="auth.html?oubli=1" style="display:none">Mot de passe oublié ?</a>'
       +   '<button class="am-go" type="submit" id="am-go"><span id="am-go-label">Créer mon compte</span>'
-      +     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" '
-      +     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>'
+      +   '</button>'
       + '</form>'
       + '<p class="am-foot">'
       +   '<span id="am-alt-login">Déjà un compte ? <a id="am-to-login">Se connecter</a></span>'

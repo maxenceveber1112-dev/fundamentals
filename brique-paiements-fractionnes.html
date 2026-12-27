@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundamentals — Paiements fractionnés</title>
+  <title>Paiements fractionnés | Fundamentals</title>
   <!-- Page derriere authentification : l'indexer ne montrerait qu'un
        formulaire de connexion dans les resultats. Pas de Disallow dans
        robots.txt en revanche, sinon Google ne pourrait pas lire ce noindex. -->
@@ -834,7 +834,7 @@ html.dark .brique-progress-card {
     <div class="hero-cream">
       <div class="hero-kicker">
         <span class="dot-cat"></span>
-        LE PIÈGE DES MINICRÉDITS · Survie &amp; stabilité · 8 min
+        Le piège des minicrédits · Survie &amp; stabilité · 8 min
       </div>
       <h1 class="brick-title" id="s0-title">Pris un par un, ça paraît léger. Ensemble, ça peut étouffer un mois.</h1>
       <p class="brick-subtitle">On va regrouper tes paiements en plusieurs fois pour voir leur vrai poids.</p>
@@ -845,7 +845,6 @@ html.dark .brique-progress-card {
       </div>
       <button class="btn-primary" id="btn-s0-next">
         Lister mes paiements
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
     </div>
   </div>
@@ -871,10 +870,9 @@ html.dark .brique-progress-card {
       <div class="s1-alerte" id="s1-alerte" role="status" style="display:none;"></div>
 
       <div class="nav-btns" style="margin-top:1.25rem;">
-        <button class="btn-back" type="button" onclick="showScreen(0)">← Retour</button>
+        <button class="btn-back" type="button" onclick="showScreen(0)">Retour</button>
         <button class="btn-primary" id="btn-s1-next">
           Voir le total
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>
       <button class="btn-secondary" id="btn-s1-skip">Je ne connais pas tout</button>
@@ -913,10 +911,9 @@ html.dark .brique-progress-card {
       </div>
 
       <div class="nav-btns">
-        <button class="btn-back" type="button" onclick="showScreen(1)">← Retour</button>
+        <button class="btn-back" type="button" onclick="showScreen(1)">Retour</button>
         <button class="btn-primary" id="btn-s2-next">
           Tester une stratégie
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>
     </div>
@@ -935,7 +932,7 @@ html.dark .brique-progress-card {
           <div class="axe-titre">Ta charge de paiements fractionnés</div>
           <div class="axe-chiffres">
             <span class="axe-maintenant" id="axe-maintenant">—</span>
-            <span class="axe-vers" id="axe-vers" aria-hidden="true">→</span>
+            <span class="axe-vers" id="axe-vers" aria-hidden="true"></span>
             <span class="axe-cible" id="axe-cible"></span>
           </div>
         </div>
@@ -947,10 +944,9 @@ html.dark .brique-progress-card {
       <div id="zone-renvoi"></div>
 
       <div class="nav-btns">
-        <button class="btn-back" type="button" onclick="showScreen(2)">← Retour</button>
+        <button class="btn-back" type="button" onclick="showScreen(2)">Retour</button>
         <button class="btn-primary" id="btn-s3-next" disabled>
           Choisir ma stratégie
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>
     </div>
@@ -987,10 +983,9 @@ html.dark .brique-progress-card {
       </div>
 
       <div class="nav-btns">
-        <button class="btn-back" type="button" onclick="showScreen(3)">← Retour</button>
+        <button class="btn-back" type="button" onclick="showScreen(3)">Retour</button>
         <button class="btn-primary" id="btn-s4-next">
           Passer à mon engagement
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>
     </div>
@@ -1018,12 +1013,12 @@ html.dark .brique-progress-card {
         </div>
         <div class="engagement-option" data-idx="2" tabindex="0" role="radio" aria-checked="false">
           <div class="engagement-radio"></div>
-          <div class="engagement-label">Je note tous mes paiements restants dans mon dashboard</div>
+          <div class="engagement-label">Je note tous mes paiements restants dans mon tableau de bord</div>
         </div>
       </div>
 
       <div class="nav-btns">
-        <button class="btn-back" type="button" onclick="showScreen(4)">← Retour</button>
+        <button class="btn-back" type="button" onclick="showScreen(4)">Retour</button>
         <button class="btn-primary" id="btn-s5-validate" disabled>
           Valider
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1043,22 +1038,20 @@ html.dark .brique-progress-card {
       <div class="exit-icon" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <div class="exit-title">Paiements fractionnés — fait !</div>
+      <div class="exit-title">Paiements fractionnés : c’est fait.</div>
       <div class="exit-subtitle" id="exit-subtitle">Tu as fait le point sur tes engagements en cours.</div>
       <div class="exit-summary" id="exit-summary"></div>
       <button class="btn-primary" id="btn-exit-next" style="margin-top:0;">
         <span id="btn-exit-next-label">Continuer</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
-      <a href="dashboard.html" class="btn-secondary" style="margin-top:0.75rem;">Retour au dashboard</a>
+      <a href="dashboard.html" class="btn-secondary" style="margin-top:0.75rem;">Retour au tableau de bord</a>
     </div>
   </div>
 </main>
   <!-- Colonne droite 40% — panel de progression -->
   <aside class="brique-side-panel">
     <div class="brique-progress-card">
-      <div class="bpc-kicker">TA PROGRESSION</div>
-      <div class="bpc-title" id="bpc-step-title">Étape 1</div>
+      <div class="bpc-kicker">Ta progression</div>
       
       <!-- Ring de progression -->
       <div class="bpc-ring-wrap">
@@ -1072,14 +1065,6 @@ html.dark .brique-progress-card {
 
       <!-- Steps list (remplie par JS) -->
       <div class="bpc-steps" id="bpc-steps-list"></div>
-
-      <!-- Nav -->
-      <div class="bpc-nav">
-        <a href="dashboard.html" class="bpc-dashboard-link">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          Dashboard
-        </a>
-      </div>
     </div>
   </aside>
 </div>
@@ -1361,7 +1346,7 @@ function createPaymentCard(p, idx) {
   const dot = getColorForType(p.type);
   const summaryLabel = p.name || `Paiement ${idx + 1}`;
   const summaryMeta = (p.amount ? formatEuro(parseFloat(p.amount)) + '/mois' : '—') +
-    (p.months ? ` — ${p.months} mois restants` : '');
+    (p.months ? `, ${p.months} mois restants` : '');
 
   div.innerHTML = `
     <div class="payment-card-header" role="button" tabindex="0" aria-expanded="false">
@@ -1479,7 +1464,7 @@ function updateCardMeta(card, id) {
   if (!p) return;
   const meta = card.querySelector('.payment-card-meta');
   meta.textContent = (p.amount ? formatEuro(parseFloat(p.amount)) + '/mois' : '—') +
-    (p.months ? ` — ${p.months} mois restants` : '');
+    (p.months ? `, ${p.months} mois restants` : '');
 }
 
 function validateAmountField(card, value) {
@@ -1557,7 +1542,7 @@ function annoncerReprise(n) {
       '<span class="reprise-nb">' + n + '</span>'
     + '<span class="reprise-txt">'
     +   '<strong>d\u00e9j\u00e0 connu' + (n > 1 ? 's' : '') + '</strong>'
-    +   '<span>repris de ton budget \u2014 corrige si \u00e7a a boug\u00e9</span>'
+    +   '<span>repris de ton budget. Corrige si \u00e7a a boug\u00e9</span>'
     + '</span>';
   zone.style.display = 'flex';
 }
@@ -1665,7 +1650,7 @@ function setupScreen2() {
        quand il y a d'autres credits, la vedette sinon. On dit lequel. */
     const juge = aDesDeux ? tauxTotal : tauxVedette;
     const corps = juge >= 20
-      ? 'au-del\u00e0 de 20\u00a0% de tes revenus, le mois devient difficile \u00e0 tenir \u2014 ce qui reste '
+      ? 'au-del\u00e0 de 20\u00a0% de tes revenus, le mois devient difficile \u00e0 tenir : ce qui reste '
         + 'doit encore couvrir le loyer, les courses et les impr\u00e9vus.'
       : juge >= 10
         ? 'c\u2019est notable sans \u00eatre alarmant. La part est visible, mais elle laisse de la marge.'
@@ -2319,7 +2304,7 @@ document.getElementById('btn-s5-validate').addEventListener('click', () => {
   const engOptions = [
     'Je n\'ajoute aucun nouveau paiement fractionné pendant 30 jours',
     'Je solde en priorité : ' + (document.getElementById('priority-input')?.value || 'ce paiement'),
-    'Je note tous mes paiements restants dans mon dashboard',
+    'Je note tous mes paiements restants dans mon tableau de bord',
   ];
   engagementText = engOptions[selectedEngagement] || engOptions[0];
 
@@ -2407,11 +2392,11 @@ function setupExitScreen(eng) {
   summary.innerHTML = `
     <div class="exit-item">
       <svg class="exit-item-icon" ${puce}><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      <span class="exit-item-text">${count} engagement${count > 1 ? 's' : ''} en cours — ${formatEuro(total)}/mois au total</span>
+      <span class="exit-item-text">${count} engagement${count > 1 ? 's' : ''} en cours : ${formatEuro(total)}/mois au total</span>
     </div>
     ${lib ? `<div class="exit-item">
       <svg class="exit-item-icon" ${puce}><path d="M8 7V3m8 4V3M5 11h14M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-      <span class="exit-item-text">Libéré de tes paiements fractionnés en ${lib.texte} — ${formatEuro(frac)}/mois</span>
+      <span class="exit-item-text">Libéré de tes paiements fractionnés en ${lib.texte} : ${formatEuro(frac)}/mois</span>
     </div>` : ''}
     <div class="exit-item">
       <svg class="exit-item-icon" ${puce}><path d="M20 6L9 17l-5-5"/></svg>
@@ -2425,7 +2410,7 @@ function setupExitScreen(eng) {
     document.getElementById('btn-exit-next-label').textContent = `Continuer vers ${nextBrick.nom || nextBrick.name || 'brique suivante'}`;
     btnNext.addEventListener('click', () => { window.location.href = nextBrick.file || 'dashboard.html'; });
   } else {
-    document.getElementById('btn-exit-next-label').textContent = 'Retour au dashboard';
+    document.getElementById('btn-exit-next-label').textContent = 'Retour au tableau de bord';
     btnNext.addEventListener('click', () => { window.location.href = 'dashboard.html'; });
   }
 }
@@ -2466,18 +2451,7 @@ function escAttr(str) {
     // Sur l'ecran de sortie, la brique est finie : 100 %, tout coche.
     const fini = actif >= total;
     const idx = fini ? total - 1 : Math.max(0, Math.min(actif, total - 1));
-    const pct = fini ? 100 : Math.round((idx / (total - 1)) * 100);
-
-    const arc = document.getElementById('bpc-ring-arc');
-    if (arc) {
-      const circ = 188.5;
-      arc.setAttribute('stroke-dashoffset', String(circ - (circ * pct / 100)));
-    }
-    const pctEl = document.getElementById('bpc-ring-pct');
-    if (pctEl) pctEl.textContent = pct + '%';
-
-    const titleEl = document.getElementById('bpc-step-title');
-    if (titleEl) titleEl.textContent = fini ? 'Termin\u00e9' : ETAPES[idx];
+    majAnneau(fini ? total : idx + 1, total);
 
     const list = document.getElementById('bpc-steps-list');
     if (!list) return;

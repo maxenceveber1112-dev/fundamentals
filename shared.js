@@ -7,7 +7,6 @@ const BRIQUES_META = {
     id: 'budget_base', nom: 'Stabilise ton mois',
     tagline: 'Comprends où va ton argent et évite les mauvaises surprises.',
     duree: '10–15 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '📊',
     resume: 'La méthode en 3 étapes pour reprendre le contrôle de tes dépenses sans te prendre la tête.',
     chapitres: ['Cartographier ses entrées/sorties', 'Identifier les fuites', 'Créer son budget simple']
   },
@@ -15,7 +14,6 @@ const BRIQUES_META = {
     id: 'gestion_decouvert', nom: 'Sortir du rouge',
     tagline: 'Plan d\'action immédiat pour repasser dans le vert.',
     duree: '8–12 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '🚨',
     resume: 'Un protocole d\'urgence pour stopper la spirale du découvert et retrouver un solde positif.',
     chapitres: ['Diagnostic découvert', 'Négocier avec sa banque', 'Les 30 jours pour sortir du rouge']
   },
@@ -23,31 +21,27 @@ const BRIQUES_META = {
     id: 'paiements_fractionnes', nom: 'Le piège des minicrédits',
     tagline: 'Comprends et désamorce les paiements fractionnés.',
     duree: '8 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '💳',
-    resume: 'Pourquoi payer "en 3x sans frais" te coûte plus cher — et comment t\'en libérer.',
+    resume: 'Pourquoi payer "en 3x sans frais" te coûte plus cher, et comment t\'en libérer.',
     chapitres: ['Coût réel des paiements fractionnés', 'Prioriser les remboursements', 'Éviter la rechute']
   },
   fonds_urgence: {
     id: 'fonds_urgence', nom: 'Ton matelas de sécurité',
-    tagline: 'Construis le fonds d\'urgence qui change tout.',
+    tagline: 'De quoi payer un imprévu sans crédit ni découvert.',
     duree: '10 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '🛡️',
-    resume: 'Même 50 € de côté changent la donne. Apprends à calculer ton seuil et à l\'atteindre.',
+    resume: 'Commence avec 50 €. Apprends à calculer ton seuil et à l\'atteindre.',
     chapitres: ['Pourquoi c\'est vital', 'Calculer son montant cible', 'Automatiser l\'épargne']
   },
   droits_aides: {
     id: 'droits_aides', nom: 'Tes droits et aides',
     tagline: 'Ne laisse pas d\'argent sur la table.',
     duree: '12 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '🤝',
-    resume: 'APL, RSA, aide alimentaire, aides locales — un tour d\'horizon des dispositifs disponibles selon ta situation.',
+    resume: 'APL, RSA, aide alimentaire, aides locales : un tour d\'horizon des dispositifs disponibles selon ta situation.',
     chapitres: ['Cartographie des aides', 'Simuler ses droits', 'Faire ses demandes']
   },
   plan_desendettement: {
     id: 'plan_desendettement', nom: 'Gestion des dettes',
     tagline: 'Cartographie tes dettes, choisis ta stratégie, libère-toi.',
     duree: '15 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '📉',
     resume: 'Visualise tes dettes, mesure ton taux d\'endettement et choisis la meilleure stratégie pour t\'en libérer.',
     chapitres: ['Cartographier ses dettes', 'Choisir sa méthode', 'Engager son plan']
   },
@@ -55,23 +49,20 @@ const BRIQUES_META = {
     id: 'dispositifs_bdf', nom: 'Dispositifs Banque de France',
     tagline: 'Connaître tes droits en cas de surendettement.',
     duree: '8 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '🏛️',
-    resume: 'Le dossier de surendettement et les aides d\'urgence — pas tabou, juste utile.',
+    resume: 'Le dossier de surendettement et les aides d\'urgence : pas tabou, juste utile.',
     chapitres: ['Dossier de surendettement', 'Médiation bancaire', 'Procédure de rétablissement']
   },
   anti_arnaques: {
     id: 'anti_arnaques', nom: 'Cybersécurité financière',
     tagline: 'Reconnais et bloque les arnaques modernes.',
     duree: '10 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '🔒',
-    resume: 'Phishing, investissements miracles, usurpation d\'identité — les patterns pour ne jamais te faire avoir.',
+    resume: 'Phishing, investissements miracles, usurpation d\'identité : les signes qui doivent t\'arrêter.',
     chapitres: ['Les arnaques les plus courantes', 'Les signaux d\'alerte', 'Que faire si ça arrive']
   },
   premiers_pas_bancaires: {
     id: 'premiers_pas_bancaires', nom: 'Premiers pas bancaires',
     tagline: 'Comprendre ce que ta banque fait pour toi.',
     duree: '10 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '🎓',
     resume: 'Tu comprends ce que fournit une banque, tu identifies ce dont tu as besoin, et tu sais à quoi t’attendre.',
     chapitres: ['Ce que ta banque te fournit', 'Ce dont tu as besoin, toi', 'Vivre avec sa banque']
   },
@@ -79,23 +70,20 @@ const BRIQUES_META = {
     id: 'emmenagement', nom: 'Préparer son emménagement',
     tagline: 'Budget, caution, assurances : le guide complet.',
     duree: '12 min', pack: 'Survie & stabilité', pack_color: '#f87171',
-    icon: '📦',
-    resume: 'Tout ce qu\'il faut savoir avant de signer un bail — et comment ne pas se retrouver à court.',
+    resume: 'Tout ce qu\'il faut savoir avant de signer un bail, et comment ne pas se retrouver à court.',
     chapitres: ['Le vrai coût d\'un déménagement', 'Caution et garanties', 'Assurance habitation']
   },
   plan_multi_objectifs: {
     id: 'plan_multi_objectifs', nom: 'Tes objectifs en parallèle',
     tagline: 'Prioriser et financer plusieurs projets sans se disperser.',
     duree: '12 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
-    icon: '🎯',
-    resume: 'Comment allouer ses ressources quand on a plusieurs envies — une méthode réaliste.',
+    resume: 'Comment allouer ses ressources quand on a plusieurs envies : une méthode réaliste.',
     chapitres: ['Cartographier ses objectifs', 'Allouer ses ressources', 'Suivi et ajustements']
   },
   projet_immo: {
     id: 'projet_immo', nom: 'Décrypter l\'achat immo',
     tagline: 'De l\'apport au crédit, tout ce qu\'il faut savoir.',
     duree: '18 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
-    icon: '🏠',
     resume: 'Un parcours immobilier sans mauvaise surprise, de la recherche à la signature.',
     chapitres: ['Simuler sa capacité d\'emprunt', 'Comprendre les frais de notaire', 'Choisir son crédit']
   },
@@ -103,7 +91,6 @@ const BRIQUES_META = {
     id: 'achat_immobilier', nom: 'Achat immobilier',
     tagline: 'Comprends le processus, estime ta capacité et prépare ton projet.',
     duree: '10 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
-    icon: '🏠',
     resume: 'En quelques minutes, estime ta capacité d\'achat, repère les frais et sais quoi faire ensuite.',
     chapitres: ['Le jargon utile', 'Capacité mensuelle', 'Simulateur d\'achat'],
     tags: ['logement', 'crédit', 'notaire'],
@@ -113,7 +100,6 @@ const BRIQUES_META = {
     id: 'immo_locatif', nom: 'Investissement locatif',
     tagline: 'Rendement, cashflow et fiscalité : évalue ton projet locatif.',
     duree: '12 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
-    icon: '🏘️',
     resume: 'Estime la rentabilité d\'un achat pour louer : loyer, charges, rendement net, cashflow et capacité d\'emprunt résiduelle.',
     chapitres: ['Capacité & budget', 'Marché & typologie', 'Rendement & cashflow'],
     tags: ['locatif', 'rendement', 'fiscalité'],
@@ -123,7 +109,6 @@ const BRIQUES_META = {
     id: 'treso_dirigeant', nom: 'Tréso du dirigeant',
     tagline: 'Gérer la frontière entre finances perso et pro.',
     duree: '12 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
-    icon: '💼',
     resume: 'Se payer correctement et protéger son épargne personnelle quand on est indépendant.',
     chapitres: ['Rémunération optimale', 'Séparer perso et pro', 'Se couvrir en cas de coup dur']
   },
@@ -131,7 +116,6 @@ const BRIQUES_META = {
     id: 'structuration_patrimoine', nom: 'Structurer son patrimoine',
     tagline: 'Organiser et faire fructifier ce que tu as construit.',
     duree: '15 min', pack: 'Construction & projets', pack_color: '#6F8FE3',
-    icon: '🧱',
     resume: 'Immobilier, livrets, placements : comprendre comment les faire travailler ensemble.',
     chapitres: ['Bilan patrimonial', 'Équilibrer ses actifs', 'Optimiser la fiscalité globale']
   },
@@ -139,23 +123,20 @@ const BRIQUES_META = {
     id: 'investissement_long_terme', nom: 'Investir sur le long terme',
     tagline: 'Les grands principes pour faire travailler ton argent.',
     duree: '15 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '🌱',
-    resume: 'Bourse, ETF, intérêts composés — pourquoi commencer tôt est la meilleure décision.',
+    resume: 'Bourse, ETF, intérêts composés : comment ça marche, ce que ça rapporte, ce que tu risques.',
     chapitres: ['Intérêts composés', 'Comprendre la bourse', 'Commencer avec 50 €/mois']
   },
   diversification_allocation: {
     id: 'diversification_allocation', nom: 'Diversification & allocation',
     tagline: 'Construire un portefeuille équilibré selon ton profil.',
     duree: '12 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '📐',
-    resume: 'Ne pas mettre tous ses oeufs dans le même panier — et savoir lesquels choisir.',
+    resume: 'Ne pas mettre tous ses oeufs dans le même panier, et savoir lesquels choisir.',
     chapitres: ['Profil de risque', 'Répartition actifs/obligations', 'Rééquilibrer son portefeuille']
   },
   produits_complexes_vs_simples: {
     id: 'produits_complexes_vs_simples', nom: 'Trading vs ETF passif',
     tagline: 'Comprendre les risques des produits spéculatifs.',
     duree: '10 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '⚖️',
     resume: 'Crypto, CFD, options : pourquoi la plupart des investisseurs amateurs y perdent de l\'argent.',
     chapitres: ['Comprendre le levier', 'Statistiques de pertes', 'Alternatives plus sûres']
   },
@@ -163,7 +144,6 @@ const BRIQUES_META = {
     id: 'fiscalite_epargne', nom: 'Fiscalité de l\'épargne',
     tagline: 'Optimiser la fiscalité de tes placements.',
     duree: '12 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '📑',
     resume: 'PFU, abattements, enveloppes fiscales : les règles pour garder plus de tes gains.',
     chapitres: ['PFU et barème', 'PEA et assurance-vie', 'Optimiser ses arbitrages']
   },
@@ -171,15 +151,13 @@ const BRIQUES_META = {
     id: 'retraite', nom: 'Préparer sa retraite',
     tagline: 'Simuler et anticiper ses droits à la retraite dès maintenant.',
     duree: '15 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '🌅',
     resume: 'Comprendre son relevé de carrière et construire un complément de revenus adapté.',
     chapitres: ['Simuler ses droits', 'Comprendre le PER', 'Stratégie multi-supports']
   },
   transmission: {
     id: 'transmission', nom: 'Transmettre son patrimoine',
-    tagline: 'Donation, succession : organiser sereinement la transmission.',
+    tagline: 'Donation, succession : organiser la transmission.',
     duree: '15 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '🤲',
     resume: 'Les règles de succession en France et les leviers pour avantager ses proches légalement.',
     chapitres: ['Abattements sur donations', 'Assurance-vie et succession', 'Testament et SCI']
   },
@@ -187,7 +165,6 @@ const BRIQUES_META = {
     id: 'clarification_contrats', nom: 'Décrypte tes contrats',
     tagline: 'Lire et comprendre ses contrats d\'assurance-vie et PER.',
     duree: '10 min', pack: 'Investissement & long terme', pack_color: '#8FA7EC',
-    icon: '🔍',
     resume: 'Frais, unités de compte, clause bénéficiaire : tout ce que tu n\'as jamais osé demander.',
     chapitres: ['Frais de gestion', 'Unités de compte vs fonds euros', 'Clause bénéficiaire']
   }
@@ -262,8 +239,8 @@ const BRIQUES_ICONES = {
                                    '<path d="m20 20-3.5-3.5"/>'],
 };
 
-/* Renvoie le SVG de l'icône d'une brique, ou null si elle n'en a pas —
-   à l'appelant de retomber sur `meta.icon`. Aucune classe propre à une
+/* Renvoie le SVG de l'icône d'une brique, ou null si elle n'en a pas.
+   Aucune classe propre à une
    page : c'est l'appelant qui l'habille.
      taille  côté du carré, en px (défaut 25)
      trait   épaisseur du trait (défaut 1.85) */
@@ -283,7 +260,7 @@ function iconeBriqueSVG(id, opts) {
 const AGE_LABELS = { '15_17':'15–17 ans','18_24':'18–24 ans','25_34':'25–34 ans','35_54':'35–54 ans','55_64':'55–64 ans','65_plus':'65 ans ou plus' };
 const STATUS_LABELS = { college_lycee:'Collégien / lycéen', etudiant:'Étudiant', sal_ouvrier_employe:'Salarié', sal_prof_inter:'Salarié intermédiaire', cadre_prof_lib:'Cadre / profession libérale', indep_tpe:'Indépendant / TPE', chomeur_inactif:'En recherche d\'emploi', retraite:'Retraité', autre:'Autre' };
 const REV_LABELS = { difficile_fin_mois:'Budget sous tension', juste_juste:'Budget juste-juste', a_l_aise:'Budget à l\'aise' };
-const OBJ_LABELS = { sortir_decouvert:'Sortir du découvert', stabiliser_budget:'Stabiliser le budget', rembourser_dettes:'Rembourser les dettes', financer_projet_court_terme:'Financer un projet', acheter_logement:'Acheter un logement', preparer_retraite:'Préparer la retraite', investir_long_terme:'Investir intelligemment', mieux_comprendre_contrats:'Comprendre mes contrats', preparer_transmission:'Préparer la transmission', se_reperer:'M\'y retrouver' };
+const OBJ_LABELS = { sortir_decouvert:'Sortir du découvert', stabiliser_budget:'Stabiliser le budget', rembourser_dettes:'Rembourser les dettes', financer_projet_court_terme:'Financer un projet', acheter_logement:'Acheter un logement', preparer_retraite:'Préparer la retraite', investir_long_terme:'Investir', mieux_comprendre_contrats:'Comprendre mes contrats', preparer_transmission:'Préparer la transmission', se_reperer:'M\'y retrouver' };
 const URG_LABELS = { survie_mois:'Urgence immédiate', projet_prochain_mois:'Projet à moyen terme', long_terme:'Vision long terme' };
 
 function profileToTags(profil) {
@@ -318,7 +295,7 @@ function profileToSentences(profil) {
     autre_credit: "autre crédit"
   };
   if (dettes.length > 0) s.push(`Tu as en cours : ${dettes.map(d => detteMap[d] || d).join(", ")}.`);
-  else if ((profil.dettes_types || []).includes('aucun')) s.push("Aucun crédit ni découvert en cours — bonne base de départ.");
+  else if ((profil.dettes_types || []).includes('aucun')) s.push("Aucun crédit ni découvert en cours : bonne base de départ.");
   // Objectif principal
   const objMap = {
     sortir_decouvert: "Ta priorité : sortir du découvert.",
@@ -335,9 +312,9 @@ function profileToSentences(profil) {
   if (obj0) s.push(objMap[obj0] || `Objectif : ${obj0}.`);
   // Épargne liquide (nouveaux champs T2)
   if (profil.epargne_liquide_total > 0) {
-    s.push(`Tu as environ ${formatEuro(profil.epargne_liquide_total)} de côté sur livrets — on en tient compte pour ton plan.`);
+    s.push(`Tu as environ ${formatEuro(profil.epargne_liquide_total)} de côté sur livrets. On en tient compte pour ton plan.`);
   } else if ((profil.produits_detenu || []).includes('livrets_seuls')) {
-    s.push("Tu as déjà des livrets — on verra s'ils couvrent ton matelas de sécurité.");
+    s.push("Tu as déjà des livrets. On verra s'ils couvrent ton matelas de sécurité.");
   }
   return s.filter(Boolean);
 }
@@ -702,7 +679,7 @@ function buildInsights(brickId, profil, data) {
     if (mois > 0 && dateLib) {
       ins.push({ id: 'ins_dettes_liberte', type: 'projection',
         titre: 'Ta date de sortie de dette',
-        contenu: `Au rythme que tu as choisi, tu es libre en ${dateLib} — dans ${mois} mois. Cette date bouge dès que tu changes l'effort mensuel.` });
+        contenu: `Au rythme que tu as choisi, tu es libre en ${dateLib}, dans ${mois} mois. Cette date bouge dès que tu changes l'effort mensuel.` });
     }
     if (interets > 0) {
       ins.push({ id: 'ins_dettes_interets', type: 'chiffre',
@@ -734,7 +711,7 @@ function buildInsights(brickId, profil, data) {
     if (liberation && mensualite > 0) {
       ins.push({ id: 'ins_bnpl_liberation', type: 'projection',
         titre: 'Date de libération BNPL',
-        contenu: `À partir de ${liberation}, tu récupères ${formatEuro(mensualite)}/mois de marge — si tu n'ajoutes pas de nouveaux paiements.` });
+        contenu: `À partir de ${liberation}, tu récupères ${formatEuro(mensualite)}/mois de marge, si tu n'ajoutes pas de nouveaux paiements.` });
     }
   }
   if (brickId === 'fonds_urgence') {
@@ -743,7 +720,7 @@ function buildInsights(brickId, profil, data) {
     if (objectif > 0) {
       ins.push({ id: 'ins_urgence_objectif', type: 'objectif',
         titre: 'Coussin de sécurité en cours',
-        contenu: 'Objectif ' + formatEuro(objectif) + (date ? ' — estimé atteint le ' + date : '') + '.' });
+        contenu: 'Objectif ' + formatEuro(objectif) + (date ? ', estimé atteint le ' + date : '') + '.' });
     }
   }
   return ins;
@@ -845,4 +822,21 @@ function initBgCanvas(canvasId) {
   for (let i=0; i<40; i++) { const p=new P(); p.y=Math.random()*H; particles.push(p); }
   const loop = () => { ctx.clearRect(0,0,W,H); particles.forEach(p=>p.tick()); requestAnimationFrame(loop); };
   loop();
+}
+
+// ── Progression : le même anneau et le même compte dans toutes les briques ──
+// « 2/5 » au centre, l'arc rempli d'autant. rang 0 = accueil de la brique.
+function majAnneau(rang, total) {
+  rang = Math.max(0, Math.min(rang, total));
+  ['bpc-ring-fill', 'bpc-ring-arc', 'sb2-ring-fill'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var tour = 2 * Math.PI * el.r.baseVal.value;
+    el.style.strokeDasharray = tour;
+    el.style.strokeDashoffset = tour * (1 - rang / total);
+  });
+  ['bpc-ring-pct', 'bpc-pct', 'sb2-ring-pct'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = rang + '/' + total;
+  });
 }

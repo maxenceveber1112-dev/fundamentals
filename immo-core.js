@@ -103,11 +103,11 @@ function getPrixM2(cp) {
 /* Source : ordres de grandeur DVF 2024 + Notaires de France. */
 /* Multiplicateur appliqué au prix/m² départemental moyen. */
 var TYPOLOGIES = [
-  { id:'studio', label:'Studio',  surface:22, mult:1.15, icon:'🏙️',  short:'≤ 30 m², 1 pièce' },
-  { id:'t2',     label:'T2',      surface:42, mult:1.05, icon:'🏠',   short:'40–50 m², 2 pièces' },
-  { id:'t3',     label:'T3',      surface:62, mult:1.00, icon:'🏡',   short:'60–75 m², 3 pièces' },
-  { id:'t4',     label:'T4 +',    surface:85, mult:0.97, icon:'🏡',   short:'≥ 80 m², 4 pièces +' },
-  { id:'maison', label:'Maison',  surface:105,mult:0.93, icon:'🏡',   short:'Avec terrain' }
+  { id:'studio', label:'Studio',  surface:22, mult:1.15, short:'≤ 30 m², 1 pièce' },
+  { id:'t2',     label:'T2',      surface:42, mult:1.05, short:'40–50 m², 2 pièces' },
+  { id:'t3',     label:'T3',      surface:62, mult:1.00, short:'60–75 m², 3 pièces' },
+  { id:'t4',     label:'T4 +',    surface:85, mult:0.97, short:'≥ 80 m², 4 pièces +' },
+  { id:'maison', label:'Maison',  surface:105,mult:0.93, short:'Avec terrain' }
 ];
 function getTypoById(id) { for (var i=0;i<TYPOLOGIES.length;i++){ if (TYPOLOGIES[i].id===id) return TYPOLOGIES[i]; } return TYPOLOGIES[2]; }
 function estimateTypoPrice(typo, prixM2Base) {

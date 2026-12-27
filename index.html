@@ -91,7 +91,7 @@
       font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:15px;
       box-shadow:none;
     }
-    html.dark .wordmark .mark { background: #17172e; color:#8F8CD4; }
+    html.dark .wordmark .mark { background: #272420; color:#8FA7EC; }
     .wordmark .name { font-size:15px; font-weight:600; letter-spacing:-.01em; color:var(--text); }
 
     /* ─── NAV HEADER ────────────────────────────────────────────── */
@@ -751,8 +751,7 @@
     .onb-header{position:relative;z-index:3;background:rgba(255,255,255,.5)!important;}
     html.dark .onb-header{background:rgba(21,20,18,.55)!important;}
     .onb-body{position:relative;z-index:1;background:transparent;}
-    .preview-panel{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.72)!important;box-shadow:none !important;}
-    html.dark .preview-panel{background:rgba(29,27,24,.42)!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 16px 50px rgba(0,0,0,.5) !important;}
+    .preview-panel{background:var(--bg-elevated)!important;border:1px solid var(--border-mid)!important;box-shadow:var(--shadow-card)!important;}
     .radio-card{background:rgba(255,255,255,.42)!important;}
     html.dark .radio-card{background:rgba(255,255,255,.045)!important;}
     .sel-item{}
@@ -793,7 +792,7 @@
       <!-- ═══ BLOC 1 — Qui tu es ══════════════════════════════════ -->
       <div class="step active" id="step-1" aria-label="Bloc 1">
         <div class="step-header">
-          <p class="step-kicker">PROFIL &middot; 2 QUESTIONS</p>
+          <p class="step-kicker">Profil &middot; 2 questions</p>
           <h1 class="step-title">Parlons un peu de toi.</h1>
         </div>
 
@@ -838,7 +837,6 @@
           <button class="btn-back btn-back-hidden" aria-hidden="true">Retour</button>
           <button class="btn-next" id="btn-next-1" onclick="goNext(1)">
             Continuer
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
         <p class="step-footnote">Tes r&#233;ponses sont confidentielles et sauvegard&#233;es une fois ton compte cr&#233;&#233;.</p>
@@ -847,7 +845,7 @@
       <!-- ═══ BLOC 2 — O&#249; tu en es ═════════════════════════════ -->
       <div class="step" id="step-2" aria-label="Bloc 2">
         <div class="step-header">
-          <p class="step-kicker">RESSENTI FINANCIER</p>
+          <p class="step-kicker">Ressenti financier</p>
           <h2 class="step-title">Comment vis-tu ton argent ?</h2>
         </div>
 
@@ -934,7 +932,6 @@
           </button>
           <button class="btn-next" id="btn-next-2" onclick="goNext(2)">
             Continuer
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
         <p class="step-footnote">Tes r&#233;ponses sont confidentielles et sauvegard&#233;es une fois ton compte cr&#233;&#233;.</p>
@@ -943,7 +940,7 @@
       <!-- ═══ BLOC 3 — Ce que tu veux ═════════════════════════════ -->
       <div class="step" id="step-3" aria-label="Bloc 3">
         <div class="step-header">
-          <p class="step-kicker">TES PRIORIT&#201;S</p>
+          <p class="step-kicker">Tes priorités</p>
           <h2 class="step-title">Qu&#8217;est-ce qui compte pour toi ?</h2>
         </div>
 
@@ -981,7 +978,7 @@
             </button>
             <button class="obj-card" data-q="q_objectifs" data-val="investir_long_terme" role="checkbox" aria-checked="false" data-excl="false">
               <span class="obj-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
-              <span class="obj-card-body"><span class="obj-card-label">Investir intelligemment</span><span class="obj-card-desc">Faire fructifier son &#233;pargne</span></span>
+              <span class="obj-card-body"><span class="obj-card-label">Investir</span><span class="obj-card-desc">Faire fructifier son &#233;pargne</span></span>
             </button>
             <button class="obj-card" data-q="q_objectifs" data-val="mieux_comprendre_contrats" role="checkbox" aria-checked="false" data-excl="false">
               <span class="obj-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
@@ -1045,7 +1042,6 @@
           </button>
           <button class="btn-next" id="btn-next-3" onclick="goNext(3)">
             Continuer
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
         <p class="step-footnote">Tes r&#233;ponses sont confidentielles et sauvegard&#233;es une fois ton compte cr&#233;&#233;.</p>
@@ -1054,7 +1050,7 @@
       <!-- ═══ BLOC 4 — Ta situation patrimoniale ══════════════════ -->
       <div class="step" id="step-4" aria-label="Bloc 4">
         <div class="step-header">
-          <p class="step-kicker">&#201;PARGNE &amp; S&#201;CURIT&#201;</p>
+          <p class="step-kicker">Épargne &amp; sécurité</p>
           <h2 class="step-title">Derni&#232;re &#233;tape &#8212; ta s&#233;curit&#233; financi&#232;re.</h2>
         </div>
 
@@ -1152,7 +1148,6 @@
           </button>
           <button class="btn-next" id="btn-next-4" onclick="submitQuiz()">
             Voir mon tableau de bord
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
         <p class="step-footnote">Tes r&#233;ponses sont confidentielles et sauvegard&#233;es une fois ton compte cr&#233;&#233;.</p>
@@ -1171,7 +1166,6 @@
 
         <button class="btn-hero" id="completion-cta" onclick="goToDashboard()" style="display:none">
           Voir mon tableau de bord
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>
 
@@ -1180,17 +1174,17 @@
     <!-- RIGHT — Preview panel -->
     <aside class="onb-right" id="onb-right-col">
       <div class="preview-panel">
-        <div class="preview-kicker">TON PARCOURS</div>
+        <div class="preview-kicker">Ton parcours</div>
         <div class="pv-zone" id="pv-profil" style="display:none">
-          <div class="pv-zone-label">PROFIL DÉTECTÉ</div>
+          <div class="pv-zone-label">Profil détecté</div>
           <div class="pv-zone-value" id="pv-profil-text">—</div>
         </div>
         <div class="pv-zone" id="pv-pack" style="display:none">
-          <div class="pv-zone-label">PACK RECOMMANDÉ</div>
+          <div class="pv-zone-label">Pack recommandé</div>
           <div class="pv-pack-pill" id="pv-pack-pill">—</div>
         </div>
         <div class="pv-zone" id="pv-briques" style="display:none">
-          <div class="pv-zone-label">BRIQUES ACTIVÉES</div>
+          <div class="pv-zone-label">Briques activées</div>
           <div class="pv-briques-list" id="pv-briques-list"></div>
         </div>
         <div class="pv-footer" id="pv-footer">Réponds aux questions pour voir ton parcours.</div>
@@ -1964,7 +1958,7 @@ function revealPlan() {
                     : notes[id] ? '<span class="rv-note">' + esc(notes[id]) + '</span>'
                                 : '<span class="rv-duree">' + esc(m.duree || '') + '</span>');
       var pourquoi = RV_RAISONS[id]
-        ? '<span class="rv-why"><span class="rv-why-mark" aria-hidden="true">\u2192</span>'
+        ? '<span class="rv-why"><span class="rv-why-mark" aria-hidden="true"></span>'
           + esc(RV_RAISONS[id]) + '</span>' : '';
       // Aperçu des chapitres : seulement sur les trois premiers, sinon la
       // page devient un mur de texte.
@@ -1979,8 +1973,7 @@ function revealPlan() {
             + (jouable ? '' : ' rv-item--avenir') + '"'
             + ' style="animation-delay:' + retard + 'ms">'
             + '<span class="rv-node" aria-hidden="true">'
-            +   ((typeof iconeBriqueSVG === 'function' && iconeBriqueSVG(m.id, { taille:18, trait:1.9 }))
-                 || (m.icon || ''))
+            +   (iconeBriqueSVG(m.id, { taille:18, trait:1.9 }) || '')
             + '</span>'
             + '<span class="rv-step" aria-hidden="true">' + rang + '</span>'
             + '<span class="rv-head"><span class="rv-name">' + esc(m.nom) + '</span>'

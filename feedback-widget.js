@@ -19,8 +19,8 @@
   function libellePage() {
     var b = document.body && document.body.dataset ? document.body.dataset.brickName : null;
     if (b) return b;
-    var t = (document.title || '').split(/\s[—|]\s/).pop().trim();
-    if (t && t.toLowerCase() !== 'fundamentals') return t;
+    var t = (document.title || '').split(/\s[|:]\s/).filter(function (x) { return x.trim().toLowerCase() !== 'fundamentals'; })[0];
+    if (t && t.trim()) return t.trim();
     return pageName;
   }
   const MAX_CHARS = 500;
@@ -56,7 +56,7 @@
       position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9000;
       display: flex; align-items: center; gap: 0.5rem;
       padding: 0.6rem 1rem 0.6rem 0.95rem; border-radius: 9999px;
-      background: rgba(255,255,255,0.82); border: 1px solid rgba(28,25,23,0.12);
+      background: #FFFFFF; border: 1px solid rgba(28,25,23,0.12);
        
       font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600;
       color: #284CBA; cursor: pointer;
@@ -64,12 +64,12 @@
       transition: border-color 180ms, box-shadow 180ms, transform 160ms, background 220ms, color 220ms;
     }
     html.dark #fb-fab {
-      background: rgba(29,27,24,0.82); border-color: #363a68; color: #B9C8F5;
+      background: #1D1B18; border-color: rgba(255,255,255,0.14); color: #B9C8F5;
       box-shadow: 0 6px 24px rgba(0,0,0,0.45);
     }
-    #fb-fab:not(.fb-active) { animation: fbNudge 7s ease-in-out infinite; }
-    #fb-fab:hover { animation: none; transform: translateY(-2px);
-      border-color: rgba(143,167,236,0.7); box-shadow: 0 8px 30px rgba(143,167,236,0.28); }
+    /* Connecté, l'avis s'ouvre depuis le menu du compte : rien ne flotte sur le contenu. */
+    body.f-has-sidebar:not(.f-anon) #fb-fab { display: none; }
+    #fb-fab:hover { border-color: #2344AD; }
     #fb-fab svg { flex-shrink: 0; }
 
     /* Mobile : pastille compacte (icône seule) pour ne pas masquer le contenu */
@@ -79,25 +79,7 @@
       #fb-fab svg { width: 16px; height: 16px; }
     }
 
-    #fb-dot { position: absolute; top: -2px; right: -2px; width: 11px; height: 11px; border-radius: 50%;
-      background: linear-gradient(135deg,#3F63D2,#8FA7EC); box-shadow: 0 0 0 2px rgba(255,255,255,0.85); }
-    html.dark #fb-dot { box-shadow: 0 0 0 2px rgba(29,27,24,0.9); }
-    #fb-dot::after { content:''; position: absolute; inset: 0; border-radius: 50%;
-      background: #8FA7EC; animation: fbPing 1.9s cubic-bezier(0,0,0.2,1) infinite; }
-    #fb-fab.fb-active #fb-dot { display: none; }
-
-    @keyframes fbPing { 0% { transform: scale(1); opacity: 0.65; } 100% { transform: scale(2.6); opacity: 0; } }
-    @keyframes fbNudge {
-      0%, 84%, 100% { transform: translateY(0) rotate(0deg); }
-      88% { transform: translateY(-3px) rotate(-4deg); }
-      92% { transform: translateY(-3px) rotate(4deg); }
-      96% { transform: translateY(0) rotate(0deg); }
-    }
     @keyframes fbSpin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) {
-      #fb-fab { animation: none !important; }
-      #fb-dot::after { animation: none !important; }
-    }
 
     #fb-panel {
       position: fixed; bottom: 5rem; right: 1.5rem; z-index: 9001;
@@ -108,24 +90,23 @@
       transform: translateY(10px) scale(0.97); opacity: 0; pointer-events: none;
       transition: transform 220ms cubic-bezier(0.16,1,0.3,1), opacity 200ms, background 220ms, border-color 220ms;
     }
-    html.dark #fb-panel { background: #14162a; border-color: #252845; box-shadow: 0 16px 50px rgba(0,0,0,0.55); }
+    html.dark #fb-panel { background: #1D1B18; border-color: rgba(255,255,255,0.14); box-shadow: 0 16px 50px rgba(0,0,0,0.55); }
     #fb-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
 
     #fb-panel h2 { font-size: 0.92rem; font-weight: 700; color: #1C1917; margin-bottom: 0.25rem; }
     #fb-panel p  { font-size: 0.75rem; color: #78716c; margin-bottom: 1rem; }
     html.dark #fb-panel h2 { color: #fff; }
-    html.dark #fb-panel p  { color: #8b90b8; }
+    html.dark #fb-panel p  { color: #A8A29E; }
 
     .fb-stars { display: flex; gap: 0.375rem; margin-bottom: 0.875rem; }
     .fb-star {
-      width: 40px; height: 40px; border-radius: 0.6rem;
-      background: #f4f2ef; border: 1px solid rgba(28,25,23,0.10);
-      font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: border-color 140ms, background 140ms, transform 120ms cubic-bezier(0.34,1.56,0.64,1);
+      flex: 1; min-height: 44px; padding: 0 0.5rem; border-radius: 0.75rem;
+      background: #fff; border: 1px solid #A8A29E; color: #1C1917;
+      font-family: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer;
     }
-    html.dark .fb-star { background: #171a2e; border-color: #252845; }
-    .fb-star:hover { border-color: rgba(143,167,236,0.5); transform: scale(1.1); }
-    .fb-star.selected { border-color: rgba(63,99,210,0.85); background: rgba(63,99,210,0.16); transform: scale(1.14); box-shadow: 0 4px 14px rgba(63,99,210,0.25); }
+    html.dark .fb-star { background: #272420; border-color: #78716C; color: #F5F5F4; }
+    .fb-star:hover { border-color: #2344AD; }
+    .fb-star.selected { background: #2344AD; border-color: #2344AD; color: #fff; font-weight: 600; }
 
     .fb-textarea {
       width: 100%; padding: 0.65rem 0.875rem; border-radius: 0.75rem;
@@ -133,10 +114,10 @@
       font-family: 'Inter', sans-serif; font-size: 0.82rem; resize: vertical; min-height: 76px;
       outline: none; transition: border-color 140ms; margin-bottom: 0.35rem;
     }
-    html.dark .fb-textarea { background: #171a2e; border-color: #252845; color: #e2e4f0; }
+    html.dark .fb-textarea { background: #272420; border-color: #57534E; color: #F5F5F4; }
     .fb-textarea:focus { border-color: rgba(63,99,210,0.5); }
     .fb-textarea::placeholder { color: #a8a29e; }
-    html.dark .fb-textarea::placeholder { color: #565a7e; }
+    html.dark .fb-textarea::placeholder { color: #A8A29E; }
 
     /* #a8a29e donnait 2,52 sur le panneau blanc. */
     .fb-count { text-align: right; font-size: 0.68rem; color: #78716C; margin-bottom: 0.6rem; }
@@ -144,11 +125,11 @@
     /* Le nom de page etait en #3F63D2 pose en style en ligne : 3,96 sur
        le panneau clair. Une seule valeur ne peut pas servir les deux
        themes, d'ou cette classe. */
-    .fb-page { color: #7E22CE; }
+    .fb-page { color: #2344AD; }
     #fb-panel .fb-echec { color: #B91C1C; margin: 0 0 0.6rem; }
     html.dark #fb-panel .fb-echec { color: #FCA5A5; }
     html.dark .fb-page { color: #8FA7EC; }
-    html.dark .fb-count { color: #7B82AE; }   /* 2,68 -> 4,79 */
+    html.dark .fb-count { color: #A8A29E; }
 
     .fb-bug {
       display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.875rem;
@@ -161,65 +142,57 @@
 
     .fb-submit {
       width: 100%; padding: 0.7rem; border-radius: 9999px;
-      /* #8FA7EC etait trop clair pour du blanc : 2,64. */
-      background: linear-gradient(135deg, #2F55C8, #2F55C8);
+      background: #2344AD;
       font-size: 0.85rem; font-weight: 700; color: #fff; border: none;
       cursor: pointer; font-family: 'Inter', sans-serif;
-      box-shadow: 0 4px 18px rgba(63,99,210,0.32);
       transition: box-shadow 180ms, transform 120ms; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
     }
-    .fb-submit:hover { box-shadow: 0 6px 28px rgba(63,99,210,0.48); transform: translateY(-1px); }
-    .fb-submit:active { transform: scale(0.98); }
+    .fb-submit:hover { background: #1C378E; }
     .fb-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .fb-success { text-align: center; padding: 0.75rem 0 0.25rem; display: none; }
-    .fb-success .fb-s-ico { font-size: 1.75rem; line-height: 1; margin-bottom: 0.4rem; }
     .fb-success strong { display: block; font-size: 0.9rem; font-weight: 700; color: #16a34a; margin-bottom: 0.15rem; }
     .fb-success span { display: block; font-size: 0.75rem; color: #78716c; }
     html.dark .fb-success strong { color: #4ade80; }
-    html.dark .fb-success span { color: #8b90b8; }
+    html.dark .fb-success span { color: #A8A29E; }
   `;
   document.head.appendChild(style);
 
   // ── FAB ──
   const fab = document.createElement('button');
   fab.id = 'fb-fab';
-  fab.setAttribute('aria-label', 'Donner mon avis bêta');
+  fab.setAttribute('aria-label', 'Donner mon avis');
   fab.innerHTML = `
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
-    <span id="fb-fab-label">Bêta — Ton avis</span>
-    <span id="fb-dot" aria-hidden="true"></span>
+    <span id="fb-fab-label">Ton avis</span>
   `;
 
   // ── Panel ──
   const panel = document.createElement('div');
   panel.id = 'fb-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Feedback bêta');
+  panel.setAttribute('aria-label', 'Donner mon avis');
   panel.innerHTML = `
-    <h2>Comment tu trouves cette page ?</h2>
-    <p>Page : <strong class="fb-page">${libellePage()}</strong> — ton retour nous aide énormément.</p>
-    <div class="fb-stars" role="radiogroup" aria-label="Note de 1 à 5">
-      <button class="fb-star" role="radio" aria-checked="false" data-val="1" aria-label="Décevant">😕</button>
-      <button class="fb-star" role="radio" aria-checked="false" data-val="2" aria-label="Bof">😐</button>
-      <button class="fb-star" role="radio" aria-checked="false" data-val="3" aria-label="Correct">🙂</button>
-      <button class="fb-star" role="radio" aria-checked="false" data-val="4" aria-label="Bien">😊</button>
-      <button class="fb-star" role="radio" aria-checked="false" data-val="5" aria-label="Génial">🤩</button>
+    <h2>Cette page t’aide ?</h2>
+    <p>Page : <strong class="fb-page">${libellePage()}</strong></p>
+    <div class="fb-stars" role="radiogroup" aria-label="Cette page t’aide ?">
+      <button type="button" class="fb-star" role="radio" aria-checked="false" data-val="1">Pas du tout</button>
+      <button type="button" class="fb-star" role="radio" aria-checked="false" data-val="3">Un peu</button>
+      <button type="button" class="fb-star" role="radio" aria-checked="false" data-val="5">Beaucoup</button>
     </div>
-    <textarea aria-label="Ton message (facultatif)" class="fb-textarea" id="fb-text" maxlength="${MAX_CHARS}" placeholder="Un bug ? Une idée ? Quelque chose qui t'a bloqué ? (optionnel)"></textarea>
+    <textarea aria-label="Ton message (facultatif)" class="fb-textarea" id="fb-text" maxlength="${MAX_CHARS}" placeholder="Ce qui t’a bloqué ou manqué (facultatif)"></textarea>
     <div class="fb-count" id="fb-count">0 / ${MAX_CHARS}</div>
     <label class="fb-bug" id="fb-bug" style="display:none;">
       <input type="checkbox" id="fb-bug-check" checked>
-      <span>🐞 Joindre l'erreur technique détectée</span>
+      <span>Joindre l'erreur technique détectée</span>
     </label>
     <p class="fb-echec" id="fb-echec" role="alert" style="display:none;">Ton avis n’est pas parti. Vérifie ta connexion et réessaie.</p>
-    <button class="fb-submit" id="fb-send">Envoyer</button>
+    <button class="fb-submit" id="fb-send">Envoyer mon avis</button>
     <div class="fb-success" id="fb-success">
-      <div class="fb-s-ico" aria-hidden="true">🙏</div>
-      <strong>Bien reçu, merci !</strong>
-      <span>On lit chaque retour — il façonne la suite.</span>
+      <strong>Avis reçu, merci.</strong>
+      <span>On lit chaque message.</span>
     </div>
   `;
 
@@ -242,11 +215,17 @@
   }
 
   fab.addEventListener('click', () => setOpen(!panelOpen));
+  // Ouverture depuis le menu du compte (nav-avatar.js) ; le focus revient ensuite au menu.
+  let retourFocus = null;
+  window.fundOuvrirAvis = function (depuis) {
+    retourFocus = depuis || null;
+    setTimeout(() => { setOpen(true); stars[0].focus(); }, 0);   // apres le clic qui l'a demandee
+  };
 
   document.addEventListener('click', e => {
     if (panelOpen && !panel.contains(e.target) && e.target !== fab && !fab.contains(e.target)) setOpen(false);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panelOpen) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panelOpen) { setOpen(false); if (retourFocus) retourFocus.focus(); } });
 
   // Compteur de caractères
   textEl.addEventListener('input', () => {
@@ -255,7 +234,7 @@
     countEl.classList.toggle('warn', n > MAX_CHARS - 60);
   });
 
-  // Un seul smiley sélectionné à la fois
+  // Une seule réponse à la fois
   const stars = panel.querySelectorAll('.fb-star');
   stars.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -298,7 +277,7 @@
         stars.forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-checked', 'false'); });
         textEl.value = ''; countEl.textContent = '0 / ' + MAX_CHARS; countEl.classList.remove('warn');
         document.getElementById('fb-success').style.display = 'none';
-        btn.style.display = ''; btn.disabled = false; btn.textContent = 'Envoyer';
+        btn.style.display = ''; btn.disabled = false; btn.textContent = 'Envoyer mon avis';
       }, 400);
     }, 1800);
   });
