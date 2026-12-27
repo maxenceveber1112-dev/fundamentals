@@ -892,7 +892,8 @@
     if (!next || next.charAt(0) !== '/') return null;
     try {
       const u = new URL(next, window.location.origin);
-      return u.origin === window.location.origin && !/\/auth(\.html)?$/.test(u.pathname) ? u.href : null;
+      if (u.origin !== window.location.origin || u.pathname.indexOf('//') === 0) return null;
+      return /\/auth(\.html)?$/.test(u.pathname) ? null : u.href;
     } catch (e) { return null; }
   }
 

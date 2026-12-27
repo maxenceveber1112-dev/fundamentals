@@ -486,7 +486,7 @@ html.dark .s6-capacity-bubble { border-left-color:rgba(63,99,210,0.5); }
 /* Disclaimer fiscal — inline */
 .s6-disclaimer {
   font-size:0.7rem; color:var(--text-faint); font-style:italic;
-  text-align:center; margin:16px 0 8px; opacity:0.6;
+  text-align:center; margin:16px 0 8px;
 }
 
 
@@ -613,7 +613,9 @@ html.dark .s8-bilan-locatif-cell .s8-bilan-cell-value { color: #B9C8F5; }
 .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #c2410c; }
 
 html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
-  </style>
+    /* La maison en filigrane passe derriere les boutons et le texte. */
+  #screen-6 .nav-btns, #screen-6 .s6-disclaimer { position:relative; z-index:1; }
+</style>
   <link rel="stylesheet" href="theme.css?v=contraste5">
   <!-- Ecran de chargement : feuille bloquante au rendu, pour que le
        voile soit peint avant la mise en page encore vide. -->
@@ -1314,7 +1316,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               <div class="s6-suggest-banner" id="s6-suggest-banner" style="display:none;">
                 <span class="s6-suggest-text" id="s6-suggest-text-market">
                   On a estimé le loyer à <strong id="s6-suggest-loyer">—</strong>
-                  pour <span id="s6-suggest-typo">ton bien</span> à <strong id="s6-suggest-commune">ta commune</strong>
+                  pour <span id="s6-suggest-typo">ton bien</span><span id="s6-suggest-ou"> à <strong id="s6-suggest-commune">ta commune</strong></span>
                   en comptant <strong>6&nbsp;% du prix par an</strong>. Remplace-le par le vrai loyer si tu le connais.
                 </span>
                 <span class="s6-suggest-text" id="s6-suggest-text-step2" style="display:none;">
@@ -2800,7 +2802,7 @@ function updateCapacity() {
   // Hypotheses summary (always update)
   var hypSum = $('hypotheses-summary');
   if (hypSum) {
-    hypSum.textContent = duree + ' ans · ' + tauxNominal.toFixed(1).replace('.', ',') + '% fixe · assurance ' + fmt(assurance) + '/mois';
+    hypSum.textContent = duree + ' ans · ' + tauxNominal.toFixed(1).replace('.', ',') + '\u00a0% fixe · assurance ' + fmt(assurance) + '/mois';
   }
 
   // Guard: nothing to compute if no revenue
@@ -3408,7 +3410,9 @@ function s6UpdateSuggestBanner() {
   var nomEl = $('s6-suggest-commune');
   var typoEl = $('s6-suggest-typo');
   var loyerEl = $('s6-suggest-loyer');
-  if (nomEl)   nomEl.textContent   = S.communeNom || 'ta commune';
+  // Sans commune choisie, on ne parle pas de lieu.
+  if (nomEl) nomEl.textContent = S.communeNom || '';
+  var ouEl = $('s6-suggest-ou'); if (ouEl) ouEl.style.display = S.communeNom ? '' : 'none';
   if (typoEl && typeof getTypoById === 'function') {
     var t = getTypoById(S.typoChoisie);
     typoEl.textContent = t ? t.label : 'ton bien';

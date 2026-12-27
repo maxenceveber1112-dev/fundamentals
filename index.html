@@ -190,7 +190,7 @@
     html.dark .preview-panel::after { color: rgba(63,99,210,0.10); }
     .preview-kicker {
       font-size:0.8125rem; font-weight: 700; 
-       color: var(--accent-strong); opacity: 0.7;
+       color: var(--accent-strong);
     }
     html.dark .preview-kicker { color: #8FA7EC; }
     .pv-zone { display:flex; flex-direction:column; gap:0.375rem; animation: fadeSlideUp 0.4s var(--ease-out) both; }
@@ -525,7 +525,6 @@
       background:var(--surface-2); border:1px solid var(--border-subtle);
       opacity:0; transform:translateY(6px);
       animation:rvIn .45s var(--ease-out) forwards; }
-    .rv-echo-mark { font-size:13px; line-height:1; color:var(--accent-strong); flex-shrink:0; }
 
     .rv-cat-n { display:flex; align-items:baseline; gap:0.45rem; margin-bottom:1.05rem; }
     .rv-cat-n b { font-family:'Fraunces','Instrument Serif',Georgia,serif; font-style:italic;
@@ -627,7 +626,6 @@
     /* Pourquoi ce module est là */
     .rv-why { display:flex; align-items:baseline; gap:0.4rem; margin-top:0.5rem;
       font-size:11.5px; color:var(--text-faint); line-height:1.4; }
-    .rv-why-mark { color:var(--seg); font-weight:700; flex-shrink:0; }
 
     /* Aperçu des chapitres (seulement sur les premiers modules) */
     .rv-chaps { display:flex; flex-wrap:wrap; gap:0.4rem 0.5rem; margin-top:0.7rem; }
@@ -643,7 +641,9 @@
       box-shadow:0 6px 18px color-mix(in srgb, var(--accent-strong) 22%, transparent); }
     .rv-item--first .rv-step { left:-1.35rem; top:0.2rem; background:var(--accent-strong); }
     .rv-item--first .rv-head,
-    .rv-item--first .rv-tag { padding-left:2.4rem; }
+    .rv-item--first .rv-tag,
+    .rv-item--first .rv-why,
+    .rv-item--first .rv-chaps { padding-left:2.4rem; }
     .rv-item--first .rv-name { font-size:15.5px; }
     .rv-badge { display:inline-block; font-family:inherit; font-size:0.8125rem; font-weight:700;
         color:var(--accent-strong);
@@ -1156,7 +1156,7 @@
           <polyline points="26,42 36,52 56,30" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="36" stroke-dashoffset="36" style="animation:drawCheck 0.5s 0.8s ease forwards;" />
         </svg>
         <h2 class="completion-title">Ton parcours est pr&#234;t.</h2>
-        <p class="completion-sub" id="completion-sub">Voil&#224; les modules qu&#8217;on a s&#233;lectionn&#233;s pour toi, dans cet ordre.</p>
+        <p class="completion-sub" id="completion-sub">Voil&#224; les briques qu&#8217;on a choisies pour toi, dans cet ordre.</p>
 
         <div class="rv-wrap" id="reveal-plan" style="display:none"></div>
 
@@ -1629,9 +1629,21 @@ function restaurerReponses(d) {
 
 // Depuis la page Profil : le questionnaire s'ouvre deja rempli. L'enregistrement
 // met a jour les reponses et l'ordre du parcours, sans retirer de brique commencee.
-function reprendreProfil() {
-  var p = (typeof loadFromStorage === 'function' && loadFromStorage('fund_profil')) || null;
-  if (!p) return false;
+async function reprendreProfil() {
+  // La page vient de s'ouvrir : rien n'est encore en memoire, on relit le compte.
+  var p = null;
+  try { p = await loadProfile(); } catch (e) {}
+  if (!p) p = (typeof loadFromStorage === 'function' && loadFromStorage('fund_profil')) || null;
+  if (!p) {
+    var el = document.createElement('div');
+    el.id = 'onb-reprise';
+    el.setAttribute('role', 'alert');
+    el.innerHTML = '<span class="onb-reprise-txt">On n\u2019arrive pas \u00e0 relire tes r\u00e9ponses. V\u00e9rifie ta connexion.</span>'
+      + '<button type="button" class="onb-reprise-oui">R\u00e9essayer</button>';
+    el.querySelector('button').addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(el);
+    return;
+  }
   var reponses = {};
   Object.keys(A).forEach(function (q) {
     var v = p[q.slice(2)];
@@ -1639,12 +1651,16 @@ function reprendreProfil() {
   });
   restaurerReponses({ reponses: reponses, montants: {
     'montant-livrets': p.montant_livrets || '', 'montant-assurance_vie': p.montant_assurance_vie || '' } });
-  return true;
 }
 
 // Bandeau de reprise, propose une seule fois au chargement
 function proposerReprise() {
-  if (/[?&]modifier=1/.test(location.search) && reprendreProfil()) return;
+  if (/[?&]modifier=1/.test(location.search)) {
+    var quitter = document.querySelector('.onb-quit-btn');
+    if (quitter) quitter.href = 'profil.html';
+    reprendreProfil();
+    return;
+  }
   var d = lireReponses();
   if (!d) return;
   var el = document.createElement('div');
@@ -1850,11 +1866,6 @@ async function submitQuiz() {
 var RV_RAISONS = {};
 
 
-var RV_ECHO_MARQUE = {
-  q_age_group:'\u25d4', q_status_pro:'\u25c8', q_logement_situation:'\u2302',
-  q_logement_projet:'\u2302', q_revenu_sentiment:'\u2248', q_objectifs:'\u2197',
-  q_dettes_types:'\u25c7', q_produits_detenu:'\u25c7'
-};
 
 // Ce qu'on a compris de la personne, dans l'ordre ou on le lui dirait.
 function rvEchoProfil() {
@@ -1862,14 +1873,14 @@ function rvEchoProfil() {
   function pousse(q, val) {
     if (!val) return;
     var t = (RV_ECHO[q] || {})[val];
-    if (t) out.push({ m: RV_ECHO_MARQUE[q] || '\u25c7', t: t });
+    if (t) out.push({ t: t });
   }
   pousse('q_age_group', A.q_age_group);
   pousse('q_status_pro', A.q_status_pro);
   var logement = [ (RV_ECHO.q_logement_situation || {})[A.q_logement_situation],
                    (RV_ECHO.q_logement_projet || {})[A.q_logement_projet] ]
                  .filter(Boolean).join(' · ');
-  if (logement) out.push({ m: RV_ECHO_MARQUE.q_logement_situation, t: logement });
+  if (logement) out.push({ t: logement });
   pousse('q_revenu_sentiment', A.q_revenu_sentiment);
   (A.q_objectifs || []).slice(0, 2).forEach(function (o) { pousse('q_objectifs', o); });
   (A.q_dettes_types || []).forEach(function (d) { if (d !== 'aucun') pousse('q_dettes_types', d); });
@@ -1906,11 +1917,11 @@ function revealPlan() {
   var parPhase = {};
   ids.forEach(function (id) {
     var m = BRIQUES_META[id];
-    var ph = RV_PHASES.indexOf(m.pack) !== -1 ? m.pack : 'Autres modules';
+    var ph = RV_PHASES.indexOf(m.pack) !== -1 ? m.pack : 'Autres briques';
     (parPhase[ph] = parPhase[ph] || []).push(id);
   });
   var ordre = RV_PHASES.filter(function (ph) { return parPhase[ph]; });
-  if (parPhase['Autres modules']) ordre.push('Autres modules');
+  if (parPhase['Autres briques']) ordre.push('Autres briques');
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
@@ -1943,7 +1954,7 @@ function revealPlan() {
                     : notes[id] ? '<span class="rv-note">' + esc(notes[id]) + '</span>'
                                 : '<span class="rv-duree">' + esc(m.duree || '') + '</span>');
       var pourquoi = RV_RAISONS[id]
-        ? '<span class="rv-why"><span class="rv-why-mark" aria-hidden="true"></span>'
+        ? '<span class="rv-why">'
           + esc(RV_RAISONS[id]) + '</span>' : '';
       // Aperçu des chapitres : seulement sur les trois premiers, sinon la
       // page devient un mur de texte.
@@ -1993,7 +2004,6 @@ function revealPlan() {
   var pastilles = rvEchoProfil().map(function (e) {
     dp += 55;
     return '<span class="rv-echo-pill" style="animation-delay:' + dp + 'ms">'
-         + '<span class="rv-echo-mark" aria-hidden="true">' + e.m + '</span>'
          + esc(e.t) + '</span>';
   }).join('');
 
@@ -2006,7 +2016,7 @@ function revealPlan() {
     +   '<p class="rv-cat-n"><b data-compte="' + ids.length + '">0</b>'
     +     '<span>sur ' + catalogue + '</span></p>'
     +   '<div class="rv-cat-grid" aria-hidden="true">' + cases + '</div>'
-    +   '<p class="rv-cat-txt">modules du catalogue retenus pour toi. D\u2019autres '
+    +   '<p class="rv-cat-txt">briques du catalogue retenues pour toi. D\u2019autres '
     +     's\u2019ajouteront si tes besoins changent.</p>'
     + '</aside>'
     + '</div></section>';
@@ -2021,7 +2031,7 @@ function revealPlan() {
         : 'Il t\u2019attend sur ton compte, avec ta progression, d\u2019un appareil \u00e0 l\u2019autre.')
     + '</p>'
     + '<div id="rv-cta-slot"></div>'
-    + (connecteRv ? '' : '<p class="rv-locked">Les modules s\u2019ouvriront apr\u00e8s la cr\u00e9ation de ton compte.</p>')
+    + (connecteRv ? '' : '<p class="rv-locked">Les briques s\u2019ouvriront apr\u00e8s la cr\u00e9ation de ton compte.</p>')
     + '</div>';
 
   var btnPrec = document.getElementById('completion-cta');

@@ -385,7 +385,7 @@
       +     '<input type="password" id="am-pass" placeholder="••••••••" autocomplete="new-password" minlength="8" required></div>'
       +   '<div class="am-g" id="am-confirm-g"><label for="am-confirm">Confirmer le mot de passe</label>'
       +     '<input type="password" id="am-confirm" placeholder="••••••••" autocomplete="new-password"></div>'
-      +   '<a class="am-oubli" id="am-oubli" href="auth.html?oubli=1" style="display:none">Mot de passe oublié ?</a>'
+      +   '<a class="am-oubli" id="am-oubli" href="auth.html?oubli=1" style="display:none">Mot de passe oublié ?</a>'
       +   '<button class="am-go" type="submit" id="am-go"><span id="am-go-label">Créer mon compte</span>'
       +   '</button>'
       + '</form>'

@@ -175,7 +175,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Donner mon avis');
   panel.innerHTML = `
-    <h2>Cette page t’aide ?</h2>
+    <h2>Cette page t’aide ?</h2>
     <p>Page : <strong class="fb-page">${libellePage()}</strong></p>
     <div class="fb-stars" role="radiogroup" aria-label="Cette page t’aide ?">
       <button type="button" class="fb-star" role="radio" aria-checked="false" data-val="1">Pas du tout</button>

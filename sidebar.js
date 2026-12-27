@@ -362,7 +362,7 @@
     /* Item "Reprendre" (affiché seulement si une brique est en cours) */
     .f-sb-resume .f-sb-ico { color: var(--accent-strong, #2344AD); }
     html.dark .f-sb-resume .f-sb-ico { color: #8FA7EC; }
-    .f-sb-resume-sub { display: block; font-size: 11px; font-weight: 400; opacity: .62;
+    .f-sb-resume-sub { display: block; font-size: 11px; font-weight: 400;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
 
     /* ── Tiroir de navigation sur mobile (même contenu que le rail) ── */

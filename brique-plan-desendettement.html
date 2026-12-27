@@ -529,6 +529,7 @@
     color: var(--text-secondary); line-height: 1.4;
   }
   .ctx-confirm-btns { display: flex; gap: 1rem; align-items: center; }
+  .btn-confirm-yes, .btn-confirm-no, .s2-slider-value, .s3-slider-value { white-space:nowrap; }
   .btn-confirm-yes {
     display: inline-flex; align-items: center; justify-content: center;
     border-radius: 9999px;
@@ -541,7 +542,7 @@
   }
   html.dark .btn-confirm-yes {
     background:var(--accent-fill);
-    color: #E9D5FF;
+    color: #fff;
   }
   .btn-confirm-yes:hover { transform: translateY(-1px); filter: brightness(1.05); }
   .btn-confirm-no {
@@ -1098,6 +1099,15 @@
     font-family:var(--font-display); font-size:1.125rem; font-weight:400;
     transition:color 0.4s;
   }
+  /* Telephone : chaque champ prend sa ligne, la barre du bas passe sur deux rangs. */
+  @media(max-width:520px) {
+    .brick-card { padding:1.5rem 1.25rem; }
+    .dette-fields { grid-template-columns:minmax(0,1fr); }
+    .sticky-recap { flex-wrap:wrap; gap:0.625rem 1.25rem; margin:0 -1.25rem -1.25rem; padding:0.75rem 1.25rem 1rem; }
+    .sticky-recap button { flex:1 1 100%; justify-content:center; }
+    .mauvaise-row { flex-wrap:wrap; }
+    .mauvaise-row > :nth-child(2) { flex:1 1 60%; min-width:0; }
+  }
   /* Les jumeaux -text existent deja dans ce fichier : ce sont eux les
      encres. Les jetons nus sont des aplats — #22C55E donnait 2,28 sur le
      fond blanc de la barre collante. */
@@ -1390,7 +1400,7 @@
             <div class="peda-title" id="peda-title">Règle des 35 %&nbsp;: tu es dans les clous</div>
             <div class="peda-text" id="peda-text">
               Le taux d'endettement, c'est simple&nbsp;: <strong>mensualités crédit ÷ revenus nets</strong>.
-              Les banques fixent la limite à <strong>35%</strong>. En dessous, tu es en zone verte.
+              Les banques fixent la limite à <strong>35 %</strong>. En dessous, tu es en zone verte.
               Au-dessus, obtenir un nouveau crédit (comme un prêt immo) devient très difficile.
             </div>
           </div>
@@ -1402,7 +1412,7 @@
             <div class="sticky-recap-val" id="recap-mensualites">— €/mois</div>
           </div>
           <div class="sticky-recap-item" style="text-align:center;">
-            <div class="sticky-recap-lbl">Taux endettement</div>
+            <div class="sticky-recap-lbl">Taux d'endettement</div>
             <div class="sticky-recap-taux vert" id="recap-taux">—</div>
           </div>
           <button class="btn-primary" id="btn-s1-next" onclick="goToScreen(2)" disabled>
@@ -2432,7 +2442,7 @@ function updatePedaCard(taux, totalMens) {
   if (taux === null || taux === 0) {
     card.className = 'peda-card vert';
     title.textContent = 'La règle des 35 %, comment ça marche ?';
-    text.innerHTML = `Le taux d'endettement = <strong>mensualités crédit ÷ revenus nets</strong>. La limite bancaire est fixée à <strong>35%</strong>.
+    text.innerHTML = `Le taux d'endettement = <strong>mensualités crédit ÷ revenus nets</strong>. La limite bancaire est fixée à <strong>35 %</strong>.
       Saisis tes crédits en cours pour voir où tu en es.`;
   } else if (taux < 20) {
     card.className = 'peda-card vert';

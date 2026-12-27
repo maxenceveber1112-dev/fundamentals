@@ -2005,7 +2005,7 @@ function updateCapacity() {
   // Hypotheses summary (always update)
   var hypSum = $('hypotheses-summary');
   if (hypSum) {
-    hypSum.textContent = duree + ' ans · ' + tauxNominal.toFixed(1).replace('.', ',') + '% fixe · assurance ' + fmt(assurance) + '/mois';
+    hypSum.textContent = duree + ' ans · ' + tauxNominal.toFixed(1).replace('.', ',') + '\u00a0% fixe · assurance ' + fmt(assurance) + '/mois';
   }
 
   // Guard: nothing to compute if no revenue
