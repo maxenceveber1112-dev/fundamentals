@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>sauvegarde — tests de ce qui est écrit dans le compte</title>
+<style>
+  body{font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;margin:24px;
+       background:#0B0B1A;color:#E7E5E4;max-width:1040px}
+  h1{font-size:15px;color:#C4B5FD;margin:0 0 4px}
+  p.intro{color:#A1A1AA;margin:0 0 18px;max-width:74ch}
+  #bilan{font-size:15px;font-weight:700;margin:14px 0 18px}
+  .ok{color:#4ADE80}.ko{color:#F87171}.attente{color:#FBBF24}
+  table{border-collapse:collapse;width:100%}
+  th{color:#A1A1AA;text-align:left;border-bottom:1px solid #333;padding:4px 10px 4px 0;font-weight:400}
+  td{padding:3px 10px 3px 0;vertical-align:top;border-bottom:1px solid #1c1c2e}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<h1>shared.js + supabase.js — ce qui est écrit, et surtout ce qui ne l'est pas</h1>
+<p class="intro">
+  Les vraies fonctions du site, branchées sur une base en mémoire qui refuse
+  les champs inconnus et les mauvais types, comme la vraie. Aucun compte
+  n'est touché : ni réseau, ni stockage du navigateur. Chaque cas correspond
+  à une perte de données qui s'est réellement produite.
+</p>
+<div id="bilan">exécution…</div>
+<table id="t"><tr><th>cas</th><th>attendu</th><th>obtenu</th><th></th></tr></table>
+
+<script>
+/* ── Base en mémoire ─────────────────────────────────────────────── */
+var BASE = { profiles: [], user_dashboard: [], brick_data: [] };
+var MOI = 'u1', envois = 0, panneLecture = false, panneEcriture = false;
+var COLONNES = {};   // rempli depuis les fichiers SQL
+
+function table(nom) {
+  var filtres = [];
+  function lignes() { return BASE[nom].filter(function (l) { return filtres.every(function (f) { return l[f[0]] === f[1]; }); }); }
+  function lire(une) {
+    if (panneLecture) return Promise.resolve({ data: null, error: { message: 'panne' } });
+    var l = JSON.parse(JSON.stringify(lignes()));
+    return Promise.resolve({ data: une ? (l[0] || null) : l, error: null });
+  }
+  var q = {
+    select: function () { return q; },
+    eq: function (c, v) { filtres.push([c, v]); return q; },
+    maybeSingle: function () { return lire(true); },
+    then: function (a, b) { return lire(false).then(a, b); },
+    upsert: function (ligne, o) {
+      envois++;
+      if (panneEcriture) return Promise.resolve({ error: { message: 'panne' } });
+      ligne = JSON.parse(JSON.stringify(ligne));
+      var cols = COLONNES[nom];
+      for (var k in ligne) {
+        if (!cols[k]) return Promise.resolve({ error: { message: 'colonne inconnue : ' + k } });
+        if (!typeAccepte(cols[k], ligne[k])) return Promise.resolve({ error: { message: 'mauvais type : ' + k } });
+      }
+      var cles = ((o && o.onConflict) || 'id').split(',');
+      var deja = BASE[nom].find(function (l) { return cles.every(function (c) { return l[c] === ligne[c]; }); });
+      if (deja) Object.assign(deja, ligne); else BASE[nom].push(ligne);
+      return Promise.resolve({ error: null });
+    }
+  };
+  return q;
+}
+function typeAccepte(t, v) {
+  if (v === null) return true;
+  if (/^(int|integer)/.test(t)) return Number.isInteger(v);
+  if (/^numeric/.test(t)) return typeof v === 'number';
+  if (/^(date|timestamp)/.test(t)) return typeof v === 'string' && /^\d{4}-/.test(v) && !isNaN(Date.parse(v));
+  if (/^bool/.test(t)) return typeof v === 'boolean';
+  if (/\[\]$/.test(t)) return Array.isArray(v);
+  return true;
+}
+window.supabase = { createClient: function () { return {
+  auth: { getSession: function () { return Promise.resolve({ data: { session: { user: { id: MOI } } } }); } },
+  from: table
+}; } };
+</script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
+<script>
+_hasSession = function () { return true; };          // jamais de brouillon local
+avertirEnregistrement = function (ko) { alerte = ko; };
+var alerte = false;
+
+var resultats = [];
+function verifier(nom, attendu, obtenu) {
+  resultats.push({ nom: nom, attendu: attendu, obtenu: obtenu, ok: String(attendu) === String(obtenu) });
+}
+/* Repart d'une page fraîchement ouverte ; `base` remplace le compte. */
+function ouvrir(base) {
+  if (base) BASE = Object.assign({ profiles: [], user_dashboard: [], brick_data: [] }, base);
+  Object.keys(_MEM).forEach(function (k) { delete _MEM[k]; });
+  _lu.dashboard = _lu.complement = false; _lu.briques = {}; _complement = {};
+  panneLecture = panneEcriture = false; alerte = false;
+}
+function brique(id) { return BASE.brick_data.find(function (l) { return l.brick_id === id; }); }
+function statuts() { return BASE.user_dashboard[0].briques.map(function (b) { return b.id + ':' + b.statut; }).join(' '); }
+function compte() {
+  return {
+    profiles: [{ id: MOI, briques_recommandees: ['budget_base', 'fonds_urgence', 'paiements_fractionnes'], revenus_nets_mensuel: 1850 }],
+    user_dashboard: [{ user_id: MOI, brique_active_id: 'fonds_urgence', modules_completes: 1, insights: [],
+      engagements: [{ id: 'eng_budget', label: 'Virer 50 €' }],
+      briques: [{ id: 'budget_base', statut: 'terminee', progression: 100 },
+                { id: 'fonds_urgence', statut: 'en_cours', progression: 0 },
+                { id: 'paiements_fractionnes', statut: 'a_faire', progression: 0 }] }],
+    brick_data: [{ user_id: MOI, brick_id: 'budget_base', completed: true, screen_courant: 999, data: { revenus: 1850, loyer: 690 } }]
+  };
+}
+function colonnesSQL(sql) {
+  sql = sql.replace(/--.*$/gm, '');
+  sql.replace(/create table if not exists public\.(\w+)\s*\(([\s\S]*?)\n\);/gi, function (_, t, c) {
+    COLONNES[t] = COLONNES[t] || {};
+    c.split('\n').forEach(function (l) {
+      var m = l.trim().split(/\s+/);
+      if (m.length > 1 && !/^(unique|primary|constraint|check)/i.test(m[0])) COLONNES[t][m[0]] = m[1].replace(/,$/, '').toLowerCase();
+    });
+  });
+  sql.split(';').forEach(function (bloc) {
+    var t = /alter table public\.(\w+)/i.exec(bloc); if (!t) return;
+    COLONNES[t[1]] = COLONNES[t[1]] || {};
+    bloc.replace(/add column if not exists\s+(\w+)\s+([\w\[\]]+)/gi, function (_, c, ty) { COLONNES[t[1]][c] = ty.toLowerCase(); });
+  });
+}
+
+(async function () {
+  var sql = await Promise.all(['schema.sql', 'migration_v2.sql'].map(function (f) { return fetch(f).then(function (r) { return r.ok ? r.text() : ''; }); }));
+  colonnesSQL(sql.join('\n'));
+
+  /* ══ 1. Le profil et la base disent la même chose ════════════════ */
+  var enBase = Object.keys(COLONNES.profiles || {}).sort(), enCode = Object.keys(PROFIL_COLONNES).sort();
+  verifier('colonnes de profiles absentes du code', '', enBase.filter(function (c) { return enCode.indexOf(c) < 0; }).join(', '));
+  verifier('champs du code absents de la base', '', enCode.filter(function (c) { return enBase.indexOf(c) < 0; }).join(', '));
+  var FAMILLE = { texte: /^text/, nombre: /^numeric/, entier: /^int/, booleen: /^bool/, liste: /\[\]$/, json: /^jsonb/, date: /^(date|timestamp)/ };
+  verifier('types qui ne correspondent pas', '', enCode.filter(function (c) {
+    return c !== 'id' && COLONNES.profiles[c] && !FAMILLE[PROFIL_COLONNES[c]].test(COLONNES.profiles[c]); }).join(', '));
+
+  /* ══ 2. Un champ inconnu ne fait plus perdre tout le profil ══════ */
+  ouvrir(compte());
+  await hydrateFromSupabase();
+  await saveProfile({ revenus_nets_mensuel: 2100, loyer: 690, bnpl_date_liberation: 'mars 2027' });
+  verifier('le champ connu est enregistré', 2100, BASE.profiles[0].revenus_nets_mensuel);
+  verifier('aucune alerte affichée', false, alerte);
+  ouvrir();
+  var relu = (await hydrateFromSupabase()).profil;
+  verifier('le champ inconnu revient à la relecture', 690, relu.loyer);
+  verifier('la date en toutes lettres aussi', 'mars 2027', relu.bnpl_date_liberation);
+  await saveProfile({ bnpl_date_liberation: '2027-03-01' });
+  ouvrir();
+  verifier('une vraie date remplace l’ancienne valeur', '2027-03-01', (await hydrateFromSupabase()).profil.bnpl_date_liberation);
+
+  /* ══ 3. Rien n'est écrit par-dessus ce qui n'a pas été relu ══════ */
+  ouvrir(compte());
+  await saveDashboard({ briques: [{ id: 'anti_arnaques', statut: 'terminee' }] });
+  verifier('un parcours non relu n’est pas remplacé', 'budget_base:terminee fonds_urgence:en_cours paiements_fractionnes:a_faire', statuts());
+  verifier('et l’échec est signalé', true, alerte);
+  ouvrir(compte());
+  await saveBrickProgress('budget_base', 1, { revenus: 0 });
+  verifier('formulaire vide avant relecture : rien n’est écrit', 1850, brique('budget_base').data.revenus);
+  panneLecture = true;
+  await loadBrickState('budget_base');
+  await saveBrickProgress('budget_base', 1, { revenus: 0 });
+  panneLecture = false;
+  await saveBrickProgress('budget_base', 1, { revenus: 0 });
+  verifier('relecture en échec : la saisie d’avant est protégée', 1850, brique('budget_base').data.revenus);
+
+  /* ══ 4. La saisie en cours ═══════════════════════════════════════ */
+  ouvrir(compte());
+  await loadBrickState('fonds_urgence');
+  envois = 0;
+  for (var i = 1; i <= 10; i++) saveBrickProgress('fonds_urgence', 1, { epargne_saisie: i * 100 });
+  await ecrituresTerminees(); await new Promise(function (r) { setTimeout(r, 0); }); await ecrituresTerminees();
+  verifier('dix frappes : la dernière valeur est gardée', 1000, brique('fonds_urgence').data.epargne_saisie);
+  verifier('en deux envois au plus', true, envois <= 2);
+  verifier('la brique reste « en cours »', false, !!brique('fonds_urgence').completed);
+  ouvrir();
+  await hydrateFromSupabase();
+  verifier('un brouillon n’est pas un résultat', null, loadFromStorage('fund_brick_fonds_urgence'));
+  verifier('il est rangé à part', 1000, loadFromStorage('fund_encours_fonds_urgence').data.epargne_saisie);
+
+  /* ══ 5. Rouvrir une brique terminée ══════════════════════════════ */
+  ouvrir(compte());
+  await loadBrickState('budget_base');
+  await saveBrickProgress('budget_base', 1, { revenus: 1900, loyer: null });
+  verifier('elle reste terminée', true, brique('budget_base').completed);
+  verifier('la nouvelle saisie est prise', 1900, brique('budget_base').data.revenus);
+  verifier('un champ vide n’efface pas un résultat', 690, brique('budget_base').data.loyer);
+  verifier('l’écran de fin est conservé', 999, brique('budget_base').screen_courant);
+
+  /* ══ 6. Terminer une brique ══════════════════════════════════════ */
+  ouvrir(compte());
+  await completeBrickFull('paiements_fractionnes', { rawData: { payments: [1] }, engagements: [{ id: 'eng_pf', label: 'x' }] });
+  verifier('page qui n’a rien relu : le vrai parcours est gardé', 'budget_base:terminee fonds_urgence:en_cours paiements_fractionnes:terminee', statuts());
+  verifier('compteur exact', 2, BASE.user_dashboard[0].modules_completes);
+  verifier('l’engagement précédent reste', 'eng_budget eng_pf', BASE.user_dashboard[0].engagements.map(function (e) { return e.id; }).join(' '));
+  await completeBrickFull('paiements_fractionnes', { rawData: { payments: [2] }, engagements: [{ id: 'eng_pf', label: 'y' }] });
+  verifier('la refaire ne compte pas deux fois', 2, BASE.user_dashboard[0].modules_completes);
+  verifier('ni ne double l’engagement', 2, BASE.user_dashboard[0].engagements.length);
+  ouvrir(compte());
+  panneLecture = true;
+  await completeBrickFull('fonds_urgence', { rawData: { a: 1 } });
+  panneLecture = false;
+  verifier('compte illisible : le parcours n’est pas touché', 'budget_base:terminee fonds_urgence:en_cours paiements_fractionnes:a_faire', statuts());
+
+  /* ══ 7. Refaire le questionnaire ═════════════════════════════════ */
+  var c = compte().user_dashboard[0];
+  c.briques.push({ id: 'premiers_pas_bancaires', statut: 'a_faire', progression: 0 });
+  var f = fusionnerParcours(c, ['plan_desendettement', 'fonds_urgence'], function (id) { return id === 'premiers_pas_bancaires'; });
+  verifier('nouvel ordre d’abord, puis ce qui a été fait ou commencé',
+           'plan_desendettement fonds_urgence budget_base premiers_pas_bancaires', f.briques.map(function (b) { return b.id; }).join(' '));
+  verifier('une brique terminée le reste', 'terminee', f.briques.find(function (b) { return b.id === 'budget_base'; }).statut);
+  verifier('les engagements restent', 1, f.engagements.length);
+  verifier('une seule brique en cours', 1, f.briques.filter(function (b) { return b.statut === 'en_cours'; }).length);
+
+  /* ══ 8. Un compte vide reste vide ════════════════════════════════ */
+  ouvrir({});
+  verifier('sans questionnaire : aucune brique inventée', 0, (await parcoursCourant()).briques.length);
+  verifier('aucune donnée d’exemple dans le code livré', 'undefined undefined', typeof getMockProfile + ' ' + typeof getMockDashboard);
+  verifier('brique sans page : pas proposée en premier', 'fonds_urgence',
+    prochaineBrique([{ id: 'anti_arnaques', statut: 'en_cours' }, { id: 'fonds_urgence', statut: 'a_faire' }]).id);
+
+  /* ══ 9. Une écriture refusée se voit, puis s'efface ══════════════ */
+  ouvrir(compte());
+  await hydrateFromSupabase();
+  panneEcriture = true;
+  await saveProfile({ revenus_nets_mensuel: 1 });
+  verifier('écriture refusée : prévenu', true, alerte);
+  panneEcriture = false;
+  await saveProfile({ revenus_nets_mensuel: 2 });
+  verifier('écriture suivante réussie : message retiré', false, alerte);
+})().catch(function (e) { verifier('le test s’est arrêté', 'aucune erreur', e.message); }).then(function () {
+  var t = document.getElementById('t'), ko = 0;
+  resultats.forEach(function (x) {
+    if (!x.ok) ko++;
+    var l = document.createElement('tr');
+    [x.nom, x.attendu, x.obtenu, x.ok ? '✓' : '✗'].forEach(function (v, i) {
+      var c = document.createElement('td'); c.textContent = v === '' ? '(aucun)' : v;
+      if (i === 3) c.className = x.ok ? 'ok' : 'ko'; l.appendChild(c);
+    });
+    if (!x.ok) l.className = 'non';
+    t.appendChild(l);
+  });
+  document.getElementById('bilan').innerHTML = ko === 0
+    ? '<span class="ok">✅ ' + resultats.length + ' assertions, aucune en échec</span>'
+    : '<span class="ko">❌ ' + ko + ' échec(s) sur ' + resultats.length + '</span>';
+  window.__total = resultats.length;
+  window.__echecs = ko;
+  window.__TESTS__ = { passed: resultats.length - ko, failed: ko };
+  window.__fini = true;
+});
+</script>
+</body>
+</html>

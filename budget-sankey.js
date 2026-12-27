@@ -329,11 +329,18 @@
     var pad = 30, headerH = 56, footerH = 36, scale = 2;
     var outW = W + pad * 2, outH = H + pad * 2 + headerH + footerH;
     var title = opts.title || 'Mon budget';
+    // innerHTML ecrit les espaces insecables « &nbsp; », inconnu en XML :
+    // l'image ne se chargeait jamais et aucun fichier ne sortait.
+    var xml = new XMLSerializer();
+    var dessin = Array.prototype.map.call(svgEl.childNodes, function (n) { return xml.serializeToString(n); }).join('');
+    function echec() {
+      alert('L\u2019image n\u2019a pas pu \u00eatre cr\u00e9\u00e9e. R\u00e9essaie, ou fais une capture d\u2019\u00e9cran.');
+    }
     var wrap = '<svg xmlns="http://www.w3.org/2000/svg" width="' + outW + '" height="' + outH + '" viewBox="0 0 ' + outW + ' ' + outH + '">' +
       '<rect width="' + outW + '" height="' + outH + '" fill="' + bg + '"/>' +
       '<text x="' + pad + '" y="' + (pad + 18) + '" font-family="Georgia,serif" font-style="italic" font-size="23" fill="' + fg + '">' + esc(title) + '</text>' +
       '<text x="' + (outW - pad) + '" y="' + (pad + 17) + '" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="' + sub + '">Fundamentals</text>' +
-      '<g transform="translate(' + pad + ',' + (pad + headerH) + ')">' + svgEl.innerHTML + '</g>' +
+      '<g transform="translate(' + pad + ',' + (pad + headerH) + ')">' + dessin + '</g>' +
       '<text x="' + pad + '" y="' + (outH - pad + 2) + '" font-family="Inter,sans-serif" font-size="11" fill="' + sub + '">Simulateur de budget · ' + (typeof SITE_DOMAINE === 'string' ? SITE_DOMAINE : 'fundamentals-education.com') + '</text>' +
       '</svg>';
     var url = URL.createObjectURL(new Blob([wrap], { type: 'image/svg+xml;charset=utf-8' }));
@@ -343,13 +350,13 @@
       var ctx = canvas.getContext('2d'); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.drawImage(img, 0, 0);
       URL.revokeObjectURL(url);
       canvas.toBlob(function (png) {
-        if (!png) return;
+        if (!png) { echec(); return; }
         var a = document.createElement('a'); var dl = URL.createObjectURL(png);
         a.href = dl; a.download = 'mon-budget.png'; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(dl); }, 1500);
       }, 'image/png');
     };
-    img.onerror = function () { URL.revokeObjectURL(url); };
+    img.onerror = function () { URL.revokeObjectURL(url); echec(); };
     img.src = url;
   }
 

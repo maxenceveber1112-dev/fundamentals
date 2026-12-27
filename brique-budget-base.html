@@ -1957,11 +1957,11 @@ html.dark .modal-fin-next-cta{background:#7C3AED;}
 <!-- Scripts (ordre invariant) -->
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
-<script src="budget-sankey.js?v=espace1"></script>
+<script src="budget-sankey.js?v=export1"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 // FUNDAMENTALS — brique-budget-base.js (inline)
@@ -2004,8 +2004,7 @@ const budgetData = {
   }
 
   // 3. Charger profil
-  profil = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_profil') : null)
-    || (typeof getMockProfile === 'function' ? getMockProfile() : {});
+  profil = loadFromStorage('fund_profil') || {};
 
   // 4. Titre d'intro personnalisé
   applyIntroVariant();
@@ -2025,6 +2024,11 @@ const budgetData = {
   await reprendreProgression();
 
 })().then(window.finChargementSi, window.finChargementSi);
+
+suivreSaisie(BRICK_ID, function () {
+  collectBudgetData();
+  return { ecran: currentScreen, data: budgetData };
+});
 
 // ── Reprise de progression ────────────────────
 // Les champs du formulaire, associes a la cle qui les porte dans budgetData.
@@ -2579,7 +2583,9 @@ function ajouterPremiersPasBancaires() {
 
   // Ajouter au dashboard
   if (typeof loadFromStorage === 'function' && typeof saveToStorage === 'function') {
-    const dash = loadFromStorage('fund_dashboard') || (typeof getMockDashboard === 'function' ? getMockDashboard() : { briques: [] });
+    const dash = loadFromStorage('fund_dashboard');
+    // Parcours illisible : le bouton ne pretend pas l'avoir modifie.
+    if (!dash || !Array.isArray(dash.briques)) return;
     const exists = dash.briques.find(b => b.id === 'premiers_pas_bancaires');
     if (!exists) {
       // Insérer après budget_base ou en queue selon logique

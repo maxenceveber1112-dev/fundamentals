@@ -532,8 +532,8 @@
 <!-- Scripts (ordre invariant) -->
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
 <script src="feedback-widget.js?v=contraste1"></script>
@@ -642,14 +642,16 @@
 
   function _engEchap(e) { if (e.key === 'Escape') closeEngModal(); }
 
-  function saveEngagement() {
+  async function saveEngagement() {
     const type   = document.getElementById('eng-type').value;
     const label  = document.getElementById('eng-label').value.trim() || 'Nouvel engagement';
     const cible  = parseInt(document.getElementById('eng-cible').value, 10) || null;
     const actuel = parseInt(document.getElementById('eng-actuel').value, 10) || 0;
 
-    const d = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_dashboard') : null)
-            || (typeof getMockDashboard === 'function' ? getMockDashboard() : {});
+    // Relu si besoin ; null si le compte est illisible, et dans ce cas on
+    // garde la saisie a l'ecran au lieu d'ecrire un parcours vide.
+    const d = await parcoursCourant();
+    if (!d) { avertirEnregistrement(true); return; }
     d.engagements = d.engagements || [];
     d.engagements.push({
       id: 'e' + Date.now(), type: type, label: label,

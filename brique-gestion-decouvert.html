@@ -703,20 +703,24 @@ html.dark .brique-progress-card {
 
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
 <script>
   // ── Init ──────────────────────────────────────────────────────────────
   const BRICK_ID = 'gestion_decouvert';
   let profil = {};
-  try { profil = loadFromStorage('profil') || getMockProfile(); } catch(e) { profil = {}; }
+  try { profil = loadFromStorage('fund_profil') || {}; } catch(e) { profil = {}; }
 
   if (typeof initBgCanvas === 'function') initBgCanvas('bg-canvas');
   if (typeof brickStarted === 'function') brickStarted(BRICK_ID);
   // ── Reprise d'état depuis Supabase ──
   (async function resumeIfNeeded() {
+    if (!(await requireAuth())) return false;
+    try { await hydrateFromSupabase(); } catch (e) {}
+    profil = loadFromStorage('fund_profil') || {};
+    applyProfileVariants();
     const saved = await loadBrickState('gestion_decouvert');
     if (saved && saved.data && Object.keys(saved.data).length > 0) {
       // Restaurer les données dans l'état local

@@ -1236,8 +1236,8 @@
 
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script>
   /* ─── Init BG canvas (no-op en V2 — canvas masqué) ─── */
@@ -1246,8 +1246,9 @@
 
   /* ─── STATE ─────────────────────────────────────────── */
   let currentUser = null;
-  let dash   = typeof getMockDashboard === 'function' ? getMockDashboard() : { briques: [], engagements: [], streak: 0, modules_completes: 0 };
-  let profil = typeof getMockProfile === 'function' ? getMockProfile() : {};
+  let dash   = tableauVide();
+  let profil = {};
+  let illisible = false;   // le compte n'a pas pu etre relu : on n'affiche ni n'ecrit rien d'invente
 
   /* ─── AUTH GATE + INIT ──────────────────────────────── */
   (async () => {
@@ -1262,82 +1263,46 @@
   })().then(window.finChargementSi, window.finChargementSi);
 
   async function loadData() {
-    try {
-      // Hydrate _MEM (profil, dashboard, AND brick_data) from Supabase
-      const { profil: hydProfil, dash: hydDash } = await hydrateFromSupabase();
-      const dbProfil = hydProfil;
-      const dbDash = hydDash;
+    let lu = { ok: false, profil: null, dash: null };
+    try { lu = await hydrateFromSupabase(); }   // profil, parcours et briques
+    catch (e) { console.warn('[dashboard] lecture du compte :', e); }
 
-      if (dbProfil && dbProfil.briques_recommandees && dbProfil.briques_recommandees.length > 0) {
-        profil = dbProfil;
-        saveToStorage('fund_profil', profil);
-      }
-
-      let dbBriques = null;
-      if (Array.isArray(dbDash)) {
-        dbBriques = dbDash;
-      } else if (dbDash && Array.isArray(dbDash.briques) && dbDash.briques.length > 0) {
-        dbBriques = dbDash.briques;
-      }
-
-      if (dbBriques && dbBriques.length > 0) {
-        if (Array.isArray(dbDash)) {
-          dash = getMockDashboard();
-          dash.briques = dbBriques;
-          dash.brique_active_id = dbBriques.find(b => b.statut === 'en_cours')?.id || dbBriques[0]?.id;
-        } else {
-          dash = dbDash;
-          if (!Array.isArray(dash.briques)) dash.briques = [];
-          if (!dash.engagements) dash.engagements = [];
-        }
-        // Filtrer les IDs de briques inconnus (données obsolètes en base)
-        const knownBriques = dash.briques.filter(b => !!BRIQUES_META[b.id]);
-        if (knownBriques.length > 0) {
-          dash.briques = knownBriques;
-          if (!knownBriques.find(b => b.id === dash.brique_active_id)) {
-            dash.brique_active_id = knownBriques.find(b => b.statut === 'en_cours')?.id || knownBriques[0]?.id;
-          }
-        } else if (profil.briques_recommandees && profil.briques_recommandees.length > 0) {
-          // Toutes les briques en base sont invalides → reconstruire depuis profil
-          const validIds = profil.briques_recommandees.filter(id => BRIQUES_META[id]);
-          if (validIds.length > 0) {
-            dash.briques = validIds.map((id, i) => ({ id, statut: i === 0 ? 'en_cours' : 'a_faire', progression: 0 }));
-            dash.brique_active_id = validIds[0];
-            saveDashboard(dash).catch(() => {}); // Écraser les données corrompues en base
-          }
-        }
-
-        // ── Migration douce v2 : s'assurer que plan_desendettement figure dans le plan
-        // si le profil le recommande et qu'il n'est pas encore dans dash.briques
-        // (cas utilisateurs dont le dashboard a été sauvegardé avant l'ajout de la brique)
-        const BRIQUES_MIGRATION_V2 = ['plan_desendettement'];
-        const recoIds = profil.briques_recommandees || [];
-        let migrated = false;
-        BRIQUES_MIGRATION_V2.forEach(bid => {
-          if (recoIds.includes(bid) && !dash.briques.find(b => b.id === bid)) {
-            dash.briques.push({ id: bid, statut: 'a_faire', progression: 0 });
-            migrated = true;
-          }
-        });
-        if (migrated) saveDashboard(dash).catch(() => {});
-
-        saveToStorage('fund_dashboard', dash);
-      } else if (profil.briques_recommandees && profil.briques_recommandees.length > 0) {
-        const validIds = profil.briques_recommandees.filter(id => BRIQUES_META[id]);
-        if (validIds.length > 0) {
-          dash.briques = validIds.map((id, i) => ({
-            id, statut: i === 0 ? 'en_cours' : 'a_faire', progression: 0
-          }));
-          dash.brique_active_id = validIds[0];
-          saveDashboard(dash).catch(() => {});
-          saveToStorage('fund_dashboard', dash);
-        }
-      }
-      renderAll();
-    } catch(e) {
-      console.warn('[dashboard] loadData error:', e);
-      renderAll();
+    profil = lu.profil || {};
+    // Les identifiants inconnus sont d'anciennes briques, retirees depuis.
+    const connues = ((lu.dash && lu.dash.briques) || []).filter(b => b && BRIQUES_META[b.id]);
+    if (connues.length) {
+      dash = Object.assign(tableauVide(), lu.dash, { briques: connues });
+      if (!Array.isArray(dash.engagements)) dash.engagements = [];
+      if (!Array.isArray(dash.insights)) dash.insights = [];
     }
+
+    if (!lu.ok) {
+      // Une partie manque : on montre ce qu'on a, sans rien reecrire.
+      illisible = !connues.length;
+      renderAll();
+      return;
+    }
+
+    const avant = JSON.stringify(connues.length ? dash : null);
+    if (!connues.length) dash = tableauDepuisProfil(profil);
+    // Une brique ajoutee au catalogue apres la creation du parcours.
+    if ((profil.briques_recommandees || []).includes('plan_desendettement')
+        && !dash.briques.find(b => b.id === 'plan_desendettement')) {
+      dash.briques.push({ id: 'plan_desendettement', statut: 'a_faire', progression: 0 });
+    }
+    // Une brique terminee dont le parcours n'a pas garde trace (l'ecriture du
+    // parcours a echoue ce jour-la) : ses resultats font foi.
+    Object.keys(BRIQUES_META).forEach(id => {
+      const fait = loadFromStorage('fund_brick_' + id);
+      if (!fait || !fait.completed) return;
+      const b = dash.briques.find(x => x.id === id);
+      if (!b) dash.briques.push({ id, statut: 'terminee', progression: 100, hors_plan: true });
+      else if (b.statut !== 'terminee') { b.statut = 'terminee'; b.progression = 100; }
+    });
+    dash.modules_completes = dash.briques.filter(b => b.statut === 'terminee').length;
+    _activer(dash);
+    if (dash.briques.length && JSON.stringify(dash) !== avant) save();
+    renderAll();
   }
 
 
@@ -1434,7 +1399,9 @@
     try {
       var conserve  = sessionStorage.getItem('fund_brouillon_conserve') === '1';
       var rattache  = sessionStorage.getItem('fund_parcours_rattache') === '1';
-      if (!conserve && !rattache) return;
+      var recalcule = sessionStorage.getItem('fund_parcours_recalcule') === '1';
+      if (!conserve && !rattache && !recalcule) return;
+      sessionStorage.removeItem('fund_parcours_recalcule');
       sessionStorage.removeItem('fund_brouillon_conserve');
       sessionStorage.removeItem('fund_parcours_rattache');
       var hote = document.querySelector('main') || document.body;
@@ -1442,7 +1409,10 @@
       el.className = 'draft-note';
       el.innerHTML =
         '<span class="draft-note-txt">'
-        + (conserve
+        + (recalcule
+            ? 'Ton parcours suit tes nouvelles r\u00e9ponses. Ce que tu avais '
+              + 'commenc\u00e9 ou termin\u00e9 est toujours l\u00e0.'
+            : conserve
             ? 'Ton compte avait d\u00e9j\u00e0 un parcours : celui que tu venais '
               + 'de construire ne l\u2019a pas remplac\u00e9. Rien n\u2019a \u00e9t\u00e9 perdu de ta progression.'
             : 'Le parcours que tu as construit avant de cr\u00e9er ton compte a bien '
@@ -1454,7 +1424,7 @@
     } catch (e) {}
   })();
 
-  function save() { saveToStorage('fund_dashboard', dash); saveDashboard(dash).catch(() => {}); }
+  function save() { saveToStorage('fund_dashboard', dash); }   // memoire + compte
 
   /* BRICK_FILES défini dans shared.js */
 
@@ -1481,6 +1451,10 @@
     const rawName = email.split('@')[0].split(/[._-]/)[0];
     const firstName = rawName && !rawName.match(/^[0-9a-f]{8,}$/i) ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : '';
 
+    /* Salutation dans la greeting-line */
+    const greetingEl = document.getElementById('greeting-line');
+    if (greetingEl) greetingEl.textContent = firstName ? `${salut} ${firstName}.` : `${salut}.`;
+
     if (done === total && total > 0) {
       document.getElementById('completed-banner').classList.add('show');
       document.getElementById('zone-hero').style.display = 'none';
@@ -1489,24 +1463,41 @@
     document.getElementById('completed-banner').classList.remove('show');
     document.getElementById('zone-hero').style.display = '';
 
-    const briqData = dash.briques.find(b => b.statut === 'en_cours')
-                  || dash.briques.find(b => b.statut === 'a_faire')
-                  || dash.briques[0];
+    const titleEl = document.getElementById('hero-title');
+    const descEl  = document.getElementById('hero-desc');
+    const ctaEl   = document.getElementById('btn-resume').childNodes[0];
+    document.getElementById('zone-briques').style.display = illisible ? 'none' : '';
+    document.getElementById('briques-ajuster-action').style.display = total ? '' : 'none';
+    document.getElementById('hero-progress').style.display = total ? '' : 'none';
+
+    if (illisible) {
+      titleEl.textContent = 'On n\u2019arrive pas \u00e0 lire ton parcours';
+      descEl.textContent = 'Il est toujours enregistr\u00e9. V\u00e9rifie ta connexion, puis r\u00e9essaie.';
+      ctaEl.textContent = 'R\u00e9essayer ';
+      return;
+    }
+    if (!total) {
+      titleEl.textContent = 'Construis ton parcours';
+      descEl.textContent = 'R\u00e9ponds \u00e0 quelques questions sur ta situation : on te propose les briques qui te servent, dans le bon ordre.';
+      ctaEl.textContent = 'R\u00e9pondre au questionnaire ';
+      return;
+    }
+
+    const briqData = prochaineBrique(dash.briques);
     if (!briqData) return;
     const meta = BRIQUES_META[briqData.id];
-    if (!meta) return;
 
-    /* Salutation dans la greeting-line */
-    const greetingEl = document.getElementById('greeting-line');
-    if (greetingEl) greetingEl.textContent = firstName ? `${salut} ${firstName}.` : `${salut}.`;
-
-    /* Titre H1 */
-    const titleEl = document.getElementById('hero-title');
-    const actionVerb = briqData.statut === 'en_cours' ? 'Continue avec' : 'Commence avec';
-    titleEl.innerHTML = `${actionVerb} <em>« ${meta.nom} »</em>`;
-
-    /* Description — tagline seul, sans le % de progression brique */
-    document.getElementById('hero-desc').textContent = meta.tagline || '';
+    if (!BRICK_FILES[briqData.id]) {
+      titleEl.textContent = 'Tu as fait tout ce qui est disponible';
+      descEl.textContent = `La suite de ton parcours, « ${meta.nom} », n\u2019est pas encore ouverte. En attendant, tu peux revoir tes briques ou en ouvrir une autre.`;
+      ctaEl.textContent = 'Voir toutes les briques ';
+    } else {
+      // « Continue » seulement si quelque chose a vraiment ete saisi.
+      const commencee = !!loadFromStorage('fund_encours_' + briqData.id);
+      titleEl.innerHTML = `${commencee ? 'Continue avec' : 'Commence avec'} <em>« ${meta.nom} »</em>`;
+      descEl.textContent = meta.tagline || '';
+      ctaEl.textContent = commencee ? 'Reprendre ' : 'Commencer ';
+    }
 
     /* Progression parcours global : X / Y briques réalisées */
     const progressWrap = document.getElementById('hero-progress');
@@ -1515,29 +1506,17 @@
     const bar = document.getElementById('hero-bar');
     bar.style.width = parcoursPct + '%';
     bar.classList.remove('stripe');
-
-    /* CTA label */
-    document.getElementById('btn-resume').childNodes[0].textContent =
-      briqData.statut === 'a_faire' ? 'Commencer ' : 'Reprendre ';
   }
 
+  // Ce bouton ouvre une page, rien d'autre : l'avancement ne vient que de ce
+  // qui est fait dans les briques.
   function resumeBrique() {
-    const activeId = dash.brique_active_id || (dash.briques[0] && dash.briques[0].id);
-    if (BRICK_FILES[activeId]) {
-      window.location.href = BRICK_FILES[activeId];
-    } else {
-      const b = dash.briques.find(br => br.id === activeId) || dash.briques[0];
-      if (!b) return;
-      b.statut = 'en_cours';
-      b.progression = Math.min(100, (b.progression || 0) + 20);
-      if (b.progression >= 100) { b.statut = 'terminee'; advanceToNext(); }
-      save(); renderAll();
-    }
-  }
-
-  function advanceToNext() {
-    const next = dash.briques.find(b => b.statut === 'a_faire');
-    if (next) { next.statut = 'en_cours'; dash.brique_active_id = next.id; }
+    if (illisible) { window.location.reload(); return; }
+    const b = prochaineBrique(dash.briques);
+    if (!b) { window.location.href = 'index.html'; return; }
+    if (BRICK_FILES[b.id]) { window.location.href = BRICK_FILES[b.id]; return; }
+    if (!briquesExpanded) toggleAllBriques();
+    document.getElementById('zone-briques').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ─── ZONE 2 — BRIQUES ───────────────────────────────── */
@@ -2070,7 +2049,7 @@
     container.innerHTML = '';
 
     const immoRaw = lireBrique('fund_brick_achat_immobilier');
-    const hasImmo = !!(immoRaw?.data || immoRaw);
+    const hasImmo = !!(immoRaw || lireBrique('fund_encours_achat_immobilier'));
 
     // 1. Préparer un achat immobilier
     const pvImmo = makePvCard({
@@ -2090,7 +2069,7 @@
 
     // 1bis. Investir dans le locatif
     const locRawPv = lireBrique('fund_brick_immo_locatif');
-    const hasLoc = !!(locRawPv?.data || locRawPv);
+    const hasLoc = !!(locRawPv || lireBrique('fund_encours_immo_locatif'));
     const pvLocatif = makePvCard({
       name: 'Investir dans le locatif',
       sub: 'Rendement, cashflow et capacité d\'emprunt pour louer.',
@@ -2254,23 +2233,24 @@
     // ── DETTES EN COURS ─────────────────────────────────────
     // Lire en priorité depuis fund_brick_plan_desendettement, fallback sur budget
     const dettesWidgetBrick = lireBrique('fund_brick_plan_desendettement');
-    const dettesWidgetRaw = dettesWidgetBrick?.data?.rawData || dettesWidgetBrick?.rawData || null;
+    const dettesWidgetRaw = dettesWidgetBrick?.data || null;
     const budgetForDettes = lireBrique('fund_brick_budget_base');
     const budgetDettesData = budgetForDettes?.data || budgetForDettes || null;
     // Données dettes : source prioritaire = brique dettes complétée, fallback = budget
     const dettesRaw = dettesWidgetRaw?.dettes || budgetDettesData?.dettes || [];
-    const totalMensualites = dettesWidgetRaw?.credits_mensuel
+    const totalMensualites = dettesWidgetRaw?.dettes_mensuel_total
       || dettesRaw.reduce((s, d) => s + (d.montant_mensuel || 0), 0);
     const nbDettes = dettesRaw.length;
-    const tauxEndetWidget = dettesWidgetRaw?.taux_endettement || null;
-    const methodeWidget = dettesWidgetRaw?.methode_choisie || null;
+    const tauxEndetWidget = profil.revenus_nets_mensuel > 0 && totalMensualites > 0
+      ? totalMensualites / profil.revenus_nets_mensuel * 100 : null;
+    const methodeWidget = ['avalanche', 'boule_de_neige'].includes(dettesWidgetRaw?.methode) ? dettesWidgetRaw.methode : null;
     if (totalMensualites > 0) {
       const dettesRows = [
         { label: 'Mensualités totales', val: formatEuro(totalMensualites), color: tauxEndetWidget ? (tauxEndetWidget > 35 ? 'red' : tauxEndetWidget > 25 ? 'orange' : 'green') : '' },
       ];
       if (tauxEndetWidget) dettesRows.push({
         label: "Taux d'endettement",
-        val: tauxEndetWidget.toFixed(1) + ' %',
+        val: tauxEndetWidget.toFixed(1).replace('.', ',') + ' %',
         color: tauxEndetWidget > 35 ? 'red' : tauxEndetWidget > 25 ? 'orange' : 'green'
       });
       if (methodeWidget) dettesRows.push({

@@ -378,42 +378,96 @@ function loadFromStorage(key) {
   return _STORE[key] || null;
 }
 
-// ─── MOCK DATA ──────────────────────────────────────────────────
-function getMockProfile() {
-  return {
-    age_group: '25_34', status_pro: 'sal_ouvrier_employe',
-    revenu_sentiment: 'juste_juste', stress_budget: 4,
-    logement_situation: 'locataire', logement_projet: 'je_veux_acheter',
-    objectifs: ['stabiliser_budget','acheter_logement'],
-    dettes_types: ['decouvert_regulier','credit_conso'],
-    retards_paiement: 'occasionnel', produits_detenu: ['livrets_seuls'],
-    confort_numerique: 'moyen', fraude_experience: 'non',
-    urgence_principale: 'projet_prochain_mois',
-    briques_recommandees: ['budget_base','gestion_decouvert','fonds_urgence',
-      'plan_desendettement','anti_arnaques','plan_multi_objectifs','achat_immobilier']
-  };
+// ─── PARCOURS ───────────────────────────────────────────────────
+// Aucune donnee d'exemple ici. Un profil et un parcours fictifs servaient
+// de repli quand la lecture echouait : une fois enregistres, ils
+// remplacaient le vrai parcours du compte. Sans donnee, on part de vide.
+function tableauVide() {
+  return { briques: [], brique_active_id: null, engagements: [], insights: [],
+           streak: 0, modules_completes: 0 };
 }
 
-function getMockDashboard() {
-  return {
-    briques: [
-      { id:'budget_base', statut:'en_cours', progression:35 },
-      { id:'gestion_decouvert', statut:'a_faire', progression:0 },
-      { id:'fonds_urgence', statut:'a_faire', progression:0 },
-      { id:'plan_desendettement', statut:'a_faire', progression:0 },
-      { id:'anti_arnaques', statut:'terminee', progression:100 },
-      { id:'plan_multi_objectifs', statut:'a_faire', progression:0 },
-      { id:'achat_immobilier', statut:'a_faire', progression:0 }
-    ],
-    brique_active_id: 'budget_base',
-    engagements: [
-      { id:'e1', type:'fonds_urgence', label:"Mini fonds d'urgence", detail:'Objectif 300 €',
-        montant_actuel:60, montant_cible:300, versement:'20 €/mois', brique_id:'fonds_urgence', atteint:false },
-      { id:'e2', type:'decouvert', label:'Plafond découvert', detail:"Ne pas dépasser –100 € ce mois-ci",
-        brique_id:'gestion_decouvert', atteint:false }
-    ],
-    streak: 3, modules_completes: 1, derniere_activite: new Date().toISOString()
-  };
+// La prochaine brique a proposer : celles qu'on peut ouvrir d'abord.
+function prochaineBrique(briques) {
+  const reste = (briques || []).filter(b => b && BRIQUES_META[b.id] && b.statut !== 'terminee');
+  return reste.find(b => b.statut === 'en_cours' && BRICK_FILES[b.id])
+      || reste.find(b => BRICK_FILES[b.id])
+      || reste[0] || null;
+}
+
+function _activer(dash) {
+  const suivante = prochaineBrique(dash.briques);
+  dash.briques.forEach(b => { if (b.statut === 'en_cours' && b !== suivante) b.statut = 'a_faire'; });
+  if (suivante) suivante.statut = 'en_cours';
+  dash.brique_active_id = suivante ? suivante.id : null;
+  return dash;
+}
+
+// Premier parcours, tire des briques recommandees par le questionnaire.
+function tableauDepuisProfil(profil) {
+  const dash = tableauVide();
+  dash.briques = ((profil && profil.briques_recommandees) || [])
+    .filter((id, i, l) => BRIQUES_META[id] && l.indexOf(id) === i)
+    .map(id => ({ id, statut: 'a_faire', progression: 0 }));
+  return _activer(dash);
+}
+
+// Refaire le questionnaire change l'ORDRE du parcours, jamais ce qui a ete
+// fait : une brique terminee ou commencee reste, meme si le nouveau profil
+// ne la recommande plus. Engagements et enseignements sont conserves.
+function fusionnerParcours(ancien, ids, estCommencee) {
+  const dash = Object.assign(tableauVide(), ancien || {});
+  const connues = {};
+  (dash.briques || []).forEach(b => { if (b && b.id) connues[b.id] = b; });
+  const plan = (ids || []).filter((id, i, l) => BRIQUES_META[id] && l.indexOf(id) === i);
+  const suite = plan.map(id => connues[id] || { id, statut: 'a_faire', progression: 0 });
+  (dash.briques || []).forEach(b => {
+    if (!b || plan.indexOf(b.id) !== -1) return;
+    const commencee = (b.progression || 0) > 0 || (estCommencee ? estCommencee(b.id) : false);
+    if (b.statut === 'terminee' || commencee) suite.push(b);
+  });
+  dash.briques = suite;
+  return _activer(dash);
+}
+
+// Le parcours du compte, relu si la page ne l'a pas encore. Rend null s'il
+// est illisible : dans ce cas on n'invente rien et on n'ecrit rien.
+async function parcoursCourant() {
+  const present = loadFromStorage('fund_dashboard');
+  if (present && Array.isArray(present.briques)) return present;
+  if (typeof hydrateFromSupabase === 'function' && typeof _hasSession === 'function' && _hasSession()) {
+    let lu = null;
+    try { lu = await hydrateFromSupabase(); } catch (e) {}
+    if (!lu || !lu.ok) return null;
+    if (lu.dash && Array.isArray(lu.dash.briques)) return lu.dash;
+  }
+  return tableauDepuisProfil(loadFromStorage('fund_profil'));
+}
+
+// ─── ENREGISTREMENT IMPOSSIBLE ──────────────────────────────────
+// Un echec d'ecriture etait muet : la personne quittait la page en croyant
+// sa saisie gardee. On le dit, et le message s'efface des que ca repasse.
+function avertirEnregistrement(enEchec) {
+  let el = document.getElementById('fund-enreg');
+  if (!enEchec) { if (el) el.remove(); return; }
+  if (el || !document.body) return;
+  el = document.createElement('div');
+  el.id = 'fund-enreg';
+  el.setAttribute('role', 'alert');
+  el.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9998;max-width:460px;'
+    + 'margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;'
+    + 'background:var(--bg-elevated,#fff);color:var(--text,#1C1917);border:1px solid var(--border-mid,#d6d3d1);'
+    + 'border-left:4px solid var(--red,#B91C1C);border-radius:8px;font-size:14px;line-height:1.5;';
+  const txt = document.createElement('span');
+  txt.style.flex = '1';
+  txt.textContent = 'Ta progression n\u2019est pas enregistr\u00e9e pour l\u2019instant. '
+    + 'Garde cette page ouverte et v\u00e9rifie ta connexion : on r\u00e9essaie \u00e0 ta prochaine saisie.';
+  const x = document.createElement('button');
+  x.type = 'button'; x.setAttribute('aria-label', 'Fermer ce message'); x.textContent = '\u00d7';
+  x.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px;';
+  x.addEventListener('click', function () { el.remove(); });
+  el.appendChild(txt); el.appendChild(x);
+  document.body.appendChild(el);
 }
 
 // ─── ANALYTICS ────────────────────────────────────────────────────
@@ -437,45 +491,35 @@ function helpClicked(brickId, context)      { trackEvent('help_clicked',       {
 //   completed     : true quand la brique est finie
 async function updateProfileFromBrick(brickId, profileFields = {}, rawData = {}, screenIdx = 0, completed = false) {
   // 1. Fusion dans le profil local + Supabase profiles
-  let profil = loadFromStorage('fund_profil') || {};
-  Object.assign(profil, profileFields);
+  const profil = Object.assign(loadFromStorage('fund_profil') || {}, profileFields);
   saveToStorage('fund_profil', profil);
 
-  // 2. Persist brick raw data (Supabase brick_data)
-  if (typeof saveBrickData === 'function') {
-    saveBrickData(brickId, rawData, completed).catch(() => {});
-  }
+  // 2. Donnees de la brique et ecran de reprise, en une seule ecriture
+  if (typeof saveBrickData === 'function') saveBrickData(brickId, rawData, completed, screenIdx);
 
-  // 3. Update screen_courant pour la reprise
-  if (typeof getClient === 'function' && typeof getCurrentUser === 'function') {
-    try {
-      const user = await getCurrentUser();
-      if (user) {
-        const sb = getClient();
-        await sb.from('brick_data').upsert({
-          user_id: user.id, brick_id: brickId,
-          data: rawData, completed, screen_courant: screenIdx
-        }, { onConflict: 'user_id,brick_id' });
-      }
-    } catch(e) { console.warn('[Fund] updateProfileFromBrick error', e); }
-  }
+  // 3. On rend la main quand tout est parti : les pages redirigent juste
+  //    apres, et une navigation coupe les envois en cours.
+  if (typeof ecrituresTerminees === 'function') await ecrituresTerminees();
 }
 
 // ─── loadBrickState ────────────────────────────────────────────────────
 // Charge l'état sauvegardé d'une brique au démarrage.
 // Retourne { data, screenCourant, completed } ou null.
+// C'est aussi ce qui autorise la sauvegarde automatique : tant que cette
+// lecture n'a pas abouti, rien n'est écrit (voir saveBrickProgress).
 async function loadBrickState(brickId) {
   if (typeof getClient !== 'function' || typeof getCurrentUser !== 'function') return null;
+  const noter = (ligne, err) => { if (typeof noterBriqueLue === 'function') noterBriqueLue(brickId, ligne, err); };
   try {
     const user = await getCurrentUser();
     if (!user) return null;
-    const sb = getClient();
-    const { data, error } = await sb
+    const { data, error } = await getClient()
       .from('brick_data')
       .select('data, screen_courant, completed, completed_at')
       .eq('user_id', user.id)
       .eq('brick_id', brickId)
       .maybeSingle();
+    noter(data, error);
     if (error || !data) return null;
     return {
       data:          data.data || {},
@@ -483,24 +527,53 @@ async function loadBrickState(brickId) {
       completed:     data.completed || false,
       completedAt:   data.completed_at || null
     };
-  } catch(e) { return null; }
+  } catch(e) { noter(null, e); return null; }
 }
 
 // ─── autosaveBrickProgress ─────────────────────────────────────────────
-// À appeler à chaque changement d'écran. Léger fire-and-forget.
-// Empêche la perte de progression si l'utilisateur ferme l'onglet.
+// À appeler à chaque changement d'écran ; suivreSaisie() s'occupe du reste.
 function autosaveBrickProgress(brickId, screenIdx, rawData) {
-  saveToStorage('fund_brick_' + brickId, { screen: screenIdx, data: rawData, ts: Date.now() });
-  if (typeof getClient === 'function' && typeof getCurrentUser === 'function') {
-    getCurrentUser().then(user => {
-      if (!user) return;
-      const sb = getClient();
-      sb.from('brick_data').upsert({
-        user_id: user.id, brick_id: brickId,
-        data: rawData, completed: false, screen_courant: screenIdx
-      }, { onConflict: 'user_id,brick_id' }).catch(() => {});
-    }).catch(() => {});
+  if (typeof saveBrickProgress !== 'function') return;
+  saveBrickProgress(brickId, screenIdx, rawData).catch(() => {});
+}
+
+// ─── suivreSaisie ──────────────────────────────────────────────────────
+// Une brique ne se sauvegardait qu'au changement d'ecran : remplir douze
+// champs puis fermer l'onglet perdait les douze. On enregistre donc aussi
+// une seconde apres la derniere saisie, et quand la page passe a
+// l'arriere-plan (fermeture d'onglet, changement d'application).
+//   lireEtat() → { ecran, data }, ou null s'il n'y a rien a garder.
+let _finDeBrique = false;
+function suivreSaisie(brickId, lireEtat) {
+  let minuterie = null;
+  function ecrire() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = null; }
+    if (_finDeBrique) return;   // l'etat final est en train de s'ecrire
+    let etat = null;
+    try { etat = lireEtat(); } catch (e) { console.warn('[Fund] suivreSaisie', e); }
+    if (etat) autosaveBrickProgress(brickId, etat.ecran, etat.data);
   }
+  function plusTard(ev) {
+    if (ev && ev.isTrusted === false) return;   // remplissage par le code, pas par la personne
+    if (minuterie) clearTimeout(minuterie);
+    minuterie = setTimeout(ecrire, 1000);
+  }
+  document.addEventListener('input', plusTard);
+  // Quitter un champ enregistre aussitot : suivre un lien fait perdre le
+  // focus, l'envoi part donc avant que la page ne change.
+  document.addEventListener('change', function (ev) { if (ev.isTrusted !== false) ecrire(); });
+  document.addEventListener('click', function (ev) {
+    // Choix par bouton ou par carte : ils n'emettent ni input ni change.
+    if (ev.target.closest && ev.target.closest('button, [role="radio"], [role="checkbox"], [role="button"], [onclick]')) plusTard(ev);
+  });
+  function partir() {
+    if (minuterie) ecrire();
+    if (typeof envoyerAvantSortie === 'function') envoyerAvantSortie();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') partir();
+  });
+  window.addEventListener('pagehide', partir);
 }
 
 // ─── completeBrickFull ──────────────────────────────────────────────────
@@ -512,7 +585,11 @@ function autosaveBrickProgress(brickId, screenIdx, rawData) {
 //   engagements   : [{id, type, label, detail, montant_actuel, montant_cible, brique_id}]
 //   insights      : [{id, type, titre, contenu}] (utiliser buildInsights())
 async function completeBrickFull(brickId, { profileFields = {}, rawData = {}, engagements = [], insights = [] } = {}) {
-  let dash = loadFromStorage('fund_dashboard') || getMockDashboard();
+  // Parcours illisible : on garde au moins les donnees de la brique, et on
+  // ne touche pas au parcours enregistre.
+  _finDeBrique = true;
+  const lu = await parcoursCourant();
+  const dash = lu || tableauVide();
   dash.briques = dash.briques || [];
   const b = dash.briques.find(br => br.id === brickId);
   if (b) { b.statut = 'terminee'; b.progression = 100; }
@@ -522,10 +599,9 @@ async function completeBrickFull(brickId, { profileFields = {}, rawData = {}, en
   else if (BRIQUES_META[brickId]) {
     dash.briques.push({ id: brickId, statut: 'terminee', progression: 100, hors_plan: true });
   }
-  dash.modules_completes = (dash.modules_completes || 0) + 1;
-
-  const next = dash.briques.find(br => br.statut === 'a_faire');
-  if (next) { next.statut = 'en_cours'; dash.brique_active_id = next.id; }
+  // Compte, et non incremente : refaire une brique n'en termine pas une de plus.
+  dash.modules_completes = dash.briques.filter(br => br.statut === 'terminee').length;
+  _activer(dash);
 
   if (engagements.length > 0) {
     dash.engagements = dash.engagements || [];
@@ -550,41 +626,15 @@ async function completeBrickFull(brickId, { profileFields = {}, rawData = {}, en
   });
 
   dash.derniere_activite = new Date().toISOString();
-  saveToStorage('fund_dashboard', dash);
+  if (lu) saveToStorage('fund_dashboard', dash);
 
   await updateProfileFromBrick(brickId, profileFields, rawData, 999, true);
+  setTimeout(function () { _finDeBrique = false; }, 1500);   // la brique reste modifiable ensuite
 
   brickCompleted(brickId);
   if (engagements.length > 0) engagements.forEach(e => commitmentCreated(brickId, e));
 
   return dash;
-}
-
-// Rétro-compatibilité — completeBrick reste utilisable
-function completeBrick(brickId, engagements) {
-  let dash = loadFromStorage('fund_dashboard') || getMockDashboard();
-  const b = dash.briques.find(br => br.id === brickId);
-  if (b) { b.statut = 'terminee'; b.progression = 100; }
-  dash.modules_completes = (dash.modules_completes || 0) + 1;
-  const next = dash.briques.find(br => br.statut === 'a_faire');
-  if (next) { next.statut = 'en_cours'; dash.brique_active_id = next.id; }
-  if (engagements && engagements.length > 0) {
-    dash.engagements = dash.engagements || [];
-    engagements.forEach(e => dash.engagements.push(e));
-  }
-  dash.derniere_activite = new Date().toISOString();
-  saveToStorage('fund_dashboard', dash);
-  brickCompleted(brickId);
-  return dash;
-}
-
-function updateBrickProgress(brickId, progression) {
-  let dash = loadFromStorage('fund_dashboard') || getMockDashboard();
-  const b = dash.briques.find(br => br.id === brickId);
-  if (b) { b.progression = progression; b.statut = 'en_cours'; }
-  dash.brique_active_id = brickId;
-  dash.derniere_activite = new Date().toISOString();
-  saveToStorage('fund_dashboard', dash);
 }
 
 // ─── INSIGHTS BUILDER ─────────────────────────────────────────────────
@@ -711,7 +761,7 @@ const BRICK_FILES = {
 };
 
 function getNextBrick(currentBrickId) {
-  let dash = loadFromStorage('fund_dashboard') || getMockDashboard();
+  const dash = loadFromStorage('fund_dashboard') || tableauVide();
   const currentIdx = dash.briques.findIndex(br => br.id === currentBrickId);
   // Brique absente du parcours (pas encore publiee) : findIndex renvoie -1,
   // et `i > -1` est vrai des le premier element — on proposait alors la

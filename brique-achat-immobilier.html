@@ -56,11 +56,11 @@
 <!-- ═══════════════════════════════════════════════════════════ -->
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
-<script src="immo-core.js?v=core5"></script>
+<script src="immo-core.js?v=core6"></script>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- MAIN LAYOUT (sidebar.js injecte la sidebar à gauche)       -->
@@ -418,7 +418,7 @@
             <div class="z3-pill-wrap" id="z3-pill-wrap">
               <div class="hypotheses-pill" id="hypotheses-pill">
                 <span class="pill-star">✦</span>
-                <span id="hypotheses-summary">25 ans · 3,0% fixe · assurance 22 €/mois</span>
+                <span id="hypotheses-summary">25 ans · 3,9 % fixe · assurance 22 €/mois</span>
                 <button class="modifier-btn" onclick="toggleHypothesesPopup()">Ajuster durée &amp; taux ›</button>
               </div>
               <div class="hypotheses-popup" id="hypotheses-popup">
@@ -428,8 +428,9 @@
                   <input type="range" id="slider-duree" min="10" max="30" value="25" step="1" oninput="updateHypotheses()" aria-label="Durée du prêt" aria-valuetext="25 ans"/>
                 </div>
                 <div class="slider-group">
-                  <div class="slider-header"><span class="slider-label">Taux nominal</span><span class="slider-value" id="hyp-taux-val">3,0 %</span></div>
-                  <input type="range" id="slider-taux" min="1" max="8" value="3.0" step="0.1" oninput="updateHypotheses()" aria-label="Taux nominal du prêt" aria-valuetext="3,0 %"/>
+                  <div class="slider-header"><span class="slider-label">Taux nominal</span><span class="slider-value" id="hyp-taux-val">3,9 %</span></div>
+                  <input type="range" id="slider-taux" min="1" max="8" value="3.9" step="0.1" oninput="updateHypotheses()" aria-label="Taux nominal du prêt" aria-valuetext="3,9 %"/>
+                  <p class="field-hint" id="hyp-taux-source" style="font-size:0.72rem;color:var(--text-muted);margin:0.35rem 0 0;"></p>
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="input-assurance-mens" style="font-size:0.78rem;">Assurance / mois</label>
@@ -1068,10 +1069,10 @@
                     <div class="s8-vs-col-section">Patrimoine créé à 10 ans</div>
                     <div class="s8-vs-col-line"><span>Valeur du bien</span><span id="s8-vs-buy-val">--</span></div>
                     <div class="s8-vs-col-line"><span>− Capital restant dû</span><span id="s8-vs-buy-crd">--</span></div>
-                    <div class="s8-vs-col-line"><span>− Apport + frais notaire (immobilisés)</span><span id="s8-vs-buy-init">--</span></div>
+                    <div class="s8-vs-col-line" id="s8-vs-buy-place-line" style="display:none;"><span>Économie mensuelle placée</span><span id="s8-vs-buy-place">--</span></div>
                     <div class="s8-vs-col-line total"><span>Patrimoine net</span><span id="s8-vs-buy-total">--</span></div>
                     <div class="s8-vs-col-section muted">Dépenses cumulées 10 ans</div>
-                    <div class="s8-vs-col-line muted"><span>Mensualités × 120</span><span id="s8-vs-buy-mens">--</span></div>
+                    <div class="s8-vs-col-line muted"><span>Mensualités, assurance comprise</span><span id="s8-vs-buy-mens">--</span></div>
                     <div class="s8-vs-col-line muted"><span>Charges + entretien</span><span id="s8-vs-buy-charges">--</span></div>
                   </div>
                   <div class="s8-vs-col">
@@ -1086,7 +1087,7 @@
                   </div>
                 </div>
                 <div class="s8-vs-verdict" id="s8-vs-verdict">Calcul en cours…</div>
-                <div class="s8-vs-note">Comparatif simplifié. Hypothèses : valorisation bien +1 %/an, charges 1,5 % du prix/an, fiscalité non intégrée.</div>
+                <div class="s8-vs-note">Comparatif simplifié. Hypothèses : le crédit finance le prix et les frais de notaire, moins ton apport ; bien +1 %/an, placement 3 %/an, charges 1,5 % du prix par an. Hors garantie, frais de revente et fiscalité.</div>
               </div>
             </div>
           </div>
@@ -1269,7 +1270,7 @@ var S = {
   codePostal: '', prixM2: 2500, prixM2Manuel: false, deptName: '',
   communeNom: '', communeInsee: '', communeChoisie: false, typoChoisie: '', typosShortlist: [],
   revenus: 0, revenusCompl: 0, autresEntrees: 0, charges: 0, chargesFixes: 0, credits: 0, loyer: 0,
-  duree: 25, taux: 3.0, assurance: 0, assuranceEmprunteur: 0, presetMode: 'equilibre',
+  duree: 25, taux: TAUX_MARCHE_25, dureeModifiee: false, tauxModifie: false, assurance: 0, assuranceEmprunteur: 0, presetMode: 'equilibre',
   mensualiteCible: 0, mensualiteMax: 0, tauxEffort: 0, tauxEffortA: 0, resteAVivre: 0, resteVivreB: 0,
   capitalEmpruntable: 0,
   _prefill_revenus: undefined, _prefill_aides: undefined, _prefill_credits: undefined, _prefill_charges: undefined,
@@ -1429,7 +1430,7 @@ function getEmpruntReel() {
 function getMensReelle() {
   var emprunt = getEmpruntReel();
   if (emprunt <= 0) return 0;
-  var taux = n(S.taux) || 3.8;
+  var taux = n(S.taux) || tauxMarche(S.duree);
   var duree = n(S.duree) || 25;
   var r = (taux / 100) / 12;
   var n_mois = duree * 12;
@@ -1486,8 +1487,10 @@ function goToScreen(idx) {
   // Screen-specific init
   if (idx === 2) {
     // Deduce duration from project type selected on screen 1
-    var dur = deduceDuration();
-    S.duree = dur; S.taux = S.taux || 3.0;
+    // Un reglage fait a la main n'est jamais remplace par la valeur deduite.
+    var dur = S.dureeModifiee ? S.duree : deduceDuration();
+    S.duree = dur;
+    if (!S.tauxModifie) S.taux = tauxMarche(dur);
     var sd = $('slider-duree'); if (sd) sd.value = dur;
     var st = $('slider-taux'); if (st) st.value = S.taux;
     var hdv = $('hyp-duree-val'); if (hdv) hdv.textContent = dur + ' ans';
@@ -1527,7 +1530,7 @@ function goToScreen(idx) {
   if (idx >= 4 && idx <= 6) updateBudgetTags();
 
   if (typeof autosaveBrickProgress === 'function') {
-    autosaveBrickProgress(BRICK_ID, idx, S);
+    autosaveBrickProgress(BRICK_ID, idx, { saisie: S });
   }
 }
 
@@ -1601,22 +1604,44 @@ var CHAMPS_S = {
   'input-entretien':'entretien'
 };
 
+// Les choix faits par carte, pastille ou curseur : l'etat les connait,
+// encore faut-il que l'ecran les montre.
+function reafficherChoix() {
+  document.querySelectorAll('.pills-compact').forEach(function (g) {
+    var v = S[g.id.replace('pills-', '')];
+    var p = v && g.querySelector('.pill-sm[data-val="' + v + '"]');
+    if (p) p.click();
+  });
+  var carte = S.projectType && document.querySelector('.project-type-card[data-val="' + S.projectType + '"]');
+  if (carte) selectProjectCard(carte);
+  var h = $('slider-horizon'), i = HORIZON_VALUES.indexOf(S.horizon);
+  if (h && i >= 0) { h.value = i; updateHorizonSlider(); }
+  var cp = $('input-postal');
+  if (cp && S.codePostal) {
+    cp.value = S.codePostal;
+    var res = $('postal-result');
+    if (res && S.deptName) res.textContent = S.deptName + ' — prix moyen estimé : ' + nbFr(S.prixM2) + ' €/m²';
+  }
+}
+
 async function reprendreProgression() {
   if (typeof loadBrickState !== 'function') return;
   var etat = null;
   try { etat = await loadBrickState(BRICK_ID); } catch (e) { return; }
   if (!etat || !etat.data) return;
-  var d = etat.data;
+  var d = etat.data.saisie;
+  if (!d) return;
 
-  // Un enregistrement vide ne doit pas effacer le pre-remplissage.
-  var aDesMontants = Object.keys(CHAMPS_S).some(function (id) {
-    return (d[CHAMPS_S[id]] || 0) > 0;
+  // Seules les cles connues de S reviennent, et seulement si elles portent
+  // une valeur : un champ reste vide la derniere fois ne doit pas effacer ce
+  // que les autres briques viennent de pre-remplir.
+  Object.keys(d).forEach(function (k) {
+    var v = d[k];
+    if (!(k in S) || k === 'currentScreen' || k.indexOf('_prefill') === 0) return;
+    if (v === null || v === '' || v === 0 || (Array.isArray(v) && !v.length)) return;
+    S[k] = v;
   });
-  if (!aDesMontants) return;
-
-  // On ne recopie que les cles connues de S : un etat laisse par une version
-  // anterieure ne doit pas polluer l'objet.
-  Object.keys(d).forEach(function (k) { if (k in S) S[k] = d[k]; });
+  reafficherChoix();
 
   Object.keys(CHAMPS_S).forEach(function (id) {
     var el = $(id), v = S[CHAMPS_S[id]];
@@ -1627,7 +1652,8 @@ async function reprendreProgression() {
   // de saisie, pas sur une conclusion qu'on ne se rappelle pas avoir vue.
   var DERNIER_ECRAN_DE_SAISIE = 5;
   var idx = Math.min(etat.screenCourant || 0, DERNIER_ECRAN_DE_SAISIE);
-  if (idx > 0) goToScreen(idx);
+  // Une brique terminee se rouvre au debut, avec ses valeurs.
+  if (!etat.completed && idx > 0) goToScreen(idx);
 }
 
 /* ─── PANEL PROGRESSION ──────────────────────────────────── */
@@ -1994,6 +2020,15 @@ function updateHypotheses() {
   var sd = $('slider-duree'); if (sd) sd.setAttribute('aria-valuetext', duree + ' ans');
   var st = $('slider-taux'); if (st) st.setAttribute('aria-valuetext', taux.toFixed(1).replace('.', ',') + ' %');
 
+  if (duree !== S.duree) {
+    S.dureeModifiee = true;
+    if (!S.tauxModifie && taux === S.taux) {   // la duree seule a bouge : le taux moyen suit
+      taux = tauxMarche(duree);
+      if (st) { st.value = taux; st.setAttribute('aria-valuetext', fmtTaux(taux)); }
+      if (tauxVal) tauxVal.textContent = fmtTaux(taux);
+    }
+  }
+  if (taux !== S.taux && taux !== tauxMarche(duree)) S.tauxModifie = true;
   S.duree = duree; S.taux = taux;
 
   // Update slider track styling
@@ -2215,7 +2250,7 @@ function updateSynthesePanel() {
 
   // Sub : duree + taux
   var dureeStr = (S.duree ? S.duree : 20) + ' ans';
-  var tauxStr  = (S.taux ? S.taux.toFixed(1).replace('.', ',') : '3,0') + ' %';
+  var tauxStr  = fmtTaux(S.taux || tauxMarche(S.duree));
   if (subEl) {
     var prefix = (S.apport && S.apport > 0) ? 'Apport int\u00e9gr\u00e9 \u00b7 ' : 'Sur ';
     subEl.textContent = (S.apport && S.apport > 0)
@@ -2948,7 +2983,7 @@ function s7BuildProjection() {
   }
   if (emprunt <= 0) return; // Rien à afficher
 
-  var taux = n(S.taux) || 3.0;
+  var taux = n(S.taux) || tauxMarche(S.duree);
   var duree = n(S.duree) || 25;
   // Taux assurance par défaut selon la tranche d'âge (en % du capital / an)
   var assRate = (ASSURANCE_RATES[S.ageGroup] || 0.0020) * 100;
@@ -3186,7 +3221,7 @@ function s8CalcSubscores(st) {
   var rentabilite = 50;
   if (gainPotentiel > 25000) rentabilite += 20;
   else if (gainPotentiel > 15000) rentabilite += 12;
-  if (st.taux > 0 && st.taux <= 3.5) rentabilite += 15;
+  if (st.taux > 0 && st.taux <= tauxMarche(st.duree)) rentabilite += 15;
   else if (st.taux > 0 && st.taux <= 4.2) rentabilite += 8;
   rentabilite = Math.min(100, rentabilite);
 
@@ -3447,13 +3482,8 @@ function s8BuildLeviers(ctx) {
   }).join('');
 }
 
-/* ─── Comparatif Acheter vs Louer sur 10 ans (refondu commit 7) ───
-   Méthode : compare 2 patrimoines nets sur 10 ans.
-   - Acheter : (valeur bien − CRD) − (apport + frais notaire immobilisés).
-     Les mensualités et charges sont des flux "logement" (équivalent loyer), pas un appauvrissement.
-   - Louer : apport placé à 3 %/an + différentiel mensuel (mens + charges − loyer) placé mois par mois à 3 %/an.
-   Patrimoine = stock final, comparable des deux côtés.
-*/
+/* ─── Comparatif Acheter vs Louer sur 10 ans ───
+   Le calcul vit dans immo-core.js (comparerPatrimoine), avec ses tests. */
 function s8BuildVsRent(ctx) {
   var prixBien = ctx.prixBien || 0;
   if (!prixBien) {
@@ -3461,112 +3491,48 @@ function s8BuildVsRent(ctx) {
     if (hint0) hint0.textContent = 'Renseigne un prix de bien pour activer le comparatif';
     return;
   }
-
-  var YEARS = 10;
-  var months = YEARS * 12;
-  var apport = Math.max(0, ctx.mob || 0);
-  var taux = ctx.taux || 3.8;
-  var dureeAns = ctx.duree || 25;
-  var dureeMois = dureeAns * 12;
-  var r = (taux / 12) / 100;
-
-  // Emprunt REÉL = prix du bien + frais notaire − apport (l'apport sert d'abord à réduire l'emprunt)
-  var fraisNotaire = (typeof estimateAcquisitionFees === 'function') ? estimateAcquisitionFees(prixBien, ctx.propertyType || 'ancien') : Math.round(prixBien * 0.08);
-  var coutAcquisition = prixBien + fraisNotaire;
-  var empruntReel = Math.max(0, coutAcquisition - apport);
-  // Mensualité recalculée sur l'emprunt réel (à prix donné, mens ≠ mens cible si on n'emprunte pas le max)
-  var mensReelle;
-  if (r > 0 && empruntReel > 0) {
-    mensReelle = empruntReel * r / (1 - Math.pow(1 + r, -dureeMois));
-  } else {
-    mensReelle = empruntReel / dureeMois;
-  }
-
-  // ===== ACHETER : patrimoine net à 10 ans =====
-  var valeur10 = prixBien * Math.pow(1.01, YEARS);
-  var crd;
-  if (r > 0 && empruntReel > 0) {
-    var facteur = Math.pow(1 + r, months);
-    crd = empruntReel * facteur - mensReelle * (facteur - 1) / r;
-    crd = Math.max(0, crd);
-  } else {
-    crd = Math.max(0, empruntReel - mensReelle * months);
-  }
-  var capitalImmobilise = apport + fraisNotaire; // sortie cash one-shot, immobilisée dans le bien
-  var patrimoineAcheter = valeur10 - crd - capitalImmobilise;
-
-  // Flux info uniquement (dépenses cumulées 10 ans)
-  var totalMens = mensReelle * months;
-  var chargesMensuelles = (prixBien * 0.015) / 12;
-  var totalCharges = chargesMensuelles * months;
-
-  // ===== LOUER : patrimoine net à 10 ans =====
-  var loyerInit = prixBien * 0.0038; // ~4,56 %/an brut
-  // Apport placé à 3 %/an composé (et frais notaire aussi puisque le locataire n'a pas à les sortir)
-  var capitalPlace = capitalImmobilise * Math.pow(1.03, YEARS);
-
-  // Différentiel mensuel : (mens + charges_mens) − loyer_du_mois, placé mensuellement à 3 %/an
-  // taux mensuel placement
-  var rPlace = Math.pow(1.03, 1/12) - 1;
-  var totalLoyers = 0;
-  var diffPlace = 0; // valeur acquise du différentiel à 10 ans
-  for (var y = 0; y < YEARS; y++) {
-    var loyerAnnee = loyerInit * Math.pow(1.015, y); // mensuel cette année
-    // Équivalent pour l'acheteur = mens + charges (constantes année par année ici)
-    var fluxAcheteurMois = mensReelle + chargesMensuelles;
-    var diffMois = fluxAcheteurMois - loyerAnnee; // si positif, le locataire place ce diff
-    for (var m = 0; m < 12; m++) {
-      totalLoyers += loyerAnnee;
-      if (diffMois > 0) {
-        // capitalisation mensuelle jusqu'à la fin (months − ((y*12)+m+1) mois restants)
-        var moisRestants = months - (y * 12 + m + 1);
-        diffPlace += diffMois * Math.pow(1 + rPlace, moisRestants);
-      }
-    }
-  }
-  var patrimoineLouer = capitalPlace + diffPlace;
-
-  // Note : le total "loyers" affiché est juste informatif (dépenses cumulées côté locataire)
-  var ecart = patrimoineAcheter - patrimoineLouer; // > 0 = acheter gagne
+  var loyerInit = prixBien * 0.0038;   // ~4,56 %/an brut
+  var c = comparerPatrimoine({
+    prix: prixBien, frais: estimateAcquisitionFees(prixBien, ctx.propertyType || 'ancien'),
+    apport: ctx.mob, taux: ctx.taux || tauxMarche(ctx.duree), duree: ctx.duree || 25,
+    assurance: S.assurance, charges: prixBien * 0.015 / 12,
+    loyer: function (an) { return loyerInit * Math.pow(1.015, an); }
+  });
 
   // ===== AFFICHAGE =====
   var set = function(id, txt) { var e = $(id); if (e) e.textContent = txt; };
-  var signed = function(v) { return (v >= 0 ? '+ ' : '– ') + fmt(Math.abs(Math.round(v))); };
+  var plus = function(v) { return '+ ' + fmt(Math.round(v)); };
 
   set('s8-vs-buy-price', '(' + fmt(prixBien) + ')');
-  set('s8-vs-buy-val', '+ ' + fmt(Math.round(valeur10)));
-  set('s8-vs-buy-crd', '– ' + fmt(Math.round(crd)));
-  set('s8-vs-buy-init', '– ' + fmt(Math.round(capitalImmobilise)));
-  set('s8-vs-buy-total', signed(patrimoineAcheter));
-  set('s8-vs-buy-mens', fmt(Math.round(totalMens)));
-  set('s8-vs-buy-charges', fmt(Math.round(totalCharges)));
-
-  set('s8-vs-rent-place', '+ ' + fmt(Math.round(capitalPlace)));
-  set('s8-vs-rent-diff', '+ ' + fmt(Math.round(diffPlace)));
-  set('s8-vs-rent-solde', signed(patrimoineLouer));
+  set('s8-vs-buy-val', plus(c.valeur));
+  set('s8-vs-buy-crd', '– ' + fmt(Math.round(c.crd)));
+  set('s8-vs-buy-place', plus(c.placeBien));
+  set('s8-vs-buy-total', fmt(Math.round(c.bien)));
+  set('s8-vs-buy-mens', fmt(Math.round(c.totalCredit)));
+  set('s8-vs-buy-charges', fmt(Math.round(c.totalCharges)));
+  set('s8-vs-rent-place', plus(c.apportPlace));
+  set('s8-vs-rent-diff', plus(c.placeAutre));
+  set('s8-vs-rent-solde', fmt(Math.round(c.autre)));
   set('s8-vs-rent-init', fmt(Math.round(loyerInit)) + '/mois');
-  set('s8-vs-rent-total', fmt(Math.round(totalLoyers)));
+  set('s8-vs-rent-total', fmt(Math.round(c.totalLoyers)));
+  // Une ligne a zero n'apprend rien
+  $('s8-vs-buy-place-line').style.display = c.placeBien > 0 ? '' : 'none';
+  $('s8-vs-rent-diff-line').style.display = c.placeAutre > 0 ? '' : 'none';
 
-  // Si différentiel négatif (locataire ne place rien supplémentaire), masque la ligne
-  var diffLine = $('s8-vs-rent-diff-line');
-  if (diffLine) diffLine.style.display = (diffPlace > 0 ? '' : 'none');
-
-  var hint = $('s8-vs-hint');
-  var verdict = $('s8-vs-verdict');
-  if (verdict) verdict.classList.remove('neg');
-  if (hint) hint.classList.remove('neg');
-  if (ecart >= 0) {
-    if (hint) hint.innerHTML = 'Comparatif sur 10 ans · gain estimé <strong>+ ' + fmt(Math.round(ecart)) + '</strong>';
-    if (verdict) verdict.innerHTML = 'Sur 10 ans, l\'achat te fait <strong>gagner ~' + fmt(Math.round(ecart)) + '</strong> de patrimoine par rapport à la location équivalente.';
+  var hint = $('s8-vs-hint'), verdict = $('s8-vs-verdict');
+  var achat = c.ecart >= 0, montant = '<strong>' + fmt(Math.abs(Math.round(c.ecart))) + '</strong>';
+  hint.classList.toggle('neg', !achat && !c.serre);
+  verdict.classList.toggle('neg', !achat && !c.serre);
+  if (c.serre) {
+    hint.innerHTML = 'Sur 10 ans · les deux se valent, à ' + montant + ' près';
+    verdict.innerHTML = 'Sur 10 ans, acheter ou louer revient à peu près au même : ' + montant + ' d\'écart en faveur de '
+      + (achat ? 'l\'achat' : 'la location') + '. Un prix qui monte un peu plus ou un peu moins suffit à inverser le résultat.';
+  } else if (achat) {
+    hint.innerHTML = 'Sur 10 ans · l\'achat prend ' + montant + ' d\'avance';
+    verdict.innerHTML = 'Sur 10 ans, acheter te laisse environ ' + montant + ' de patrimoine de plus que louer un bien équivalent.';
   } else {
-    if (hint) {
-      hint.classList.add('neg');
-      hint.innerHTML = 'Comparatif sur 10 ans · écart <strong>– ' + fmt(Math.abs(Math.round(ecart))) + '</strong>';
-    }
-    if (verdict) {
-      verdict.classList.add('neg');
-      verdict.innerHTML = 'Sur 10 ans, la location reste plus avantageuse de <strong>~' + fmt(Math.abs(Math.round(ecart))) + '</strong>. L\'achat devient généralement gagnant au-delà de 7–10 ans.';
-    }
+    hint.innerHTML = 'Sur 10 ans · la location prend ' + montant + ' d\'avance';
+    verdict.innerHTML = 'Sur 10 ans, louer et placer la différence te laisse environ ' + montant + ' de plus. L\'achat reprend souvent l\'avantage si tu restes plus longtemps.';
   }
 }
 
@@ -3738,19 +3704,17 @@ function validerEtDashboard() {
     insights.push({ id: 'ins_immo_ok', type: 'info', titre: 'Projet immobilier en bonne voie', contenu: 'Score ' + S.score + '/100. Capacité d\'emprunt estimée : ' + fmt(borrowing) + '.' });
   }
 
-  if (typeof completeBrickFull === 'function') {
-    completeBrickFull(BRICK_ID, {
+  // Garde de quoi rouvrir la brique avec ses valeurs.
+  rawData.saisie = JSON.parse(JSON.stringify(S));
+
+  completeBrickFull(BRICK_ID, {
       profileFields: {
         logement_projet: S.projectType === 'residence_principale' ? 'je_veux_acheter' : S.projectType
       },
       rawData: rawData,
       engagements: [eng],
       insights: insights
-    });
-  }
-
-  saveToStorage('fund_brick_achat_immobilier', rawData);
-  setTimeout(function() { goToDashboard(); }, 300);
+  }).then(goToDashboard, goToDashboard);
 }
 
 /* ─── INIT ───────────────────────────────────────────────── */
@@ -3780,15 +3744,17 @@ function validerEtDashboard() {
     // Durée déduite du type de projet (pas de l'âge)
     var dureeDeduite = deduceDuration();
     S.duree = dureeDeduite;
-    S.taux = 3.0;
+    S.taux = tauxMarche(dureeDeduite);
     var sliderDuree = $('slider-duree');
     if (sliderDuree) sliderDuree.value = dureeDeduite;
     var sliderTaux = $('slider-taux');
-    if (sliderTaux) sliderTaux.value = 3.0;
+    if (sliderTaux) sliderTaux.value = S.taux;
     var hypDureeVal = $('hyp-duree-val');
     if (hypDureeVal) hypDureeVal.textContent = dureeDeduite + ' ans';
     var hypTauxVal = $('hyp-taux-val');
-    if (hypTauxVal) hypTauxVal.textContent = '3,0 %';
+    if (hypTauxVal) hypTauxVal.textContent = fmtTaux(S.taux);
+    var hypTauxSrc = $('hyp-taux-source');
+    if (hypTauxSrc) hypTauxSrc.textContent = 'Par d\u00e9faut : taux moyen constat\u00e9 en ' + TAUX_MARCHE_DATE + ', hors assurance. Remplace-le par celui de ta banque.';
 
     // Prefill aides
     var aidesInput = $('input-aides');
@@ -3887,6 +3853,11 @@ function validerEtDashboard() {
     await reprendreProgression();
   })().then(window.finChargementSi, window.finChargementSi);
 })();
+
+suivreSaisie(BRICK_ID, function () {
+  syncStateFromScreen(S.currentScreen);
+  return { ecran: S.currentScreen, data: { saisie: S } };
+});
 
 // ══════════════════════════════════════════════════════════════
 // COMMIT 2 — Bandeaux cross-brique
@@ -4070,7 +4041,7 @@ function buildPDFContent(date) {
   // Section Hypothèses
   html += pdfSection('HYPOTHÈSES DU CRÉDIT', [
     ['Durée', (S.duree||25) + ' ans'],
-    ['Taux nominal', (S.taux||3.0).toFixed(1) + '%'],
+    ['Taux nominal', fmtTaux(S.taux || tauxMarche(S.duree))],
     ['Assurance emprunteur', (S.assuranceEmprunteur||22) + ' €/mois']
   ]);
 
@@ -4296,7 +4267,7 @@ var S5_PRIXM2_MIN = 200, S5_PRIXM2_MAX = 40000;
 function s5Autosave() {
   if (typeof autosaveBrickProgress !== 'function') return;
   var idx = (typeof S.currentScreen === 'number') ? S.currentScreen : 0;
-  autosaveBrickProgress(BRICK_ID, idx, S);
+  autosaveBrickProgress(BRICK_ID, idx, { saisie: S });
 }
 
 function s5RenderInfo(remettreEnForme) {

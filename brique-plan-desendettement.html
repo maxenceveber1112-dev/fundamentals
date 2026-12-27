@@ -1799,8 +1799,8 @@
 
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
 
@@ -2016,9 +2016,8 @@ function checkPrerequisitesAndStart() {
   let prefillDettes = [];
 
   // 3a. Reprise brique dettes déjà commencée
-  const brickData = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_brick_plan_desendettement') : null)
-    || JSON.parse(localStorage.getItem('fund_brick_plan_desendettement') || 'null');
-  const brickRaw = brickData?.data?.rawData || brickData?.data || brickData?.rawData || null;
+  const brickData = await loadBrickState(BRICK_ID);   // autorise aussi la sauvegarde
+  const brickRaw = brickData ? brickData.data : null;
   if (brickRaw?.dettes && Array.isArray(brickRaw.dettes) && brickRaw.dettes.length > 0) {
     prefillDettes = brickRaw.dettes.map(d => ({
       type:           d.type || 'autre',
@@ -3561,10 +3560,8 @@ function goToScreen(n) {
 
 /* Progression vers la plateforme (donc vers Supabase) à chaque écran.
    La sauvegarde locale détaillée reste assurée par autosaveS1/S2/S3. */
-function sauverProgression(n) {
-  if (typeof autosaveBrickProgress !== 'function') return;
-  try {
-    autosaveBrickProgress(BRICK_ID, n, {
+function etatAGarder() {
+    return {
       dettes: dettes.map(function (d) {
         return {
           type:            d.type,
@@ -3575,9 +3572,10 @@ function sauverProgression(n) {
       }),
       methode:         methodeChoisie,
       surplus_mensuel: s3SurplusMensuel
-    });
-  } catch (e) {}
+    };
 }
+function sauverProgression(n) { autosaveBrickProgress(BRICK_ID, n, etatAGarder()); }
+suivreSaisie(BRICK_ID, function () { return { ecran: ecranCourant, data: etatAGarder() }; });
 
 // Cette brique ne gardait nulle part l'ecran affiche. L'updater du panneau
 // est appele a chaque navigation : il fait donc foi.

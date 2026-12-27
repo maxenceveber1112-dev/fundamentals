@@ -1087,8 +1087,8 @@ html.dark .brique-progress-card {
 
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
 <script>
@@ -1098,18 +1098,13 @@ html.dark .brique-progress-card {
 ══════════════════════════════════════════════ */
 initBgCanvas('bg-canvas');
 
-/* La garde vivait en fin de fichier : brickStarted et loadBrickState
-   partaient avant elle, et le contenu s'affichait brièvement à quelqu'un
-   qui n'a pas de session. requireAuth() redirige s'il n'y en a pas. */
-if (typeof requireAuth === 'function') { requireAuth(); }
-
 const BRICK_ID = 'paiements_fractionnes';
 const TOTAL_SCREENS = 6; // 0-5 (exit is separate)
 
 // La plateforme stocke le profil sous 'fund_profil'. Lire 'profil' renvoyait
 // toujours null, donc toujours le mock : taux d'effort jamais calcule et
 // variantes personnalisees jamais affichees.
-let profil = loadFromStorage('fund_profil') || {};
+let profil = {};   // rempli par reprendre(), apres relecture du compte
 
 /* Le revenu net ne vit pas sous une cle unique : chaque brique l'a ecrit a
    sa maniere. On reprend la cascade de la brique dettes. */
@@ -1184,13 +1179,21 @@ function tauxEffort(total) {
   const rev = revenuMensuel();
   return rev > 0 ? Math.round(total / rev * 100) : null;
 }
-brickStarted(BRICK_ID);
   /* ── Reprise d'état ──────────────────────────────────────
      L'ancienne version passait l'état à restoreState(), une fonction qui
      n'existe nulle part : protégée par un typeof toujours faux, elle ne
      restaurait rien. Et l'écran mémorisé était écrit dans une variable que
      personne ne lisait. La brique relisait son état pour le jeter. */
   (async function reprendre() {
+    /* Cette brique etait la seule a ne pas relire le compte : profil et
+       parcours etaient toujours vides, et la terminer remplacait le vrai
+       parcours par un parcours d'exemple. */
+    if (!(await requireAuth())) return false;
+    brickStarted(BRICK_ID);
+    try { await hydrateFromSupabase(); } catch (e) {}
+    profil = loadFromStorage('fund_profil') || {};
+    personnaliserIntro();
+
     let etat = null;
     try { etat = await loadBrickState(BRICK_ID); } catch (e) { etat = null; }
 
@@ -1225,7 +1228,7 @@ brickStarted(BRICK_ID);
       });
       renderPaymentList();
     }
-    if (etat.data.selectedEngagement) selectedEngagement = etat.data.selectedEngagement;
+    if (typeof etat.data.selectedEngagement === 'number') selectedEngagement = etat.data.selectedEngagement;
 
     // On ne reprend jamais au-delà du dernier écran de saisie utile : revenir
     // sur un écran de résultat sans avoir revu ses chiffres n'aide personne.
@@ -1241,6 +1244,13 @@ let payments = []; // {id, name, amount, months, type}
 let selectedStrategy = null;
 let selectedEngagement = null;
 let engagementText = '';
+
+function etatAGarder() {
+  return { payments: payments, selectedEngagement: selectedEngagement };
+}
+suivreSaisie(BRICK_ID, function () {
+  return { ecran: currentScreen, data: etatAGarder() };
+});
 
 /* ── Type config (colors + labels) ── */
 const TYPE_CONFIG = {
@@ -1272,7 +1282,7 @@ function showScreen(idx) {
     updateProgress(idx);
     screenViewed(BRICK_ID, idx);
     // idx est toujours un nombre ici : isExit est faux.
-    autosaveBrickProgress(BRICK_ID, idx, { payments: payments });
+    autosaveBrickProgress(BRICK_ID, idx, etatAGarder());
     // Screen-specific setup
     if (idx === 1) setupScreen1();
     if (idx === 2) setupScreen2();
@@ -1289,7 +1299,7 @@ function updateProgress() {}
 /* ══════════════════════════════════════════════
    SCREEN 0 — Intro
 ══════════════════════════════════════════════ */
-(function initScreen0() {
+function personnaliserIntro() {
   // Profile variant
   const tags = profil && profil.tags ? profil.tags : [];
   let variantText = null;
@@ -1313,7 +1323,7 @@ function updateProgress() {}
     if (payments.length === 0) addNewPayment();
     showScreen(1);
   });
-})();
+}
 
 /* ══════════════════════════════════════════════
    SCREEN 1 — Guided inventory
@@ -2332,6 +2342,8 @@ document.getElementById('btn-s5-validate').addEventListener('click', () => {
 
   const engagements = [
     {
+      id: 'eng_paiements_fractionnes',
+      brique_id: BRICK_ID,
       type: 'paiements_fractionnes',
       label: engagementText,
       details: {

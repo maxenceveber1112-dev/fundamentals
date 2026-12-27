@@ -20,7 +20,7 @@
   <div id="summary">Chargement…</div>
   <div id="out"></div>
 
-  <script src="immo-core.js?v=core5"></script>
+  <script src="immo-core.js?v=core6"></script>
   <script>
   (function(){
     var out = document.getElementById('out');
@@ -137,6 +137,44 @@
     check('la mensualite deplace le cash-flow, pas le rendement',
           cashFlowMensuel(800, 700, 25, 250) !== cashFlowMensuel(800, 900, 25, 250)
           && rendementNet(800, 250, 220000) === rendementNet(800, 250, 220000));
+
+    // ─── Acheter / investir ou placer : patrimoine a 10 ans ───────────
+    // Valeurs recalculees a part, mois par mois, sans ce module.
+    function pres(v, attendu, tol) { return Math.abs(v - attendu) <= (tol || 1); }
+    var achat = { prix: 185535, frais: 13915, apport: 15000, taux: 3, duree: 25, assurance: 0,
+                  charges: 185535 * 0.015 / 12,
+                  loyer: function (an) { return 185535 * 0.0038 * Math.pow(1.015, an); } };
+    var cAchat = comparerPatrimoine(achat);
+    check('acheter / louer a 3 % : + 8 658 € pour l’achat (affichait – 38 957 €)', pres(cAchat.ecart, 8658), Math.round(cAchat.ecart));
+    var cher = comparerPatrimoine(Object.assign({}, achat, { taux: 3.9, assurance: 30 }));
+    check('au taux de decembre 2026, la location passe devant : – 12 379 €', pres(cher.ecart, -12379), Math.round(cher.ecart));
+    check('sous 5 % du prix, on ne designe pas de gagnant', cAchat.serre === true && cher.serre === false);
+    var loc = comparerPatrimoine({ prix: 185535, frais: 13915, apport: 20000, taux: 3.8, duree: 20, assurance: 30,
+      charges: 185535 * 0.015 / 12 + 15, loyer: function () { return loyerEffectifMensuel(928, 0.5); } });
+    check('locatif / placement : + 7 907 € avant impots', pres(loc.ecart, 7907), Math.round(loc.ecart));
+
+    // Un euro d'apport n'est compte qu'une fois de chaque cote.
+    check('l’apport et le credit paient ensemble le prix et les frais', pres(cAchat.apport + cAchat.emprunt, 185535 + 13915, 0.01));
+    var nul = comparerPatrimoine({ prix: 100000, frais: 0, apport: 100000, taux: 3, duree: 20, assurance: 0, charges: 0, loyer: function () { return 0; } });
+    check('achat comptant sans loyer ni charges : 110 462 contre 134 392', pres(nul.bien, 110462) && pres(nul.autre, 134392), Math.round(nul.bien) + ' / ' + Math.round(nul.autre));
+    check('un apport superieur au cout est borne', comparerPatrimoine(Object.assign({}, achat, { apport: 999999 })).emprunt === 0);
+    var sym = comparerPatrimoine(Object.assign({}, achat, { loyer: function () { return 3000; } }));
+    check('un loyer plus cher que l’achat profite a l’acheteur, pas au locataire', sym.placeBien > 0 && sym.placeAutre === 0);
+    var court = comparerPatrimoine(Object.assign({}, achat, { duree: 8 }));
+    check('credit rembourse avant 10 ans : plus rien a devoir, 96 mensualites', court.crd === 0 && pres(court.totalCredit, court.mensualite * 96, 0.01));
+
+    // Capital restant du, contre un amortissement deroule mois par mois.
+    (function () {
+      var c = 184450, r = 3.9 / 1200, m = calculateMonthlyPayment(c, 3.9, 300);
+      for (var k = 0; k < 120; k++) c = c * (1 + r) - m;
+      check('capital restant du a 10 ans = tableau d’amortissement', pres(capitalRestantDu(184450, 3.9, 25, 120), c, 0.01), Math.round(c));
+    })();
+    check('capital restant du a l’echeance = 0', capitalRestantDu(184450, 3.9, 25, 300) === 0);
+    check('capital restant du a taux nul : lineaire', capitalRestantDu(120000, 0, 10, 60) === 60000);
+
+    // Le taux par defaut vient d'un seul endroit.
+    check('taux par defaut : 20 ans et moins, puis au-dela', tauxMarche(20) === TAUX_MARCHE_20 && tauxMarche(25) === TAUX_MARCHE_25 && tauxMarche() === TAUX_MARCHE_25);
+    check('le taux par defaut reste sous l’usure et au-dessus de 1 %', TAUX_MARCHE_25 < 6 && TAUX_MARCHE_20 > 1);
 
     // constants present
     check('EFFORT_MAX = 0.35', typeof EFFORT_MAX !== 'undefined' && EFFORT_MAX === 0.35);

@@ -29,10 +29,13 @@ function getClient() {
 
 // ─── AUTH ──────────────────────────────────────────────────────────
 
+let _session = null;   // derniere session lue, pour envoyerAvantSortie()
+
 async function getSession() {
   const sb = getClient(); if (!sb) return null;
   const { data } = await sb.auth.getSession();
-  return data?.session || null;
+  _session = data?.session || null;
+  return _session;
 }
 
 async function getCurrentUser() {
@@ -60,8 +63,25 @@ async function signInWithGoogle() {
   });
 }
 
+// Envoie le lien de reinitialisation. Il ramene sur auth.html, qui affiche
+// alors le formulaire de nouveau mot de passe.
+async function sendPasswordReset(email) {
+  const sb = getClient(); if (!sb) return { error: 'SDK manquant' };
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/auth.html'
+  });
+  return { error: error?.message };
+}
+
+async function updatePassword(password) {
+  const sb = getClient(); if (!sb) return { error: 'SDK manquant' };
+  const { error } = await sb.auth.updateUser({ password });
+  return { error: error?.message };
+}
+
 async function signOut() {
   const sb = getClient(); if (!sb) return;
+  await ecrituresTerminees();   // rien de ce qui vient d'etre saisi ne se perd
   await sb.auth.signOut();
   clearAnonDraft();   // navigateur partagé : aucun résidu d'essai
   window.location.href = 'auth.html';
@@ -77,70 +97,280 @@ async function requireAuth() {
   return user;
 }
 
-// ─── PROFIL ────────────────────────────────────────────────────────
+// ─── ÉCRITURES : UNE SEULE FILE ────────────────────────────────────
+// Toutes les ecritures passent ici, l'une apres l'autre. Trois raisons :
+//   - l'ordre : une sauvegarde d'ecran partie avant la fin d'une brique ne
+//     peut plus arriver apres elle et remettre l'ancien etat ;
+//   - la frappe : dix saisies d'affilee ne font qu'un envoi, le dernier ;
+//   - la sortie : une page peut attendre ecrituresTerminees() avant de
+//     changer d'adresse, au lieu d'esperer que 300 ms suffiront.
+let _file = Promise.resolve();
+const _enAttente = {};          // cle -> { valeur, promesse } pas encore partie
+const _aConfirmer = {};         // cle -> derniere valeur dont la base n'a pas encore accuse reception
+const DELAI_ECRITURE = 12000;   // un appel qui ne repond jamais ne bloque pas la file
 
-async function saveProfile(profileData) {
-  const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
-  const sb = getClient();
-  const { error } = await sb.from('profiles').upsert({
-    id: user.id,
-    ...profileData
+function _enFile(cle, valeur, ecrire) {
+  // L'objet recu continue de vivre dans la page : on en garde une copie.
+  const copie = JSON.parse(JSON.stringify(valeur === undefined ? null : valeur));
+  const deja = _enAttente[cle];
+  if (deja) { _aConfirmer[cle] = deja.valeur = Object.assign({}, deja.valeur, copie); return deja.promesse; }
+  const lot = { valeur: copie, promesse: null };
+  _aConfirmer[cle] = copie;
+  _enAttente[cle] = lot;
+  lot.promesse = _file.then(function () {
+    delete _enAttente[cle];
+    return Promise.race([
+      Promise.resolve().then(function () { return ecrire(lot.valeur); }),
+      new Promise(function (r) { setTimeout(function () { r({ error: 'délai dépassé' }); }, DELAI_ECRITURE); })
+    ]);
+  }).catch(function (e) { return { error: (e && e.message) || String(e) }; })
+    .then(function (r) {
+      if (_aConfirmer[cle] === lot.valeur) delete _aConfirmer[cle];
+      _signalerEcriture(r && r.error);
+      return r || {};
+    });
+  _file = lot.promesse;
+  return lot.promesse;
+}
+
+// Resolue quand tout ce qui etait en file est parti (ou apres `ms`).
+function ecrituresTerminees(ms) {
+  return Promise.race([
+    _file.then(function () { return true; }),
+    new Promise(function (r) { setTimeout(function () { r(false); }, ms || 8000); })
+  ]);
+}
+
+// La page se ferme : le navigateur n'attend ni la file, ni le SDK. On envoie
+// donc tout de suite, sans intermediaire, la derniere saisie des briques.
+// keepalive laisse la requete aller au bout une fois la page fermee. Si la
+// page survit, la file renverra la meme ligne : sans effet.
+function envoyerAvantSortie() {
+  if (!_session) return;
+  Object.keys(_aConfirmer).forEach(function (cle) {
+    if (cle.indexOf('brique:') !== 0) return;
+    const corps = JSON.stringify({ ..._aConfirmer[cle], user_id: _session.user.id, brick_id: cle.slice(7) });
+    fetch(SUPABASE_URL + '/rest/v1/brick_data?on_conflict=user_id,brick_id', {
+      method: 'POST',
+      keepalive: corps.length < 20000,   // au-dela, le navigateur refuserait l'envoi
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + _session.access_token,
+                 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: corps
+    }).catch(function () {});
   });
-  if (error) console.error('[Fund] saveProfile error:', error.message, '| code:', error.code, '| details:', error.details, '| hint:', error.hint);
-  return { error: error?.message };
+}
+
+// Une sauvegarde qui echoue se dit. shared.js affiche le message, et le
+// retire des qu'une ecriture repasse.
+function _signalerEcriture(erreur) {
+  if (erreur) console.warn('[Fund] enregistrement refusé :', erreur);
+  try {
+    if (_hasSession() && typeof avertirEnregistrement === 'function') avertirEnregistrement(!!erreur);
+  } catch (e) {}
+}
+
+// Ce qui a ete relu depuis le compte sur cette page. On n'ecrit jamais
+// par-dessus un parcours ou une brique qu'on n'a pas reussi a relire.
+const _lu = { dashboard: false, complement: false, briques: {} };
+
+// ─── PROFIL ────────────────────────────────────────────────────────
+// Colonnes reelles de public.profiles (schema.sql + migration_v2.sql).
+// PostgREST refuse la ligne ENTIERE des qu'un champ est inconnu ou qu'une
+// valeur n'a pas le bon type : un « mars 2027 » dans une colonne date
+// suffisait a perdre tout le profil. Ce qui ne rentre pas dans une colonne
+// est donc range a part, dans brick_data sous l'identifiant « _profil ».
+// sauvegarde.test.html verifie que cette liste suit les fichiers SQL.
+const PROFIL_COLONNES = {
+  id:'texte', age_group:'texte', status_pro:'texte', revenu_sentiment:'texte',
+  stress_budget:'entier', logement_situation:'texte', logement_projet:'texte',
+  objectifs:'liste', dettes_types:'liste', retards_paiement:'texte',
+  produits_detenu:'liste', confort_numerique:'texte', fraude_experience:'texte',
+  urgence_principale:'texte', briques_recommandees:'liste',
+  montant_livrets:'nombre', montant_assurance_vie:'nombre', epargne_liquide_total:'nombre',
+  completed_at:'date', created_at:'date', updated_at:'date',
+  revenus_nets_mensuel:'nombre', aides_mensuelles:'nombre', charges_fixes_total:'nombre',
+  depenses_variables_total:'nombre', reste_a_vivre:'nombre', engagement_budget:'json',
+  abonnements_mensuel:'nombre', credits_mensuel:'nombre',
+  decouvert_jours_mois:'entier', decouvert_montant_max:'nombre', decouvert_frais_type:'texte',
+  decouvert_cout_mensuel:'nombre', decouvert_plan_choisi:'texte',
+  decouvert_engagement_jours:'entier', decouvert_alerte_seuil:'nombre',
+  bnpl_mensualite_total:'nombre', bnpl_engagement_count:'entier', bnpl_date_liberation:'date',
+  bnpl_strategie_choisie:'texte', bnpl_taux_effort:'nombre',
+  charges_vitales_total:'nombre', fonds_urgence_objectif:'nombre', fonds_urgence_actuel:'nombre',
+  fonds_urgence_rythme_mensuel:'nombre', fonds_urgence_source:'texte',
+  fonds_urgence_date_estimee:'date',
+  banque_type:'texte', notifications_activees:'booleen', abonnements_verifies:'booleen'
+};
+const COMPLEMENT_PROFIL = '_profil';
+let _complement = {};
+
+function _convient(type, v) {
+  if (v === null) return true;
+  switch (type) {
+    case 'texte':   return typeof v === 'string' || typeof v === 'number';
+    case 'nombre':  return typeof v === 'number' && isFinite(v);
+    case 'entier':  return Number.isInteger(v);
+    case 'booleen': return typeof v === 'boolean';
+    case 'liste':   return Array.isArray(v);
+    case 'date':    return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) && !isNaN(Date.parse(v));
+    default:        return true;
+  }
+}
+
+function trierProfil(profil) {
+  const colonnes = {}, complement = {};
+  Object.keys(profil || {}).forEach(function (k) {
+    const v = profil[k];
+    if (v === undefined) return;
+    if (PROFIL_COLONNES[k] && _convient(PROFIL_COLONNES[k], v)) colonnes[k] = v;
+    else complement[k] = v;
+  });
+  return { colonnes, complement };
+}
+
+function saveProfile(profileData) {
+  return _enFile('profil', profileData, async function (profil) {
+    const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
+    const sb = getClient();
+    const { colonnes, complement } = trierProfil(profil);
+
+    const { error } = await sb.from('profiles').upsert({ ...colonnes, id: user.id });
+    if (error) return { error: error.message };
+
+    if (!_lu.complement) {
+      const r = await _lireBrique(user, COMPLEMENT_PROFIL);
+      if (r.error) return { error: r.error };
+      _complement = (r.ligne && r.ligne.data) || {};
+      _lu.complement = true;
+    }
+    const suivant = { ..._complement, ...complement };
+    // Une valeur qui rentre desormais dans sa colonne n'a plus a etre a part.
+    Object.keys(colonnes).forEach(function (k) { delete suivant[k]; });
+    if (JSON.stringify(suivant) === JSON.stringify(_complement)) return {};
+    const { error: e2 } = await sb.from('brick_data').upsert({
+      user_id: user.id, brick_id: COMPLEMENT_PROFIL, data: suivant
+    }, { onConflict: 'user_id,brick_id' });
+    if (e2) return { error: e2.message };
+    _complement = suivant;
+    return {};
+  });
+}
+
+async function _lireLigne(table, colonne) {
+  const user = await getCurrentUser(); if (!user) return { ligne: null, error: 'Non connecté' };
+  const { data, error } = await getClient().from(table).select('*').eq(colonne, user.id).maybeSingle();
+  if (error) console.error('[Fund] lecture ' + table + ' :', error.message);
+  return { ligne: data || null, error: error ? error.message : null };
+}
+
+async function _lireBrique(user, brickId) {
+  const { data, error } = await getClient().from('brick_data').select('*')
+    .eq('user_id', user.id).eq('brick_id', brickId).maybeSingle();
+  return { ligne: data || null, error: error ? error.message : null };
 }
 
 async function loadProfile() {
-  const user = await getCurrentUser(); if (!user) return null;
-  const sb = getClient();
-  const { data, error } = await sb.from('profiles').select('*').eq('id', user.id).single();
-  if (error && error.code !== 'PGRST116') console.error('[Fund] loadProfile error:', error.message);
-  return data || null;
+  return (await _lireLigne('profiles', 'id')).ligne;
 }
 
 // ─── DASHBOARD ─────────────────────────────────────────────────────
 
-async function saveDashboard(dashData) {
-  const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
-  const sb = getClient();
-  const { error } = await sb.from('user_dashboard').upsert({
-    user_id: user.id,
-    ...dashData,
-    derniere_activite: new Date().toISOString()
-  }, { onConflict: 'user_id' });
-  if (error) console.error('[Fund] saveDashboard error:', error.message);
-  return { error: error?.message };
+function saveDashboard(dashData) {
+  return _enFile('dashboard', dashData, async function (dash) {
+    const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
+    if (!_lu.dashboard) {
+      const r = await _lireLigne('user_dashboard', 'user_id');
+      if (r.error) return { error: r.error };
+      if (r.ligne && Array.isArray(r.ligne.briques) && r.ligne.briques.length) {
+        return { error: 'parcours existant non relu : écriture refusée' };
+      }
+      _lu.dashboard = true;
+    }
+    const { error } = await getClient().from('user_dashboard').upsert({
+      ...dash,
+      user_id: user.id,
+      derniere_activite: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    return { error: error?.message };
+  });
 }
 
 async function loadDashboard() {
-  const user = await getCurrentUser(); if (!user) return null;
-  const sb = getClient();
-  const { data, error } = await sb.from('user_dashboard').select('*').eq('user_id', user.id).single();
-  if (error && error.code !== 'PGRST116') console.error('[Fund] loadDashboard error:', error.message);
-  return data || null;
+  const r = await _lireLigne('user_dashboard', 'user_id');
+  if (!r.error) _lu.dashboard = true;
+  return r.ligne;
 }
 
 // ─── BRICK DATA ────────────────────────────────────────────────────
+// Une ligne par brique. `completed` ne s'ecrit qu'a la fin : rouvrir une
+// brique terminee ne doit pas la faire redevenir « en cours ».
 
-async function saveBrickData(brickId, brickData, completed = false) {
-  const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
-  const sb = getClient();
-  const { error } = await sb.from('brick_data').upsert({
-    user_id: user.id,
-    brick_id: brickId,
-    data: brickData,
-    completed
-  }, { onConflict: 'user_id,brick_id' });
-  if (error) console.error('[Fund] saveBrickData error:', error.message);
-  return { error: error?.message };
+function noterBriqueLue(brickId, ligne, erreur) {
+  _lu.briques[brickId] = erreur
+    ? { etat: 'echec' }
+    : { etat: 'ok', terminee: !!(ligne && ligne.completed), data: (ligne && ligne.data) || {} };
+}
+
+function _ecrireBrique(brickId, champs) {
+  return _enFile('brique:' + brickId, champs, async function (ligne) {
+    const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
+    const { error } = await getClient().from('brick_data').upsert({
+      ...ligne, user_id: user.id, brick_id: brickId
+    }, { onConflict: 'user_id,brick_id' });
+    return { error: error?.message };
+  });
+}
+
+// Fin de brique : l'etat final remplace ce qui precedait.
+function saveBrickData(brickId, brickData, completed = false, ecran) {
+  const champs = { data: brickData || {} };
+  if (completed) {
+    champs.completed = true;
+    _lu.briques[brickId] = { etat: 'ok', terminee: true, data: champs.data };
+  }
+  if (ecran !== undefined) champs.screen_courant = ecran;
+  return _ecrireBrique(brickId, champs);
+}
+
+// En cours de route. Trois regles :
+//   - tant que la brique n'a pas ete relue, on n'ecrit pas : la page affiche
+//     encore un formulaire vide, qui effacerait la saisie precedente ;
+//   - si la relecture a echoue, on la retente, et on n'ecrit que si le
+//     compte n'avait rien a perdre ;
+//   - une brique deja terminee garde ses resultats : la nouvelle saisie les
+//     complete, elle ne les efface pas.
+async function saveBrickProgress(brickId, ecran, brickData) {
+  let lu = _lu.briques[brickId];
+  if (!lu) return { error: null, ignore: true };
+  if (lu.etat === 'echec') {
+    const user = await getCurrentUser(); if (!user) return { error: 'Non connecté' };
+    const r = await _lireBrique(user, brickId);
+    if (r.error) { _signalerEcriture(r.error); return { error: r.error }; }
+    if (r.ligne) lu = _lu.briques[brickId] = { etat: 'protege' };
+    else { noterBriqueLue(brickId, null); lu = _lu.briques[brickId]; }
+  }
+  if (lu.etat === 'protege') {
+    const e = 'saisie précédente non relue : écriture refusée';
+    _signalerEcriture(e);
+    return { error: e };
+  }
+
+  let data = brickData || {};
+  if (lu.terminee) {
+    data = { ...lu.data };
+    Object.keys(brickData || {}).forEach(function (k) {
+      if (brickData[k] !== null && brickData[k] !== undefined) data[k] = brickData[k];
+    });
+    return _ecrireBrique(brickId, { data });   // l'ecran de fin reste l'ecran de fin
+  }
+  return _ecrireBrique(brickId, { data, screen_courant: ecran });
 }
 
 async function loadBrickData(brickId) {
   const user = await getCurrentUser(); if (!user) return null;
-  const sb = getClient();
-  const { data, error } = await sb.from('brick_data').select('*').eq('user_id', user.id).eq('brick_id', brickId).single();
-  if (error && error.code !== 'PGRST116') console.error('[Fund] loadBrickData error:', error.message);
-  return data?.data || null;
+  const r = await _lireBrique(user, brickId);
+  if (r.error) console.error('[Fund] loadBrickData error:', r.error);
+  return (r.ligne && r.ligne.data) || null;
 }
 
 // ─── FEEDBACK ──────────────────────────────────────────────────────
@@ -202,10 +432,13 @@ async function resetUserData() {
   const user = await getCurrentUser();
   if (!user) return;
   const sb = getClient();
+  await ecrituresTerminees();   // une ecriture en retard recreerait la ligne effacee
   await sb.from('user_dashboard').delete().eq('user_id', user.id);
   await sb.from('brick_data').delete().eq('user_id', user.id);
   await sb.from('profiles').delete().eq('id', user.id);
   Object.keys(_MEM).forEach(function(k) { delete _MEM[k]; });
+  _complement = {};
+  _lu.briques = {};
 
   // ── Balayage complet du stockage du navigateur ────────────────
   // Auparavant on ne retirait que trois drapeaux : tout ce qu'une brique
@@ -347,7 +580,11 @@ async function migrateAnonDraft() {
   const draft = readAnonDraft();
   if (!draft.fund_profil && !draft.fund_dashboard) return { migre: false, raison: 'aucun brouillon' };   // 'ts' seul ne compte pas
 
-  const existant = await loadProfile();
+  // Compte illisible : on n'ecrit rien et on garde le brouillon pour la
+  // prochaine page, plutot que de prendre un compte plein pour un compte neuf.
+  const lu = await _lireLigne('profiles', 'id');
+  if (lu.error) return { migre: false, raison: 'compte illisible' };
+  const existant = lu.ligne;
   if (existant && existant.briques_recommandees && existant.briques_recommandees.length) {
     // Ce brouillon ne sera jamais rattachable : le compte a deja son
     // parcours. Le garder le ferait re-declencher a chaque page, sans
@@ -358,39 +595,61 @@ async function migrateAnonDraft() {
 
   if (draft.fund_profil) {
     _MEM['fund_profil'] = draft.fund_profil;
-    await saveProfile(draft.fund_profil).catch(() => {});
+    const r = await saveProfile(draft.fund_profil);
+    if (r.error) return { migre: false, raison: 'enregistrement refuse' };   // brouillon garde
   }
   if (draft.fund_dashboard) {
     _MEM['fund_dashboard'] = draft.fund_dashboard;
-    await saveDashboard(draft.fund_dashboard).catch(() => {});
+    await saveDashboard(draft.fund_dashboard);   // refuse seul d'ecraser un parcours existant
   }
   clearAnonDraft();
   return { migre: true };
 }
 
-// Charge les données depuis Supabase au démarrage de la page et remplit _MEM
+// Charge les données du compte au démarrage de la page et remplit _MEM.
+//
+//   fund_brick_<id>    brique TERMINEE : ses resultats, que les autres
+//                      briques et le tableau de bord peuvent reprendre ;
+//   fund_encours_<id>  brique commencee : une saisie partielle, reservee a
+//                      la brique elle-meme. Un budget ou seul le revenu est
+//                      saisi ne doit pas s'afficher « Confortable ».
+//
+// `ok` vaut false si une lecture a echoue : a l'appelant de ne pas prendre
+// un compte illisible pour un compte vide.
 async function hydrateFromSupabase() {
+  await ecrituresTerminees();   // sinon on relirait l'etat d'avant la derniere saisie
   const user = await getCurrentUser();
-  const [profil, dash] = await Promise.all([loadProfile(), loadDashboard()]);
+  if (!user) return { profil: null, dash: null, ok: false };
+
+  const [p, d, b] = await Promise.all([
+    _lireLigne('profiles', 'id'),
+    _lireLigne('user_dashboard', 'user_id'),
+    getClient().from('brick_data').select('brick_id, data, completed, screen_courant').eq('user_id', user.id)
+  ]);
+  let profil = p.ligne;
+  const dash = d.ligne;
+  if (!d.error) _lu.dashboard = true;
+
+  if (!b.error) {
+    const lignes = b.data || [];
+    const extra = lignes.find(l => l.brick_id === COMPLEMENT_PROFIL);
+    _complement = (extra && extra.data) || {};
+    _lu.complement = true;
+    if (profil) profil = { ...profil, ..._complement };
+    lignes.forEach(l => {
+      if (l.brick_id === COMPLEMENT_PROFIL) return;
+      _MEM[(l.completed ? 'fund_brick_' : 'fund_encours_') + l.brick_id] = {
+        screen: l.screen_courant || 0,
+        data: l.data || {},
+        completed: !!l.completed,
+        ts: Date.now()
+      };
+    });
+  } else {
+    console.error('[Fund] lecture brick_data :', b.error.message);
+  }
+
   if (profil) _MEM['fund_profil'] = profil;
   if (dash)   _MEM['fund_dashboard'] = dash;
-
-  // Charger toutes les brick_data depuis Supabase
-  if (user) {
-    const sb = getClient();
-    const { data: bricks } = await sb.from('brick_data')
-      .select('brick_id, data, completed, screen_courant')
-      .eq('user_id', user.id);
-    if (bricks) {
-      bricks.forEach(b => {
-        _MEM['fund_brick_' + b.brick_id] = {
-          screen: b.screen_courant || 0,
-          data: b.data || {},
-          completed: b.completed,
-          ts: Date.now()
-        };
-      });
-    }
-  }
-  return { profil, dash };
+  return { profil, dash, ok: !p.error && !d.error && !b.error };
 }

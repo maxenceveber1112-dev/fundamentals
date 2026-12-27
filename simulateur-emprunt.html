@@ -472,11 +472,11 @@
 
   <script src="sidebar.js?v=urlpropres1"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="shared.js?v=espace1"></script>
-  <script src="supabase.js?v=supervision1"></script>
+  <script src="shared.js?v=parcours1"></script>
+  <script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
   <script src="nav-avatar.js?v=chrome2"></script>
-  <script src="immo-core.js?v=core5"></script>
+  <script src="immo-core.js?v=core6"></script>
   <script>
   (function(){
     'use strict';
@@ -491,8 +491,8 @@
     function svg(id){ return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[id]+'</svg>'; }
 
     var SIM_TYPES = [
-      { id:'rp',        name:'Immobilier',    sub:'Résidence principale',      icon:'home',     dureeMax:25, dureeDef:20, taux:3.30, ass:0.34, defMontant:220000, defMens:1000 },
-      { id:'locatif',   name:'Locatif / RS',  sub:'Invest. / rés. secondaire', icon:'building', dureeMax:20, dureeDef:15, taux:3.60, ass:0.34, defMontant:160000, defMens:800 },
+      { id:'rp',        name:'Immobilier',    sub:'Résidence principale',      icon:'home',     dureeMax:25, dureeDef:20, taux:TAUX_MARCHE_20, ass:0.34, defMontant:220000, defMens:1000 },
+      { id:'locatif',   name:'Locatif / RS',  sub:'Invest. / rés. secondaire', icon:'building', dureeMax:20, dureeDef:15, taux:TAUX_MARCHE_20, ass:0.34, defMontant:160000, defMens:800 },
       { id:'auto',      name:'Auto',          sub:'Thermique',                 icon:'car',      dureeMax:6,  dureeDef:4,  taux:5.50, ass:0.15, defMontant:22000,  defMens:350 },
       { id:'auto_elec', name:'Auto élec.',    sub:'Prêt vert',                 icon:'bolt',     dureeMax:7,  dureeDef:5,  taux:1.00, ass:0.15, defMontant:32000,  defMens:450 },
       { id:'conso',     name:'Conso',         sub:'Crédit conso',              icon:'card',     dureeMax:10, dureeDef:5,  taux:6.50, ass:0.20, defMontant:10000,  defMens:250 }

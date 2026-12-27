@@ -2136,8 +2136,8 @@
 ══════════════════════════════════════════════════════════════ -->
 <script src="sidebar.js?v=jetons1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
 <script src="nav-avatar.js"></script>
 
@@ -2383,8 +2383,7 @@ function animateCounter(el, target, duration) {
   }
 
   // 3. Load profile
-  var profilLocal = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_profil') : null)
-    || (typeof getMockProfile === 'function' ? getMockProfile() : {});
+  var profilLocal = loadFromStorage('fund_profil') || {};
 
   // 4. Load budget brick data
   var budgetBrickStore = (typeof loadFromStorage === 'function' ? loadFromStorage('fund_brick_budget_base') : null) || {};
@@ -2404,8 +2403,8 @@ function animateCounter(el, target, duration) {
       if (btnResume) {
         btnResume.onclick = function() {
           resumeCard.style.display = 'none';
-          if (savedState.screen && savedState.screen > 1) {
-            goToScreen(savedState.screen);
+          if (savedState.screenCourant > 1) {
+            goToScreen(Math.min(savedState.screenCourant, 4));
           }
         };
       }
@@ -2454,6 +2453,8 @@ function animateCounter(el, target, duration) {
     });
   });
 })().then(window.finChargementSi, window.finChargementSi);
+
+suivreSaisie(BRICK_ID, function () { return { ecran: currentScreen, data: mData }; });
 
 
 /* ══════════════════════════════════════════════════════════════
@@ -2515,7 +2516,9 @@ function buildScreen1() {
   var inputEpargneMensuelle = document.getElementById('input-epargne-mensuelle');
 
   if (inputEpargne) {
-    if (mData.epargne_liquide_total > 0) {
+    if (mData.epargne_saisie_touched) {
+      inputEpargne.value = mData.epargne_saisie;      // sa saisie passe avant le profil
+    } else if (mData.epargne_liquide_total > 0) {
       inputEpargne.value = mData.epargne_liquide_total;
       inputEpargne.classList.add('prefilled');
       showBadge('badge-epargne');
@@ -3551,14 +3554,6 @@ async function validerDepuisPalierUtile() {
       insights: insights
     });
   }
-  // Update dashboard engagement
-  if (typeof loadFromStorage === 'function' && typeof saveToStorage === 'function') {
-    var dash = loadFromStorage('fund_dashboard') || (typeof getMockDashboard === 'function' ? getMockDashboard() : { engagements: [] });
-    if (!dash.engagements) dash.engagements = [];
-    var idx = dash.engagements.findIndex(function(x) { return x.id === 'eng_fonds_urgence'; });
-    if (idx >= 0) dash.engagements[idx] = eng; else dash.engagements.push(eng);
-    saveToStorage('fund_dashboard', dash);
-  }
   setTimeout(function() { window.location.href = 'dashboard.html'; }, 200);
 }
 
@@ -3607,14 +3602,6 @@ async function validerPalierSolideAtteint() {
       engagements: [eng],
       insights: insights
     });
-  }
-  // Update dashboard engagement
-  if (typeof loadFromStorage === 'function' && typeof saveToStorage === 'function') {
-    var dash = loadFromStorage('fund_dashboard') || (typeof getMockDashboard === 'function' ? getMockDashboard() : { engagements: [] });
-    if (!dash.engagements) dash.engagements = [];
-    var idx = dash.engagements.findIndex(function(x) { return x.id === 'eng_fonds_urgence'; });
-    if (idx >= 0) dash.engagements[idx] = eng; else dash.engagements.push(eng);
-    saveToStorage('fund_dashboard', dash);
   }
   // Rediriger vers la brique suivante ou le dashboard
   setTimeout(function() { window.location.href = nextBrique.url || 'dashboard.html'; }, 200);
@@ -3683,14 +3670,6 @@ async function validerEngagement() {
     });
   }
 
-  // Update dashboard engagement (prevent duplicates)
-  if (typeof loadFromStorage === 'function' && typeof saveToStorage === 'function') {
-    var dash = loadFromStorage('fund_dashboard') || (typeof getMockDashboard === 'function' ? getMockDashboard() : { engagements: [] });
-    if (!dash.engagements) dash.engagements = [];
-    var idx = dash.engagements.findIndex(function(x) { return x.id === 'eng_fonds_urgence'; });
-    if (idx >= 0) { dash.engagements[idx] = eng; } else { dash.engagements.push(eng); }
-    saveToStorage('fund_dashboard', dash);
-  }
 
   // Build print bilan
   buildPrintBilan(palierAmt, rythme, dateEstimee);

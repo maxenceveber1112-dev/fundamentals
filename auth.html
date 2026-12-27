@@ -305,6 +305,13 @@
     .footer-note { text-align:center; font-size:0.72rem; color:var(--text-faint); line-height:1.6; transition: color 0.3s ease; }
     .footer-note a { color:var(--accent-strong); text-decoration:none; transition: color 0.3s ease; }
     .footer-note a:hover { text-decoration:underline; }
+    .lien-oubli { align-self:flex-end; margin-top:-0.35rem; padding:0.35rem 0; background:none; border:0; cursor:pointer;
+      font:inherit; font-size:0.8rem; color:var(--accent-strong); text-decoration:underline; text-underline-offset:3px; }
+    /* Mot de passe oublie : meme carte, moins de champs */
+    [data-vue="oubli"] :is(.tab-controls, .social-btns, .divider, #auth-draft, #password-group, #confirm-group, .lien-oubli, #fs-login, #fs-signup),
+    [data-vue="nouveau"] :is(.tab-controls, .social-btns, .divider, #auth-draft, #email-group, .lien-oubli, #fs-login, #fs-signup, #fs-retour) { display:none !important; }
+    #fs-retour { display:none; }
+    [data-vue="oubli"] #fs-retour { display:inline; }
 
     .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; }
     @keyframes spin { to { transform:rotate(360deg); } }
@@ -647,18 +654,19 @@
       <!-- Form -->
       <form id="auth-form" onsubmit="handleSubmit(event)" novalidate>
         <div class="form-fields">
-          <div class="form-group">
+          <div class="form-group" id="email-group">
             <label for="email">Adresse e-mail</label>
             <input type="email" id="email" placeholder="prenom@exemple.fr" required autocomplete="email" />
           </div>
-          <div class="form-group">
-            <label for="password">Mot de passe</label>
+          <div class="form-group" id="password-group">
+            <label for="password" id="password-label">Mot de passe</label>
             <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" minlength="8" />
           </div>
           <div class="form-group" id="confirm-group" style="display:none;">
             <label for="confirm">Confirmer le mot de passe</label>
             <input type="password" id="confirm" placeholder="••••••••" autocomplete="new-password" />
           </div>
+          <button type="button" class="lien-oubli" id="lien-oubli" onclick="setVue('oubli')">Mot de passe oublié&nbsp;?</button>
           <button type="submit" class="btn-primary" id="btn-submit">
             <span id="btn-label">Se connecter</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -669,6 +677,7 @@
       <p class="footer-note">
         <span id="fs-login">Pas encore de compte&nbsp;? <a href="javascript:void(0)" onclick="setTab('signup')">Cr&#233;er un compte</a></span>
         <span id="fs-signup" style="display:none">D&#233;j&#224; un compte&nbsp;? <a href="javascript:void(0)" onclick="setTab('login')">Se connecter</a></span><br>
+        <span id="fs-retour"><a href="javascript:void(0)" onclick="setTab('login')">Revenir &#224; la connexion</a></span>
         <span style="margin-top:0.35rem;display:block;">En continuant, tu acceptes nos <a href="cgu.html">CGU</a> et notre <a href="confidentialite.html">politique de confidentialité</a>. <a href="mentions-legales.html">Mentions légales</a>.</span>
       </p>
 
@@ -699,30 +708,75 @@
 
 <!-- ── SUPABASE + AUTH LOGIC ── -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
-<script src="auth-modal.js"></script>
+<script src="auth-modal.js?v=oubli1"></script>
 <script src="feedback-widget.js?v=contraste1"></script>
 <script src="cookie-banner.js?v=contraste1"></script>
 <script>
-  // Redirect if already logged in
-  (async () => {
-    const user = await getCurrentUser();
-    if (user) redirectAfterLogin();
-  })();
+  // Lu avant tout appel au SDK, qui efface ces informations de l'adresse.
+  const RETOUR = new URLSearchParams(window.location.hash.slice(1));
 
-  let currentTab = 'login';
+  let currentTab = 'login';   // 'login' | 'signup' | 'oubli' | 'nouveau'
+
+  const LIBELLES = {
+    login:   'Se connecter',
+    signup:  'Créer mon compte',
+    oubli:   'Recevoir le lien',
+    nouveau: 'Enregistrer et continuer'
+  };
+
+  // Les deux vues du mot de passe oublie. setTab ramene aux onglets.
+  function setVue(vue) {
+    setTab('login');
+    currentTab = vue;
+    document.documentElement.setAttribute('data-vue', vue);
+    document.getElementById('btn-label').textContent = LIBELLES[vue];
+    document.getElementById('card-title').textContent = vue === 'oubli' ? 'Mot de passe oublié' : 'Choisis un nouveau mot de passe';
+    document.getElementById('card-sub').textContent = vue === 'oubli'
+      ? 'Indique ton adresse e-mail : on t\'envoie un lien pour en choisir un nouveau.'
+      : 'Au moins 8 caractères.';
+    if (vue === 'nouveau') {
+      document.getElementById('password-label').textContent = 'Nouveau mot de passe';
+      document.getElementById('password').setAttribute('autocomplete', 'new-password');
+      document.getElementById('confirm-group').style.display = '';
+    }
+    document.getElementById(vue === 'oubli' ? 'email' : 'password').focus();
+  }
+
+  (async () => {
+    if (RETOUR.get('error') || RETOUR.get('error_code')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      showError('Ce lien a expiré ou a déjà servi. Connecte-toi, ou demande un nouveau lien avec « Mot de passe oublié ».');
+      return;
+    }
+    const recuperation = RETOUR.get('type') === 'recovery';
+    const user = await getCurrentUser();
+    if (recuperation) {
+      // Le lien ouvre une session : sans cette vue, la personne serait
+      // connectee sans avoir jamais pu changer son mot de passe.
+      if (user) { setVue('nouveau'); return; }
+      setVue('oubli');
+      showError('Ce lien a expiré ou a déjà servi. Demande-en un nouveau.');
+      return;
+    }
+    if (user) { redirectAfterLogin(); return; }
+    if (new URLSearchParams(window.location.search).get('oubli') === '1') setVue('oubli');
+  })();
 
   function setTab(tab) {
     currentTab = tab;
+    document.documentElement.removeAttribute('data-vue');
+    document.getElementById('password-label').textContent = 'Mot de passe';
+    document.getElementById('lien-oubli').style.display = tab === 'login' ? '' : 'none';
     const isLogin = tab === 'login';
     document.getElementById('tab-login').classList.toggle('active', isLogin);
     document.getElementById('tab-signup').classList.toggle('active', !isLogin);
     document.getElementById('tab-login').setAttribute('aria-selected', String(isLogin));
     document.getElementById('tab-signup').setAttribute('aria-selected', String(!isLogin));
     document.getElementById('confirm-group').style.display = isLogin ? 'none' : '';
-    document.getElementById('btn-label').textContent = isLogin ? 'Se connecter' : 'Créer mon compte';
+    document.getElementById('btn-label').textContent = LIBELLES[tab];
     document.getElementById('card-title').textContent = isLogin ? 'Bienvenue' : 'Créer un compte';
     document.getElementById('card-sub').textContent = isLogin
       ? 'Connecte-toi pour accéder à ton parcours.'
@@ -767,7 +821,7 @@
       lbl.innerHTML = '<div class="spinner"></div>';
       btn.querySelector('svg') && (btn.querySelector('svg').style.display = 'none');
     } else {
-      lbl.textContent = currentTab === 'login' ? 'Se connecter' : 'Créer mon compte';
+      lbl.textContent = LIBELLES[currentTab];
       btn.querySelector('svg') && (btn.querySelector('svg').style.display = '');
     }
   }
@@ -779,13 +833,29 @@
     const password = document.getElementById('password').value;
     const confirm  = document.getElementById('confirm').value;
 
-    if (!email || !password) { showError('Remplis tous les champs.'); return; }
+    if (currentTab === 'oubli') {
+      if (!/^\S+@\S+\.\S+$/.test(email)) { showError('Indique une adresse e-mail valide.'); return; }
+      setLoading(true);
+      const { error } = await sendPasswordReset(email);
+      setLoading(false);
+      if (error) { showError(getErrorLabel(error)); return; }
+      // Meme message que le compte existe ou non : cette page ne doit pas
+      // permettre de savoir qui est inscrit.
+      showSuccess('Si un compte existe avec cette adresse, un e-mail vient de partir. Pense à regarder dans les indésirables.');
+      return;
+    }
+
+    if ((currentTab !== 'nouveau' && !email) || !password) { showError('Remplis tous les champs.'); return; }
     if (password.length < 8) { showError('Le mot de passe doit faire au moins 8 caractères.'); return; }
-    if (currentTab === 'signup' && password !== confirm) { showError('Les mots de passe ne correspondent pas.'); return; }
+    if (currentTab !== 'login' && password !== confirm) { showError('Les mots de passe ne correspondent pas.'); return; }
 
     setLoading(true);
 
-    if (currentTab === 'login') {
+    if (currentTab === 'nouveau') {
+      const { error } = await updatePassword(password);
+      if (error) { showError(getErrorLabel(error)); setLoading(false); return; }
+      redirectAfterLogin();
+    } else if (currentTab === 'login') {
       const { user, error } = await signInWithEmail(email, password);
       if (error) { showError(getErrorLabel(error)); setLoading(false); return; }
       redirectAfterLogin();
@@ -818,8 +888,23 @@
     if (msg.includes('Invalid login credentials')) return 'Email ou mot de passe incorrect.';
     if (msg.includes('Email not confirmed')) return 'Confirme ton adresse e-mail d\'abord.';
     if (msg.includes('User already registered')) return 'Ce compte existe déjà. Connecte-toi.';
+    if (msg.includes('should be different')) return 'Choisis un mot de passe différent de l\'ancien.';
+    if (msg.includes('session missing') || msg.includes('expired')) return 'Ce lien a expiré. Demande-en un nouveau.';
+    if (msg.includes('security purposes') || msg.includes('rate limit')) return 'Trop de demandes à la suite. Attends une minute, puis réessaie.';
+    if (msg.includes('Failed to fetch')) return 'La connexion a échoué. Vérifie ton accès à Internet, puis réessaie.';
     if (msg.includes('Password should be at least')) return 'Le mot de passe est trop court (8 caractères min.).';
     return msg;
+  }
+
+  // « next » vient de l'adresse, donc de n'importe qui. « //autre-site »
+  // commence aussi par une barre : on laisse le navigateur resoudre
+  // l'adresse et on n'accepte que notre propre site.
+  function pageDuSite(next) {
+    if (!next || next.charAt(0) !== '/') return null;
+    try {
+      const u = new URL(next, window.location.origin);
+      return u.origin === window.location.origin && !/\/auth(\.html)?$/.test(u.pathname) ? u.href : null;
+    } catch (e) { return null; }
   }
 
   async function redirectAfterLogin() {
@@ -840,9 +925,8 @@
         }
       }
     } catch (e) {}
-    const params = new URLSearchParams(window.location.search);
-    const next = params.get('next');
-    if (next && next.startsWith('/')) {
+    const next = pageDuSite(new URLSearchParams(window.location.search).get('next'));
+    if (next) {
       window.location.href = next;
     } else {
       (async () => {

@@ -122,6 +122,7 @@
     '.am-go:hover{filter:brightness(1.06)}',
     '.am-go:disabled{opacity:.6;cursor:default}',
 
+    '.am-oubli{align-self:flex-end;font-size:13px;color:var(--accent-strong);text-underline-offset:3px;padding:.2rem 0}',
     '.am-foot{margin-top:1.1rem;font-size:12px;color:var(--text-faint);text-align:center;line-height:1.7}',
     '.am-foot a{color:var(--accent-strong);text-decoration:none;cursor:pointer}',
     '.am-foot a:hover{text-decoration:underline}',
@@ -230,6 +231,7 @@
       : 'Rejoins Fundamentals et garde ton parcours.';
     overlay.querySelector('#am-go-label').textContent = estConnexion ? 'Se connecter' : 'Créer mon compte';
     overlay.querySelector('#am-pass').setAttribute('autocomplete', estConnexion ? 'current-password' : 'new-password');
+    overlay.querySelector('#am-oubli').style.display = estConnexion ? '' : 'none';
     overlay.querySelector('#am-alt-login').style.display = estConnexion ? 'none' : '';
     overlay.querySelector('#am-alt-signup').style.display = estConnexion ? '' : 'none';
     // « Il sera rattache a ce compte » ne vaut que pour un compte neuf : un
@@ -383,6 +385,7 @@
       +     '<input type="password" id="am-pass" placeholder="••••••••" autocomplete="new-password" minlength="8" required></div>'
       +   '<div class="am-g" id="am-confirm-g"><label for="am-confirm">Confirmer le mot de passe</label>'
       +     '<input type="password" id="am-confirm" placeholder="••••••••" autocomplete="new-password"></div>'
+      +   '<a class="am-oubli" id="am-oubli" href="auth.html?oubli=1" style="display:none">Mot de passe oublié ?</a>'
       +   '<button class="am-go" type="submit" id="am-go"><span id="am-go-label">Créer mon compte</span>'
       +     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" '
       +     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>'

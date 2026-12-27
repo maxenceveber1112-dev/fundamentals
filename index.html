@@ -1141,6 +1141,10 @@
           </span>
         </div>
 
+        <span class="field-error" id="e-compte" role="alert">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          On n&#8217;arrive pas &#224; lire ton compte. Tes r&#233;ponses sont gard&#233;es ici&#160;: v&#233;rifie ta connexion et r&#233;essaie.
+        </span>
         <div class="nav-row">
           <button class="btn-back" onclick="goBack(4)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -1197,11 +1201,20 @@
 </div><!-- /#app -->
 
 
+<script>
+  /* Retour d'un e-mail ou d'une connexion Google / Apple. A lire AVANT le SDK,
+     qui efface ces informations de l'adresse. Un lien de mot de passe oublie
+     (ou expire) se traite sur la page de connexion, pas ici. */
+  var RETOUR_CONNEXION = /[#&?](access_token|code)=/.test(location.hash + location.search);
+  if (/[#&]type=recovery(&|$)/.test(location.hash) || /[#&]error(_code)?=/.test(location.hash)) {
+    location.replace('auth.html' + location.hash);
+  }
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="shared.js?v=espace1"></script>
-<script src="supabase.js?v=supervision1"></script>
+<script src="shared.js?v=parcours1"></script>
+<script src="supabase.js?v=parcours1"></script>
 <script src="supervision.js?v=1"></script>
-<script src="auth-modal.js"></script>
+<script src="auth-modal.js?v=oubli1"></script>
 <script>
 // ─── STATE ─────────────────────────────────────────────────────
 const A = {
@@ -1748,6 +1761,19 @@ function updatePreview() {
 async function submitQuiz() {
   if (!validate(4)) return;
 
+  // Compte connecte : on relit ce qu'il contient AVANT de toucher a quoi que
+  // ce soit. S'il est illisible, on garde les reponses a l'ecran et on le dit.
+  var ancien = null;
+  if (typeof _hasSession === 'function' && _hasSession()) {
+    var bouton = document.getElementById('btn-next-4');
+    bouton.disabled = true;
+    try { ancien = await hydrateFromSupabase(); } catch (e) {}
+    bouton.disabled = false;
+    var pasLu = !ancien || !ancien.ok;
+    document.getElementById('e-compte').classList.toggle('show', pasLu);
+    if (pasLu) return;
+  }
+
   // Auto-map hidden fields
   autoMapStress();
   autoMapUrgence();
@@ -1780,25 +1806,22 @@ async function submitQuiz() {
       montant_assurance_vie: em.montant_assurance_vie || null,
       epargne_liquide_total: em.epargne_liquide_total || null
     };
-    // Ne pas effacer si l'user a déjà des briques complétées
-    var existingDash = loadFromStorage('fund_dashboard');
-    var hasBriques = existingDash && existingDash.briques && existingDash.briques.some(function(b) { return b.statut === 'terminee' || b.statut === 'en_cours'; });
-    if (hasBriques) {
-      // Mettre à jour le profil seulement, sans toucher aux briques
-      saveToStorage('fund_profil', profileOut);
+    // Refaire le questionnaire met a jour les reponses et l'ordre du parcours.
+    // Rien de ce qui a ete commence ou termine n'est retire.
+    var profilComplet = Object.assign({}, (ancien && ancien.profil) || {}, profileOut);
+    var parcours = ancien && ancien.dash;
+    var dejaCommence = !!(parcours && Array.isArray(parcours.briques) && parcours.briques.length);
+    saveToStorage('fund_profil', profilComplet);
+    if (dejaCommence) {
+      saveToStorage('fund_dashboard', fusionnerParcours(parcours, briquesIds, function (id) {
+        return !!loadFromStorage('fund_encours_' + id);
+      }));
+      await ecrituresTerminees();
+      oublierReponses();
+      try { sessionStorage.setItem('fund_parcours_recalcule', '1'); } catch (e2) {}
       window.location.href = 'dashboard.html';
       return;
     }
-    // Reset complet des données user avant de sauvegarder le nouveau profil
-    if (typeof resetUserData === 'function') {
-      try { await resetUserData(); } catch(e) { console.warn('[onboarding] resetUserData failed:', e); }
-    }
-    if (typeof _MEM !== 'undefined') {
-      delete _MEM['fund_dashboard'];
-      Object.keys(_MEM).filter(function(k) { return k.startsWith('fund_brick_'); })
-        .forEach(function(k) { delete _MEM[k]; });
-    }
-    saveToStorage('fund_profil', profileOut);
   } catch(e) {
     console.error('submitQuiz error:', e);
   }
@@ -2078,20 +2101,24 @@ function goToDashboard() {
   window.location.href = 'auth.html?signup=1&next=' + encodeURIComponent('/dashboard.html');
 }
 
-// Retour d'une connexion Google ou Apple : le SDK depose la session en
-// revenant sur cette page, mais rien ne rattachait le parcours construit
-// sans compte — il etait simplement perdu. Sans session, migrateAnonDraft
-// repond « pas de session » et on ne fait rien.
-(async function rattacherApresOAuth() {
+// Retour d'une connexion Google ou Apple, ou d'un e-mail de confirmation.
+//   - un parcours construit sans compte est rattache ;
+//   - un compte qui a deja son parcours va au tableau de bord : le laisser
+//     devant un questionnaire vide l'invitait a tout recommencer.
+// Sans session, migrateAnonDraft repond « pas de session » : on ne fait rien.
+(async function apresConnexion() {
   try {
-    if (typeof hasAnonDraft !== 'function' || !hasAnonDraft()) return;
-    if (typeof migrateAnonDraft !== 'function') return;
-    var r = await migrateAnonDraft();
-    if (!r) return;
-    if (r.migre === true) sessionStorage.setItem('fund_parcours_rattache', '1');
-    else if (r.raison === 'compte deja pourvu') sessionStorage.setItem('fund_brouillon_conserve', '1');
-    else return;                       // pas de session : on laisse l'onboarding
-    window.location.replace('dashboard.html');
+    if (typeof hasAnonDraft === 'function' && hasAnonDraft() && typeof migrateAnonDraft === 'function') {
+      var r = await migrateAnonDraft();
+      if (r && r.migre === true) sessionStorage.setItem('fund_parcours_rattache', '1');
+      else if (r && r.raison === 'compte deja pourvu') sessionStorage.setItem('fund_brouillon_conserve', '1');
+      else return;                       // pas de session : on laisse l'onboarding
+      window.location.replace('dashboard.html');
+      return;
+    }
+    if (!RETOUR_CONNEXION) return;
+    var p = await loadProfile();
+    if (p && p.briques_recommandees && p.briques_recommandees.length) window.location.replace('dashboard.html');
   } catch (e) {}
 })();
 
@@ -2134,15 +2161,9 @@ function cancelAgeGate() {
 applyConditionals();
 updatePreview();
 
-(async function() {
-  // Onboarding ouvert : un visiteur sans compte peut le suivre, ses reponses
-  // sont conservees en brouillon local (voir supabase.js) et rattachees a son
-  // compte s'il s'inscrit. Un utilisateur connecte retrouve son profil.
-  var profil = await loadProfile();
-  if (profil && profil.briques_recommandees && profil.briques_recommandees.length > 0) {
-    saveToStorage('fund_profil', profil);
-  }
-})();
+// Onboarding ouvert : un visiteur sans compte peut le suivre, ses reponses
+// sont conservees en brouillon local (voir supabase.js) et rattachees a son
+// compte s'il s'inscrit.
 </script>
 
 <!-- ═══ GATE MINEUR (15–17 ans) ═══ -->

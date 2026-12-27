@@ -27,6 +27,17 @@ var ASSURANCE_RATES = {
   '65_plus': 0.0060
 };
 
+/* ─── TAUX DE CREDIT PAR DEFAUT ──────────────────────────────
+   Un seul endroit pour toute la plateforme : trois taux differents
+   cohabitaient (3,0, 3,3 et 3,8 %), et le plus bas gonflait la capacite
+   d'emprunt. Moyennes nationales a taux fixe, hors assurance, relevees chez
+   Pretto, Meilleurtaux et CAFPI. A mettre a jour avec sa date. */
+var TAUX_MARCHE_DATE = 'décembre 2026';
+var TAUX_MARCHE_20 = 3.8;   // 20 ans et moins
+var TAUX_MARCHE_25 = 3.9;   // au-dela
+function tauxMarche(dureeAnnees) { return n(dureeAnnees) > 20 || !n(dureeAnnees) ? TAUX_MARCHE_25 : TAUX_MARCHE_20; }
+function fmtTaux(t) { return n(t).toFixed(1).replace('.', ',') + ' %'; }
+
 /* ─── PRIX M² PAR DÉPARTEMENT (DVF 2024 data.gouv + sources notaires Alsace-Moselle) ───── */
 var PRIX_M2 = {
   '01':2900,'02':1400,'03':1400,'04':2400,'05':3000,'06':5200,'07':2100,'08':1300,
@@ -184,6 +195,64 @@ function rendementNet(loyerMensuel, chargesExploitMensuelles, coutTotalAcquisiti
 
 function cashFlowMensuel(loyerEffectif, mensualiteCredit, assuranceEmprunteur, chargesExploitMensuelles) {
   return n(loyerEffectif) - (n(mensualiteCredit) + n(assuranceEmprunteur) + n(chargesExploitMensuelles));
+}
+
+/* --- Patrimoine a 10 ans : acheter ou placer (fonctions pures) ----------
+   Les deux cotes partent de la MEME somme sortie de la poche au jour 1 :
+   l'apport. Le credit finance le reste, frais compris. A l'arrivee :
+     bien       = valeur du bien - capital restant du
+     placement  = apport place
+   et celui des deux qui depense le moins chaque mois place la difference.
+
+   Les anciennes versions retiraient l'apport ET les frais du cote du bien,
+   puis les creditaient tous les deux au placement : les frais, deja dans le
+   credit, comptaient donc trois fois et la conclusion s'inversait. */
+function capitalRestantDu(emprunt, tauxAnnuel, dureeAnnees, moisEcoules) {
+  var e = n(emprunt), N = n(dureeAnnees) * 12, k = n(moisEcoules);
+  if (e <= 0 || N <= 0 || k >= N) return 0;
+  var r = n(tauxAnnuel) / 100 / 12;
+  if (r <= 0) return e * (1 - k / N);
+  var f = Math.pow(1 + r, k);
+  return Math.max(0, e * f - calculateMonthlyPayment(e, tauxAnnuel, N) * (f - 1) / r);
+}
+
+/* p.prix, p.frais, p.apport, p.taux, p.duree (ans)
+   p.assurance, p.charges : par mois, cote proprietaire
+   p.loyer(annee)   loyer mensuel de l'annee 0, 1, 2...
+   p.sens  'habiter' : ne pas acheter coute un loyer ;
+           'louer'   : le bien rapporte ce loyer.                          */
+function comparerPatrimoine(p) {
+  var ANS = 10, REVALO = 0.01, PLACEMENT = 0.03;
+  var prix = n(p.prix), cout = prix + n(p.frais);
+  var apport = Math.min(Math.max(0, n(p.apport)), cout);
+  var emprunt = cout - apport, N = n(p.duree) * 12;
+  var mensualite = calculateMonthlyPayment(emprunt, p.taux, N);
+  var rp = Math.pow(1 + PLACEMENT, 1 / 12) - 1;
+  var totalMens = 0, totalLoyers = 0, placeBien = 0, placeAutre = 0;
+
+  for (var m = 0; m < ANS * 12; m++) {
+    var credit = m < N ? mensualite + n(p.assurance) : 0;
+    var loyer = n(p.loyer(Math.floor(m / 12)));
+    // Ce que le bien coute de plus par mois que l'autre choix (peut etre < 0).
+    var surcout = credit + n(p.charges) - loyer;
+    var fin = Math.pow(1 + rp, ANS * 12 - m - 1);
+    if (surcout >= 0) placeAutre += surcout * fin; else placeBien += -surcout * fin;
+    totalMens += credit; totalLoyers += loyer;
+  }
+
+  var valeur = prix * Math.pow(1 + REVALO, ANS);
+  var crd = capitalRestantDu(emprunt, p.taux, p.duree, ANS * 12);
+  var apportPlace = apport * Math.pow(1 + PLACEMENT, ANS);
+  var bien = valeur - crd + placeBien;
+  var autre = apportPlace + placeAutre;
+  return { apport: apport, emprunt: emprunt, mensualite: mensualite,
+           valeur: valeur, crd: crd, placeBien: placeBien, bien: bien,
+           apportPlace: apportPlace, placeAutre: placeAutre, autre: autre,
+           ecart: bien - autre,
+           // Sous 5 % du prix, une hypothese qui bouge d'un demi-point suffit
+           // a renverser le resultat : on ne designe pas de gagnant.
+           serre: Math.abs(bien - autre) < prix * 0.05,
+           totalCredit: totalMens, totalCharges: n(p.charges) * ANS * 12, totalLoyers: totalLoyers };
 }
 
 /* --- Helpers numeriques / formatage --- */
