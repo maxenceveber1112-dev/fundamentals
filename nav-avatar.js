@@ -59,6 +59,11 @@
       opacity: 0.7;
       transition: transform 160ms, opacity 160ms;
     }
+    /* Sur telephone, la fleche suffit : le mot coupait le titre de la page. */
+    @media (max-width: 640px) {
+      .nav-back-dashboard span { display: none; }
+      .nav-back-dashboard { width: 36px; height: 36px; padding: 0 !important; justify-content: center; }
+    }
     .nav-back-dashboard:hover svg {
       opacity: 1;
       transform: translateX(-2px);
@@ -242,9 +247,10 @@
     const backBtn = document.createElement('a');
     backBtn.href = 'dashboard.html';
     backBtn.className = 'nav-back-dashboard';
+    backBtn.setAttribute('aria-label', 'Tableau de bord');
     backBtn.innerHTML = `
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      Tableau de bord
+      <span>Tableau de bord</span>
     `;
     navRight.appendChild(backBtn);
   }

@@ -96,7 +96,7 @@
   }
   html.dark body {
     background:radial-gradient(1100px 600px at 70% -5%, #162A6B 0%, transparent 55%),
-                linear-gradient(180deg, #151412 0%, #100F0D 100%);
+                linear-gradient(180deg, #151412 0%, #100F0D 100%) #100F0D;
     background-attachment: fixed;
   }
   button { cursor:pointer; background:none; border:none; font:inherit; color:inherit; }
@@ -125,7 +125,7 @@
     align-items: start;
   }
   @media(max-width:768px) {
-    .brique-layout { grid-template-columns:1fr; padding:4rem 1rem 5rem; }
+    .brique-layout { grid-template-columns:minmax(0,1fr); padding:1.5rem 1rem 5rem; }
     .brique-progress-col { display:none; }
   }
 
@@ -142,7 +142,6 @@
   }
   .bpc-header { display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem; }
   .bpc-ring-wrap { position:relative; width:72px; height:72px; flex-shrink:0; }
-  .bpc-ring-wrap svg { transform:rotate(-90deg); }
   .bpc-ring-pct {
     position:absolute; inset:0;
     display:flex; align-items:center; justify-content:center;
@@ -199,7 +198,7 @@
   .bpc-step.done .bpc-step-num { background:none; color:var(--green-text); }
   .bpc-step-label { font-size:0.8125rem; color:var(--text-muted); }
   .bpc-step.active .bpc-step-label { color:var(--text); font-weight:600; }
-  .bpc-step.done   .bpc-step-label { color:var(--text-muted); text-decoration:line-through; }
+  .bpc-step.done   .bpc-step-label { color:var(--text-secondary); }
   .bpc-divider { height:1px; background:var(--border-subtle); margin:1rem 0; }
 
   /* ══════════════════════════════════════════════════════════════
@@ -841,9 +840,6 @@
     font-size:1.2rem; font-weight:500; line-height:1;
     transition:color 0.3s;
   }
-  .mauvaise-row:nth-child(1) .mauvaise-rank { background:var(--dette-rouge); }
-  .mauvaise-row:nth-child(2) .mauvaise-rank { background:var(--dette-orange); }
-  .mauvaise-row:nth-child(3) .mauvaise-rank { background:var(--dette-orange); opacity:0.8; }
   .mauvaise-info { flex:1; display:flex; flex-direction:column; gap:0.1rem; }
   .mauvaise-label { font-size:0.875rem; font-weight:600; color:var(--text); }
   .mauvaise-detail { font-size:0.75rem; color:var(--text-muted); }
@@ -856,7 +852,7 @@
      distingue le capital restant dû de la mensualité, juste au-dessus. */
   .mauvaise-montant-legende {
     display:block; font-family:var(--font-body,inherit);
-    font-size:0.8125rem; font-weight:500; 
+    font-size:0.7rem; font-weight:500; 
     color:var(--text-faint); 
   }
   /* Portée uniquement par la 1re ligne : la méthode ne désigne qu'elle. */
@@ -1052,23 +1048,6 @@
     align-items: center;
     gap: 0.75rem;
   }
-  /* Meme traitement que la pastille du curseur des briques immo : la valeur
-     se lit en Fraunces italique, sans bulle. */
-  .slider-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 60px;
-    color: var(--accent-strong);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  html.dark .slider-chip { color: #B9C8F5; }
   #s3-slider {
     flex: 1;
     -webkit-appearance: none;
@@ -1263,7 +1242,7 @@
         </div>
         <h1 class="hero-title">Comprends et maîtrise<br>tes dettes.</h1>
         <p class="hero-desc">
-          Tes crédits en cours, ton taux d'endettement face à la limite des 35%, et une stratégie claire : visualisation dans le temps ou plan de remboursement priorisé.
+          Tes crédits en cours, ton taux d'endettement face à la limite des 35%, et une stratégie claire&nbsp;: visualisation dans le temps ou plan de remboursement priorisé.
         </p>
         <div class="hero-actions">
           <button class="btn-hero-primary" onclick="checkPrerequisitesAndStart()">
@@ -1319,14 +1298,6 @@
           Ajouter une dette / crédit
         </button>
 
-        <!-- Tu as oublié quelque chose ? -->
-        <div style="margin-top:0.25rem; font-size:0.78rem; color:var(--text-faint); text-align:center;">
-          Tu as oublié quelque chose dans l'onboarding ?
-          <button style="background:none;border:none;font-size:0.78rem;color:var(--accent-strong);cursor:pointer;font-family:inherit;" onclick="addDette()">+ Ajouter une dette</button>
-        </div>
-
-        <!-- Spacer pour ne pas que la sticky bar cache le contenu -->
-        <div style="height:5.5rem;"></div>
 
         <!-- Récap sticky -->
         <!-- ═══ SPEEDOMETER — taux d'endettement ═══ -->
@@ -1416,9 +1387,9 @@
         <!-- ═══ CARTE PÉDAGOGIQUE 35% ═══ -->
         <div class="peda-card vert" id="peda-card">
           <div class="peda-content">
-            <div class="peda-title" id="peda-title">Règle des 35 % : tu es dans les clous</div>
+            <div class="peda-title" id="peda-title">Règle des 35 %&nbsp;: tu es dans les clous</div>
             <div class="peda-text" id="peda-text">
-              Le taux d'endettement, c'est simple : <strong>mensualités crédit ÷ revenus nets</strong>.
+              Le taux d'endettement, c'est simple&nbsp;: <strong>mensualités crédit ÷ revenus nets</strong>.
               Les banques fixent la limite à <strong>35%</strong>. En dessous, tu es en zone verte.
               Au-dessus, obtenir un nouveau crédit (comme un prêt immo) devient très difficile.
             </div>
@@ -1452,7 +1423,7 @@
       <div class="brick-card">
         <div class="brick-kicker" id="s2-kicker">Stratégie</div>
         <h2 class="brick-title" id="s2-title">Voici l'ordre d'attaque.</h2>
-        <p class="brick-subtitle" id="s2-subtitle">Les dettes les plus coûteuses d'abord : on s'en débarrasse méthodiquement.</p>
+        <p class="brick-subtitle" id="s2-subtitle">Les dettes les plus coûteuses d'abord&nbsp;: on s'en débarrasse méthodiquement.</p>
 
         <!-- ═══ ROUTE A — Profil sain (toutes les dettes vertes/jaunes) ═══ -->
         <div id="s2-route-a" style="display:none;">
@@ -1513,7 +1484,7 @@
           </div>
 
           <!-- Titre liste ordonnée -->
-          <div class="section-label" id="s2-liste-label">Ordre d'attaque : Boule de neige</div>
+          <div class="section-label" id="s2-liste-label">Ordre d'attaque&nbsp;: Boule de neige</div>
 
           <!-- Liste ordonnée des mauvaises dettes -->
           <div class="mauvaises-list" id="s2-mauvaises-list">
@@ -1529,7 +1500,6 @@
                 <span class="s2-slider-value" id="s2-slider-display">0 €/mois</span>
               </div>
               <div class="slider-chip-wrap">
-                <span class="slider-chip" id="s2-slider-chip">0 €</span>
                 <input type="range" id="s2-slider"
                   min="0" max="500" step="10" value="0"
                   oninput="onS2SliderInput(this.value)"
@@ -1601,7 +1571,7 @@
     <section class="screen" id="screen-3">
       <div class="brick-card">
         <div class="brick-kicker" id="s3-kicker">Simulation</div>
-        <h2 class="brick-title" id="s3-title">Combien de mois pour être libre ?</h2>
+        <h2 class="brick-title" id="s3-title">Combien de mois pour être libre&nbsp;?</h2>
         <p class="brick-subtitle" id="s3-subtitle">Ajuste ton effort mensuel pour voir l'impact sur chaque dette.</p>
 
         <!-- Slider surplus mensuel -->
@@ -1611,7 +1581,6 @@
             <span class="s3-slider-value" id="s3-slider-display">0 €/mois</span>
           </div>
           <div class="slider-chip-wrap">
-            <span class="slider-chip" id="s3-slider-chip">0 €</span>
             <input type="range" id="s3-slider"
               min="0" max="500" step="10" value="0"
               oninput="onS3SliderInput(this.value)"
@@ -1639,6 +1608,7 @@
               <!-- injecté par buildS3Chart() -->
             </div>
           </div>
+          <p id="s3-chart-vide" hidden style="font-size:0.875rem;color:var(--text-muted);line-height:1.6;margin:0.5rem 0;">La courbe s'affiche dès que tu indiques ce qu'il te reste à payer et ta mensualité, à la première étape.</p>
           <svg class="s3-svg" id="s3-svg" viewBox="0 0 380 220" preserveAspectRatio="xMidYMid meet"
             role="img" aria-label="Courbes de remboursement par dette">
             <!-- injecté par drawS3Chart() -->
@@ -1663,7 +1633,7 @@
         </div>
 
         <!-- CTA -->
-        <button class="btn-primary" id="btn-s3-next" onclick="onS3Next()" style="width:100%;">
+        <button class="btn-primary" id="btn-s3-next" onclick="onS3Next()" style="width:100%;justify-content:center;">
           <span id="btn-s3-label">Valider et continuer</span>
         </button>
 
@@ -1799,6 +1769,9 @@
 /* ══════════════════════════════════════════════════════════════
    CONFIGURATION DES TYPES DE DETTES
 ══════════════════════════════════════════════════════════════ */
+// Pourcentage a la francaise : « 12,5 % ».
+function pct1(v) { return v.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '\u00A0%'; }
+
 const DETTE_CONFIG = {
   credit_immo: {
     label: 'Crédit immobilier', badge: 'vert', badgeLabel: 'Bonne dette',
@@ -1920,11 +1893,11 @@ function checkPrerequisitesAndStart() {
           Certaines données manqueront : les résultats seront moins précis.
         </div>
         <div style="display:flex; flex-direction:column; gap:0.625rem;">
-          <a href="${ctaHref}" style="display:block;padding:0.75rem 1rem;background:var(--accent-strong,#2344AD);color:#fff;border-radius:var(--r-btn);font-weight:600;font-size:0.88rem;text-decoration:none;">
+          <a href="${ctaHref}" style="display:block;padding:0.75rem 1rem;background:var(--accent-strong,#2344AD);color:#fff;border-radius:999px;font-weight:600;font-size:0.88rem;text-decoration:none;">
             ${ctaLabel}
           </a>
           <button onclick="document.getElementById('gate-overlay').remove(); goToScreen(1);"
-            style="background:none;border:1px solid var(--border-subtle,#e5e7eb);border-radius:var(--r-btn);padding:0.65rem 1rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer;font-family:inherit;">
+            style="background:none;border:1px solid var(--border-subtle,#e5e7eb);border-radius:999px;padding:0.65rem 1rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer;font-family:inherit;">
             Continuer quand même (données incomplètes)
           </button>
         </div>
@@ -2373,7 +2346,7 @@ function updateSpeedometer() {
     valEl.textContent = '—';
     valEl.setAttribute('fill', 'var(--text-muted)');
   } else {
-    valEl.textContent = taux.toFixed(1) + '%';
+    valEl.textContent = pct1(taux);
     const color = taux < 20 ? 'var(--dette-vert)' : taux < 35 ? 'var(--dette-orange)' : 'var(--dette-rouge)';
     valEl.setAttribute('fill', taux === 0 ? 'var(--text-muted)' : color);
   }
@@ -2414,13 +2387,13 @@ function updateSpeedometer() {
     recapTaux.textContent = '—';
     recapTaux.className = 'sticky-recap-taux vert';
   } else {
-    recapTaux.textContent = taux.toFixed(1) + ' %';
+    recapTaux.textContent = pct1(taux);
     recapTaux.className = 'sticky-recap-taux ' + (taux < 20 ? 'vert' : taux < 35 ? 'orange' : 'rouge');
   }
 
   // ─── Panel latéral ───
   document.getElementById('panel-mensualites').textContent = totalMens > 0 ? totalMens.toFixed(0) + ' €' : '—';
-  document.getElementById('panel-taux').textContent = taux !== null ? taux.toFixed(1) + ' %' : (revenus ? '—' : 'À renseigner');
+  document.getElementById('panel-taux').textContent = taux !== null ? pct1(taux) : (revenus ? '—' : 'À renseigner');
   const nbMauvaises = dettes.filter(d => ['orange','rouge'].includes((DETTE_CONFIG[d.type] || {}).badge)).length;
   document.getElementById('panel-mauvaises').textContent = nbMauvaises > 0 ? nbMauvaises + ' dette' + (nbMauvaises > 1 ? 's' : '') : '—';
 
@@ -2464,16 +2437,16 @@ function updatePedaCard(taux, totalMens) {
   } else if (taux < 20) {
     card.className = 'peda-card vert';
     title.textContent = 'Règle des 35 % : tu es dans les clous';
-    text.innerHTML = `Ton taux de <strong>${taux.toFixed(1)}%</strong> est bien en dessous de la limite des 35%.
+    text.innerHTML = `Ton taux de <strong>${pct1(taux)}</strong> est bien en dessous de la limite des 35%.
       ${restCapacite !== null ? 'Il te reste <strong>' + restCapacite.toFixed(0) + ' €/mois</strong> de capacité d\'emprunt supplémentaire. Tu es en bonne position pour un projet immo si tu le souhaites.' : 'Tu es en bonne position. Renseigne tes revenus pour voir ta marge exacte.'}`;
   } else if (taux < 35) {
     card.className = 'peda-card orange';
     title.textContent = 'Règle des 35 % : tu approches de la limite';
-    text.innerHTML = `Ton taux est à <strong>${taux.toFixed(1)}%</strong> : ${restCapacite !== null ? 'il te reste seulement <strong>' + restCapacite.toFixed(0) + ' €/mois</strong> de marge avant la limite bancaire de 35%' : 'marge avant la limite à calculer (renseigne tes revenus)'}. Un nouveau crédit (prêt immo notamment) pourrait être difficile à obtenir.`;
+    text.innerHTML = `Ton taux est à <strong>${pct1(taux)}</strong> : ${restCapacite !== null ? 'il te reste seulement <strong>' + restCapacite.toFixed(0) + ' €/mois</strong> de marge avant la limite bancaire de 35%' : 'marge avant la limite à calculer (renseigne tes revenus)'}. Un nouveau crédit (prêt immo notamment) pourrait être difficile à obtenir.`;
   } else {
     card.className = 'peda-card rouge';
     title.textContent = 'Règle des 35 % : tu dépasses la limite';
-    text.innerHTML = `Ton taux est à <strong>${taux.toFixed(1)}%</strong>, au-dessus de la limite bancaire des 35%.
+    text.innerHTML = `Ton taux est à <strong>${pct1(taux)}</strong>, au-dessus de la limite bancaire des 35%.
       Dans cet état, obtenir un crédit supplémentaire est très difficile. On va construire un plan pour réduire ce taux.`;
   }
 }
@@ -2564,9 +2537,9 @@ function buildScreen2RouteA() {
 
   // Texte rassurant avec totalité mensualités
   const totalMens = dettes.reduce((sum, d) => sum + (parseFloat(d.mensualite) || 0), 0);
-  const taux = profil.revenus ? ((totalMens / profil.revenus) * 100).toFixed(1) : null;
+  const taux = profil.revenus ? (totalMens / profil.revenus) * 100 : null;
   const raText = document.getElementById('s2-ra-text');
-  raText.innerHTML = `Ton taux d'endettement est de <strong>${taux !== null ? taux + '%' : 'à renseigner'}</strong>, bien éloigné de la limite des 35%. Continue comme ça.`;
+  raText.innerHTML = `Ton taux d'endettement est de <strong>${taux !== null ? pct1(taux) : 'à renseigner'}</strong>, bien éloigné de la limite des 35%. Continue comme ça.`;
 
   // Liste des crédits avec durée estimée si TAEG + mensualité connus
   const crdList = document.getElementById('s2-crd-list');
@@ -3038,13 +3011,20 @@ function buildS3Legend() {
 ══════════════════════════════════════════════════════════════ */
 function drawS3Chart(simResult, simGhost) {
   const svgEl = document.getElementById('s3-svg');
-  if (!svgEl || !simResult) return;
+  if (!svgEl) return;
 
   // Dimensions SVG (viewBox 0 0 380 220)
   const W = 380, H = 220;
   const PAD = { top: 12, right: 16, bottom: 28, left: 42 };
   const CW = W - PAD.left - PAD.right;  // largeur utile
   const CH = H - PAD.top - PAD.bottom;  // hauteur utile
+
+  // Rien a tracer sans montant : on le dit, plutot qu'un graphique vide.
+  const vide = !simResult || !simResult.courbeTotal.some(v => v > 0);
+  document.getElementById('s3-chart-vide').hidden = !vide;
+  svgEl.style.display = vide ? 'none' : '';
+  document.getElementById('s3-chart-legend').style.display = vide ? 'none' : '';
+  if (vide) return;
 
   // Bornes
   const nMois = simResult.courbeTotal.length;
@@ -3260,8 +3240,6 @@ function onS3SliderInput(val) {
   // Mettre à jour l'affichage
   const dispEl = document.getElementById('s3-slider-display');
   if (dispEl) dispEl.textContent = surplus > 0 ? '+' + surplus + ' €/mois' : '0 €/mois';
-  const chipEl = document.getElementById('s3-slider-chip');
-  if (chipEl) chipEl.textContent = surplus > 0 ? '+' + surplus + ' €' : '0 €';
 
   // Re-simuler avec le nouveau surplus
   const dettesS3 = s2MauvaisesDettes.length > 0 ? s2MauvaisesDettes : dettes;
@@ -3653,8 +3631,6 @@ function onS2SliderInput(val) {
   s2SurplusMensuel = surplus;
   const dispEl = document.getElementById('s2-slider-display');
   if (dispEl) dispEl.textContent = surplus > 0 ? '+' + surplus + ' €/mois' : '0 €/mois';
-  const chipEl = document.getElementById('s2-slider-chip');
-  if (chipEl) chipEl.textContent = surplus > 0 ? '+' + surplus + ' €' : '0 €';
   buildS2MiniChart();
 }
 

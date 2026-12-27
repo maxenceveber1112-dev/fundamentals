@@ -40,7 +40,7 @@ const BRIQUES_META = {
   },
   plan_desendettement: {
     id: 'plan_desendettement', nom: 'Gestion des dettes',
-    tagline: 'Cartographie tes dettes, choisis ta stratégie, libère-toi.',
+    tagline: 'Fais la liste de tes dettes et décide laquelle rembourser en premier.',
     duree: '15 min', pack: 'Survie & stabilité', pack_color: '#f87171',
     resume: 'Visualise tes dettes, mesure ton taux d\'endettement et choisis la meilleure stratégie pour t\'en libérer.',
     chapitres: ['Cartographier ses dettes', 'Choisir sa méthode', 'Engager son plan']
@@ -823,6 +823,35 @@ function initBgCanvas(canvasId) {
   const loop = () => { ctx.clearRect(0,0,W,H); particles.forEach(p=>p.tick()); requestAnimationFrame(loop); };
   loop();
 }
+
+// Partage entre la fin du questionnaire et la page Profil.
+// Libelles courts pour l'echo du profil. Volontairement distincts des
+// intitules du questionnaire : ici on resume une personne, pas une question.
+var RV_ECHO = {
+  q_age_group: { '15_17':'15\u201317 ans', '18_24':'18\u201324 ans', '25_34':'25\u201334 ans',
+    '35_54':'35\u201354 ans', '55_64':'55\u201364 ans', '65_plus':'65 ans et +' },
+  q_status_pro: { college_lycee:'Lyc\u00e9en', etudiant:'\u00c9tudiant',
+    sal_ouvrier_employe:'Salari\u00e9', sal_prof_inter:'Salari\u00e9',
+    cadre_prof_lib:'Cadre', indep_tpe:'Ind\u00e9pendant',
+    chomeur_inactif:'En recherche d\u2019emploi', retraite:'Retrait\u00e9' },
+  q_logement_situation: { chez_parents:'Chez ses parents', colocation:'En colocation',
+    locataire:'Locataire', proprietaire:'Propri\u00e9taire', heberge_autre:'H\u00e9berg\u00e9' },
+  q_logement_projet: { je_vais_demenager:'D\u00e9m\u00e9nagement en vue',
+    je_veux_acheter:'Achat en projet' },
+  q_revenu_sentiment: { difficile_fin_mois:'Fins de mois difficiles',
+    juste_juste:'Fins de mois justes', a_l_aise:'\u00c0 l\u2019aise' },
+  q_objectifs: { sortir_decouvert:'Sortir du d\u00e9couvert', stabiliser_budget:'Stabiliser son budget',
+    rembourser_dettes:'Rembourser ses dettes', financer_projet_court_terme:'Financer un projet',
+    acheter_logement:'Acheter un logement', preparer_retraite:'Pr\u00e9parer la retraite',
+    investir_long_terme:'Investir sur le long terme',
+    mieux_comprendre_contrats:'Comprendre ses contrats',
+    preparer_transmission:'Pr\u00e9parer la transmission', se_reperer:'S\u2019y retrouver' },
+  q_dettes_types: { decouvert_regulier:'D\u00e9couvert r\u00e9gulier',
+    paiement_fractionne_mini_credit:'Paiements fractionn\u00e9s', credit_conso:'Cr\u00e9dit conso',
+    credit_immo:'Cr\u00e9dit immo', autre_credit:'Autre cr\u00e9dit' },
+  q_produits_detenu: { livrets_seuls:'Livrets', assurance_vie:'Assurance-vie', pea:'PEA',
+    per:'PER', immo_locatif:'Immo locatif', trading_neo_broker:'Trading', crypto:'Crypto' }
+};
 
 // ── Progression : le même anneau et le même compte dans toutes les briques ──
 // « 2/5 » au centre, l'arc rempli d'autant. rang 0 = accueil de la brique.

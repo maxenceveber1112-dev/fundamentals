@@ -67,7 +67,7 @@
     // fmt / fmtPct
     check('fmt(NaN) = "--"', fmt(NaN) === '--');
     check('fmt(1234) est une string €', typeof fmt(1234) === 'string' && fmt(1234) !== '--' && /\d/.test(fmt(1234)), fmt(1234));
-    check('fmtPct(0.055) = "5.5 %"', fmtPct(0.055) === '5.5 %', fmtPct(0.055));
+    check('fmtPct(0.055) = "5,5 %"', fmtPct(0.055) === '5,5\u00A0%', fmtPct(0.055));
 
     // getDeptFromPostal
     check('getDeptFromPostal("97400") = "974"', getDeptFromPostal('97400') === '974', getDeptFromPostal('97400'));
@@ -175,6 +175,22 @@
     // Le taux par defaut vient d'un seul endroit.
     check('taux par defaut : 20 ans et moins, puis au-dela', tauxMarche(20) === TAUX_MARCHE_20 && tauxMarche(25) === TAUX_MARCHE_25 && tauxMarche() === TAUX_MARCHE_25);
     check('le taux par defaut reste sous l’usure et au-dessus de 1 %', TAUX_MARCHE_25 < 6 && TAUX_MARCHE_20 > 1);
+
+    // ─── Reperes du projet ────────────────────────────────────────────
+    (function () {
+      var bon = { revenus: 3000, credits: 0, mensualite: 900, assurance: 30, duree: 25, apport: 20000, frais: 13000, reserve: 5000, reserveCible: 5000 };
+      function ok(p, cle) { return reperesImmo(p).liste.filter(function (r) { return r.cle === cle; })[0].ok; }
+      function avec(x) { return Object.assign({}, bon, x); }
+      check('quatre reperes atteints : verdict sans reserve', reperesImmo(bon).atteints === 4 && reperesImmo(bon).verdict === 'Ton projet passe les quatre repères.');
+      check('endettement : 35 % passe, 35,1 % ne passe pas', ok(avec({ mensualite: 1020 }), 'endettement') === true && ok(avec({ mensualite: 1023 }), 'endettement') === false);
+      check('duree : 25 ans passe, 26 ne passe pas', ok(bon, 'duree') === true && ok(avec({ duree: 26 }), 'duree') === false);
+      check('apport : il doit couvrir les frais, a l’euro pres', ok(avec({ apport: 13000 }), 'apport') === true && ok(avec({ apport: 12999 }), 'apport') === false);
+      check('reserve non calculee : a renseigner, pas validee', ok(avec({ reserveCible: 0 }), 'reserve') === null && reperesImmo(avec({ reserveCible: 0 })).atteints === 3);
+      check('rien de saisi : aucun repere atteint', reperesImmo({}).atteints === 0);
+      var loc = avec({ locatif: true, loyer: 800, cashflow: -120 });
+      check('locatif : 70 % du loyer comptent dans les revenus', reperesImmo(loc).liste[0].valeur === '26,1\u00A0%', reperesImmo(loc).liste[0].valeur);
+      check('locatif : un loyer qui ne couvre pas tout dit combien ajouter', ok(loc, 'loyer') === false && /120/.test(reperesImmo(loc).liste[1].conseil));
+    })();
 
     // constants present
     check('EFFORT_MAX = 0.35', typeof EFFORT_MAX !== 'undefined' && EFFORT_MAX === 0.35);

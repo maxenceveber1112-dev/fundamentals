@@ -242,7 +242,7 @@ html.dark .brique-progress-card {
 
     /* CHIPS */
     .chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;}
-    .chip{padding:0.5rem 1rem;border-radius:var(--r-btn);background:var(--surface-2);border:1.5px solid var(--border);font-size:0.85rem;color:var(--text-muted);cursor:pointer;transition:all var(--t);}
+    .chip{padding:0.5rem 1rem;border-radius:var(--r-full);background:var(--surface-2);border:1.5px solid var(--border);font-size:0.85rem;color:var(--text-muted);cursor:pointer;transition:all var(--t);}
     .chip:hover{border-color:var(--border-hover);color:var(--text);}
     .chip.selected{background:var(--indigo-dim);border-color:rgba(63,99,210,0.4);color:#B9C8F5;font-weight:600;}
 
@@ -445,32 +445,32 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-1" style="display:none;">
     <div class="brick-card">
-      <p class="brick-title">Comment ça se passe, concrètement ?</p>
+      <p class="brick-title">Comment ça se passe, concrètement&nbsp;?</p>
       <p class="brick-subtitle">Quelques questions rapides pour mieux cerner ta situation.</p>
 
       <!-- Q1: jours dans le rouge -->
       <div class="field-group">
-        <label class="field-label" for="slider-jours">En général, tu passes dans le rouge combien de jours par mois ?</label>
+        <label class="field-label" for="slider-jours">En général, tu passes dans le rouge combien de jours par mois&nbsp;?</label>
         <div class="range-wrap">
           <input type="range" id="slider-jours" min="0" max="31" value="5" aria-label="Jours dans le rouge" />
         </div>
         <div class="range-labels"><span>0 jour</span><span>31 jours</span></div>
         <div class="range-value" id="slider-jours-val" aria-live="polite">5 jours</div>
-        <div id="jours-zero-msg" class="field-help" style="display:none;color:var(--text-muted);">Tu sembles ne pas utiliser de découvert actuellement. Veux-tu revenir à ton plan ?</div>
+        <div id="jours-zero-msg" class="field-help" style="display:none;color:var(--text-muted);">Tu sembles ne pas utiliser de découvert actuellement. Veux-tu revenir à ton plan&nbsp;?</div>
       </div>
 
       <!-- Q2: montant -->
       <div class="field-group">
-        <label class="field-label" for="input-montant">À peu près, tu descends jusqu'à combien ?</label>
+        <label class="field-label" for="input-montant">À peu près, tu descends jusqu'à combien&nbsp;?</label>
         <input type="text" id="input-montant" class="field-input" placeholder="Ex. -200 €" inputmode="numeric" autocomplete="off" />
         <div class="field-help">Même une estimation suffit pour construire ton plan.</div>
         <div class="field-error" id="montant-error">Vérifie le montant saisi.</div>
         <div id="estimation-toggle" style="margin-top:0.75rem;display:none;">
-          <p style="font-size:0.78rem;color:var(--text-faint);margin-bottom:0.5rem;">Pas sûr·e du montant ? Choisis un scénario :</p>
+          <p style="font-size:0.78rem;color:var(--text-faint);margin-bottom:0.5rem;">Pas sûr·e du montant&nbsp;? Choisis un scénario&nbsp;:</p>
           <div class="estimation-scenarios">
-            <button class="scenario-btn" data-val="-100">Faible : environ -100 €</button>
-            <button class="scenario-btn" data-val="-300">Moyen : environ -300 €</button>
-            <button class="scenario-btn" data-val="-600">Élevé : environ -600 €</button>
+            <button class="scenario-btn" data-val="-100">Faible&nbsp;: environ -100 €</button>
+            <button class="scenario-btn" data-val="-300">Moyen&nbsp;: environ -300 €</button>
+            <button class="scenario-btn" data-val="-600">Élevé&nbsp;: environ -600 €</button>
           </div>
         </div>
         <button class="btn-secondary" id="btn-no-idea" style="margin-top:0.5rem;font-size:0.78rem;">Je n'ai pas d'idée précise</button>
@@ -478,7 +478,7 @@ html.dark .brique-progress-card {
 
       <!-- Q3: frais / rejets -->
       <div class="field-group">
-        <label class="field-label">Tu as déjà eu des frais ou des rejets ?</label>
+        <label class="field-label">Tu as déjà eu des frais ou des rejets&nbsp;?</label>
         <div class="chips" id="chips-frais" role="group" aria-label="Fréquence des frais">
           <button class="chip" data-val="jamais">Jamais</button>
           <button class="chip" data-val="quelques">Quelques fois</button>
@@ -550,7 +550,7 @@ html.dark .brique-progress-card {
   ══════════════════════════════════════════ -->
   <div class="screen" id="screen-4" style="display:none;">
     <div class="brick-card">
-      <p class="brick-title">Tu préfères quelle trajectoire ?</p>
+      <p class="brick-title">Tu préfères quelle trajectoire&nbsp;?</p>
 
       <div class="traj-cards" role="group" aria-label="Choix de trajectoire">
         <div class="traj-card" id="traj-rapide" tabindex="0" role="button" aria-pressed="false" aria-label="Sortie rapide">
@@ -612,7 +612,7 @@ html.dark .brique-progress-card {
       </div>
 
       <div class="engagement-wrap">
-        <p class="engagement-label">Ton engagement pour le mois prochain :</p>
+        <p class="engagement-label">Ton engagement pour le mois prochain&nbsp;:</p>
         <div class="engagement-inline">
           <span class="engagement-text">Je vise au maximum</span>
           <input type="number" class="engagement-input" id="engagement-days" min="0" max="31" aria-label="Objectif jours dans le rouge" />
@@ -633,17 +633,17 @@ html.dark .brique-progress-card {
   <div class="screen" id="screen-6" style="display:none;">
     <div class="exit-card">
       <h1 class="exit-title">Tu as maintenant un plan pour reprendre de l'air.</h1>
-      <p class="exit-subtitle">Voici ce que tu as mis en place :</p>
+      <p class="exit-subtitle">Voici ce que tu as mis en place&nbsp;:</p>
 
       <div class="exit-summary" id="exit-summary">
         <div class="exit-item">
-          <span class="exit-item-text" id="exit-obj-jours">Objectif : moins de X jours dans le rouge</span>
+          <span class="exit-item-text" id="exit-obj-jours">Objectif&nbsp;: moins de X jours dans le rouge</span>
         </div>
         <div class="exit-item">
-          <span class="exit-item-text" id="exit-alerte">Action de sécurité : alerte à Y €</span>
+          <span class="exit-item-text" id="exit-alerte">Action de sécurité&nbsp;: alerte à Y €</span>
         </div>
         <div class="exit-item">
-          <span class="exit-item-text" id="exit-next-brick-text">Prochaine brique recommandée : Épargne de précaution</span>
+          <span class="exit-item-text" id="exit-next-brick-text">Prochaine brique recommandée&nbsp;: Épargne de précaution</span>
         </div>
       </div>
 

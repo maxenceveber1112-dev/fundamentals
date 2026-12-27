@@ -36,7 +36,7 @@ var TAUX_MARCHE_DATE = 'décembre 2026';
 var TAUX_MARCHE_20 = 3.8;   // 20 ans et moins
 var TAUX_MARCHE_25 = 3.9;   // au-dela
 function tauxMarche(dureeAnnees) { return n(dureeAnnees) > 20 || !n(dureeAnnees) ? TAUX_MARCHE_25 : TAUX_MARCHE_20; }
-function fmtTaux(t) { return n(t).toFixed(1).replace('.', ',') + ' %'; }
+function fmtTaux(t) { return n(t).toFixed(1).replace('.', ',') + '\u00A0%'; }
 
 /* ─── PRIX M² PAR DÉPARTEMENT (DVF 2024 data.gouv + sources notaires Alsace-Moselle) ───── */
 var PRIX_M2 = {
@@ -255,6 +255,72 @@ function comparerPatrimoine(p) {
            totalCredit: totalMens, totalCharges: n(p.charges) * ANS * 12, totalLoyers: totalLoyers };
 }
 
+/* --- Reperes d'un projet (fonction pure) --------------------------------
+   Remplace un score sur 100 qui donnait des points pour des ecrans existants
+   et ne disait a personne quoi faire. Ici, chaque repere est une limite connue,
+   comparee au chiffre de la personne :
+   - endettement : 35 % des revenus, assurance comprise (regle du HCSF) ;
+     en locatif, 70 % du loyer attendu s'ajoutent aux revenus ;
+   - duree : 25 ans (meme regle) ;
+   - apport : il paie au moins les frais de notaire, que les banques financent rarement ;
+   - reserve : l'epargne de precaution fixee dans sa brique reste entiere apres l'achat ;
+   - loyer (locatif, a la place de la duree) : il couvre credit et charges.
+   ok vaut true, false, ou null quand il manque la donnee.                */
+function reperesImmo(p) {
+  var L = [];
+  function repere(cle, nom, ok, valeur, limite, conseil) {
+    L.push({ cle: cle, nom: nom, ok: ok, valeur: ok === null ? 'À renseigner' : valeur, limite: limite, conseil: ok === true ? '' : conseil });
+  }
+  var revenus = n(p.revenus) + (p.locatif ? n(p.loyer) * 0.7 : 0);
+  var taux = revenus > 0 ? Math.round((n(p.credits) + n(p.mensualite) + n(p.assurance)) / revenus * 1000) / 10 : 0;
+  var tauxConnu = revenus > 0 && n(p.mensualite) > 0;
+  repere('endettement', 'Endettement', tauxConnu ? taux <= 35 : null, fmtPct(taux / 100), '35\u00A0% au plus',
+    tauxConnu ? 'Tes crédits prendraient ' + fmtPct(taux / 100) + ' de tes revenus, au-dessus des 35\u00A0% que les banques acceptent.'
+              : 'Il manque tes revenus ou le prix du bien pour calculer ton endettement.');
+  if (p.locatif) {
+    var cf = Math.round(n(p.cashflow)), loue = n(p.loyer) > 0;
+    repere('loyer', 'Loyer', loue ? cf >= 0 : null, (cf < 0 ? '– ' : '+ ') + fmt(Math.abs(cf)) + '/mois', 'il couvre tout',
+      loue ? 'Le loyer ne couvre pas le crédit et les charges : tu ajouterais ' + fmt(-cf) + ' par mois.' : 'Il manque le loyer attendu.');
+  } else {
+    repere('duree', 'Durée', n(p.duree) > 0 ? n(p.duree) <= 25 : null, n(p.duree) + ' ans', '25 ans au plus',
+      n(p.duree) > 0 ? 'Un prêt de ' + n(p.duree) + ' ans dépasse la limite habituelle de 25 ans.' : 'Il manque la durée du prêt.');
+  }
+  var frais = n(p.frais), apport = n(p.apport);
+  repere('apport', 'Apport', frais > 0 ? apport >= frais : null, fmt(apport), frais > 0 ? 'frais : ' + fmt(frais) : 'il paie les frais',
+    frais > 0 ? 'Il te manque ' + fmt(frais - apport) + ' pour payer les frais de notaire avec ton apport.' : 'Il manque le prix du bien pour estimer les frais.');
+  var cible = n(p.reserveCible), reserve = n(p.reserve);
+  repere('reserve', 'Réserve', cible > 0 ? reserve >= cible : null, fmt(reserve), cible > 0 ? 'objectif : ' + fmt(cible) : 'trois mois de charges',
+    cible > 0 ? 'Il manque ' + fmt(cible - reserve) + ' à ton épargne de précaution.' : 'Ton épargne de précaution n’est pas encore calculée.');
+  var atteints = L.filter(function (r) { return r.ok === true; }).length;
+  return { liste: L, atteints: atteints, total: L.length,
+           verdict: ['Le projet ne tient pas encore.', 'Trois points à régler.', 'Deux points à régler.', 'Un seul point à régler.', 'Ton projet passe les quatre repères.'][atteints],
+           statut: atteints + ' repère' + (atteints > 1 ? 's' : '') + ' sur ' + L.length };
+}
+
+/* Ecran de diagnostic, commun aux deux briques immobilieres. */
+function afficherReperes(r) {
+  var el = function (id) { return document.getElementById(id); };
+  el('s8-score-num').textContent = r.atteints;
+  el('s8-score-base').textContent = 'sur ' + r.total;
+  el('s8-score-ring-wrap').setAttribute('aria-label', r.statut);
+  var tour = 2 * Math.PI * 60;
+  requestAnimationFrame(function () { el('s8-score-ring-fill').style.strokeDashoffset = tour * (1 - r.atteints / r.total); });
+  el('s8-score-verdict').textContent = r.verdict;
+  el('s8-score-desc').textContent = r.atteints === r.total
+    ? 'Tu peux commencer les visites et demander un accord de principe à ta banque.'
+    : r.liste.map(function (x) { return x.conseil; }).filter(Boolean).join(' ');
+  var hote = el('s8-subscores');
+  hote.innerHTML = '';
+  r.liste.forEach(function (x) {
+    var d = document.createElement('div');
+    d.className = 's8-subscore ' + (x.ok === true ? 'ok' : x.ok === false ? 'low' : 'mid');
+    [['label', x.nom], ['val', x.valeur], ['repere', x.limite]].forEach(function (c) {
+      var e = document.createElement('div'); e.className = 's8-subscore-' + c[0]; e.textContent = c[1]; d.appendChild(e);
+    });
+    hote.appendChild(d);
+  });
+}
+
 /* --- Helpers numeriques / formatage --- */
 function n(v) { var x = parseFloat(v); return isNaN(x) ? 0 : x; }
 function fmt(v) {
@@ -266,4 +332,4 @@ function fmt(v) {
   return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 })
     .format(v).replace(/\u202F/g, '\u00A0');
 }
-function fmtPct(v) { return (Math.round(v * 1000) / 10) + ' %'; }
+function fmtPct(v) { return String(Math.round(v * 1000) / 10).replace('.', ',') + '\u00A0%'; }

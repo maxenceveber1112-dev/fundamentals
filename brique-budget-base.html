@@ -126,7 +126,7 @@
   }
   html.dark body {
     background:radial-gradient(1100px 600px at 70% -5%, #162A6B 0%, transparent 55%),
-                linear-gradient(180deg, #151412 0%, #100F0D 100%);
+                linear-gradient(180deg, #151412 0%, #100F0D 100%) #100F0D;
     background-attachment: fixed;
   }
   button { cursor:pointer; background:none; border:none; font:inherit; color:inherit; }
@@ -201,9 +201,8 @@
     transition:stroke-dashoffset 0.8s var(--ease-out);
   }
   .bpc-ring-pct {
-    font-family:var(--font-display);
-    font-size:1.125rem; font-weight:400;
-    fill:var(--v3-text);
+    font-size:0.9rem; font-weight:700;
+    fill:var(--accent-strong);
   }
 
   /* Steps list */
@@ -236,7 +235,8 @@
     color:var(--text-faint);
   }
   .bpc-step.active .bpc-step-num { background:none; color:var(--accent-strong); }
-  .bpc-step.done .bpc-step-num { background:none; color:var(--green-text); }
+  .bpc-step.done .bpc-step-num { background:none; color:var(--green-text); font-size:0; }
+  .bpc-step.done .bpc-step-num::before { content:'\2713'; font-size:.8rem; font-style:normal; font-family:var(--font-body,inherit); }
   
   .bpc-step-label { font-size:13px; font-weight:500; min-width:0; line-height:1.3; }
   .bpc-step.active .bpc-step-label { color:var(--v3-text); font-weight:600; }
@@ -492,7 +492,7 @@
   }
   .fourchette-chips.visible { display:flex; }
   .chip-fourchette {
-    padding:0.4rem 0.875rem; border-radius:var(--r-btn);
+    padding:0.4rem 0.875rem; border-radius:9999px;
     background:var(--surface-2); border:1.5px solid var(--border-mid);
     font-size:0.8rem; color:var(--text-muted); cursor:pointer;
     transition:all var(--t);
@@ -829,13 +829,12 @@
     padding:1.5rem 1.75rem;
     position:relative; overflow:hidden;
   }
-  html.dark .reco-card {  }
   .reco-card::after {
-    content:attr(data-glyph);
+    content:'f';
     font-family:'Instrument Serif',serif; font-style:italic;
     position:absolute; right:-0.5rem; bottom:-1.5rem;
     font-size:8rem; line-height:1;
-    color:rgba(185,200,245,0.15);
+    color:rgba(35,68,173,0.10);
     pointer-events:none; user-select:none;
   }
   .reco-kicker { font-size:0.8125rem; font-weight:600;   color:var(--text-secondary); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem; }
@@ -1004,7 +1003,7 @@
   .abo-add-brique {
     display:inline-flex; align-items:center; gap:0.4rem;
     margin-top:0.7rem; padding:0.55rem 0.9rem; min-height:40px;
-    border-radius:var(--r-btn); cursor:pointer;
+    border-radius:9999px; cursor:pointer;
     background:none; color:var(--accent-strong);
     border:1px solid var(--accent-strong);
     font-size:0.78rem; font-weight:600;
@@ -1223,7 +1222,6 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
     margin-top:0.7rem; padding-top:0.7rem; border-top:1px solid var(--border-subtle);
   }
   .deficit-panneau-txt strong { color:var(--text); font-weight:600; }
-  .sankey-head { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.875rem; }
   #sankey-wrap .sankey-title { margin-bottom:0; }
   .sankey-dl-btn { display:inline-flex; align-items:center; gap:0.375rem; font-size:0.75rem; font-weight:600; color:var(--text-secondary); background:transparent; border:1px solid var(--border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; cursor:pointer; transition:color var(--t),border-color var(--t),background var(--t); }
   .sankey-dl-btn:hover { color:var(--text); border-color:var(--border-mid); background:rgba(0,0,0,0.03); }
@@ -1324,9 +1322,9 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
   html:not(.dark) .sticky-bar { background:#FFFFFF; }
   .sticky-bar .btn-hero-primary:disabled { opacity:0.4; cursor:not-allowed; filter:grayscale(0.35); box-shadow:none; }
   /* ── Onglets Sankey simplifié / détaillé ── */
-  .sankey-tabs { display:inline-flex; gap:0.25rem; padding:0.2rem; background:rgba(0,0,0,0.05); border-radius:var(--r-btn); margin-bottom:0.875rem; }
+  .sankey-tabs { display:inline-flex; gap:0.25rem; padding:0.2rem; background:rgba(0,0,0,0.05); border-radius:9999px; margin-bottom:0.875rem; }
   html.dark .sankey-tabs { background:rgba(255,255,255,0.07); }
-  .sankey-tab { font-size:0.75rem; font-weight:600; color:var(--text-muted); background:transparent; border:none; border-radius:var(--r-btn); padding:0.3rem 0.85rem; cursor:pointer; transition:color var(--t),background var(--t); }
+  .sankey-tab { font-size:0.75rem; font-weight:600; color:var(--text-muted); background:transparent; border:none; border-radius:9999px; padding:0.3rem 0.85rem; cursor:pointer; transition:color var(--t),background var(--t); }
   .sankey-tab:hover { color:var(--text-secondary); }
   .sankey-tab.active { background:var(--bg-elevated); color:var(--text); box-shadow:0 1px 3px rgba(28,25,23,0.10); }
   html.dark .sankey-tab.active { background:rgba(255,255,255,0.14); color:#fff; }
@@ -1417,7 +1415,7 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
           <div class="brick-card">
             <div class="brick-kicker">Ton mois, poste par poste</div>
             <h2 class="brick-title">Posons ton mois à plat.</h2>
-            <p class="brick-subtitle">Des ordres de grandeur suffisent : un chiffre approximatif vaut mieux que pas de chiffre du tout. Rien n'est figé, tu pourras tout reprendre.</p>
+            <p class="brick-subtitle">Des ordres de grandeur suffisent&nbsp;: un chiffre approximatif vaut mieux que pas de chiffre du tout. Rien n'est figé, tu pourras tout reprendre.</p>
 
             <!-- ═══ SECTION 1 · Ce qui rentre ═══ -->
             <div class="form-section s-in">
@@ -1457,7 +1455,7 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
                   <span class="badge-prefilled" id="badge-loyer" style="display:none;">Pré-rempli</span>
                 </label>
                 <input type="number" id="f-loyer" class="field-input" placeholder="750" min="0" inputmode="numeric" />
-                <p class="field-hint">Charges comprises. Un crédit immobilier se déclare à l'étape suivante, pas ici : sinon il compte deux fois.</p>
+                <p class="field-hint">Charges comprises. Un crédit immobilier se déclare à l'étape suivante, pas ici&nbsp;: sinon il compte deux fois.</p>
                 <button class="fourchette-link" id="loyer-ajouter-link" style="display:none;font-size:0.75rem;color:var(--text-faint);" onclick="showLoyerField()">Ajouter quand même</button>
               </div>
 
@@ -1476,7 +1474,7 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
               <div class="field-group">
                 <label class="field-label" for="f-transport">Transport<span class="u-sr"> en euros</span></label>
                 <input type="number" id="f-transport" class="field-input" placeholder="0" min="0" inputmode="numeric" />
-                <p class="field-hint">Abonnement, carburant, péages. Ni le crédit auto ni l'assurance : ils ont leur ligne.</p>
+                <p class="field-hint">Abonnement, carburant, péages. Ni le crédit auto ni l'assurance&nbsp;: ils ont leur ligne.</p>
               </div>
             </div>
 
@@ -1601,7 +1599,7 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
             <div id="dettes-confirm-bar" style="display:none;margin-bottom:1.25rem;">
               <div class="insight-card" style="padding:1rem 1.25rem;">
                 <div class="insight-kicker">Depuis ton questionnaire</div>
-                <div class="insight-figure" style="font-size:0.9rem;">On a détecté des dettes dans ton profil. <em>C'est bien ta situation actuelle ?</em></div>
+                <div class="insight-figure" style="font-size:0.9rem;">On a détecté des dettes dans ton profil. <em>C'est bien ta situation actuelle&nbsp;?</em></div>
                 <div style="display:flex;gap:0.625rem;margin-top:0.75rem;">
                   <button class="btn-hero-primary" style="padding:0.4rem 1rem;font-size:0.8rem;" onclick="document.getElementById('dettes-confirm-bar').style.display='none'">Oui, c'est ça</button>
                   <button class="btn-hero-secondary" onclick="resetDettes()">Non, je modifie</button>
@@ -1614,16 +1612,16 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
 
             <!-- Card "pas de dette" -->
             <div id="no-dette-card" style="display:none;" class="no-dette-card">
-              <span>Pas de dette : excellente base. Tu peux quand même ajouter si tu en as oublié une.</span>
+              <span>Pas de dette&nbsp;: excellente base. Tu peux quand même ajouter si tu en as oublié une.</span>
             </div>
 
             <!-- Info pour dettes oubliées dans l'onboarding -->
             <div style="margin-top:0.75rem;">
               <button class="dette-oublie-link" onclick="toggleOublieTip()">
-                Tu as oublié quelque chose dans l'onboarding ?
+                Tu as oublié quelque chose dans le questionnaire&nbsp;?
               </button>
               <div class="dette-oublie-tip" id="dette-oublie-tip">
-                Pas de problème : le bouton ci-dessous te permet d'ajouter n'importe quel type de crédit ou engagement. Tout sera pris en compte dans l'analyse.
+                Pas de problème&nbsp;: le bouton ci-dessous te permet d'ajouter n'importe quel type de crédit ou engagement. Tout sera pris en compte dans l'analyse.
               </div>
             </div>
 
@@ -1654,17 +1652,15 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
 
             <!-- ═══ SANKEY — flux (héros) ═══ -->
             <div class="sankey-wrap" id="sankey-wrap">
-              <div class="sankey-head">
-                <button class="sankey-dl-btn" id="sankey-dl-btn" type="button" onclick="downloadBudgetImage()">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Télécharger
-                </button>
-              </div>
               <div class="sankey-tabs-row">
                 <div class="sankey-tabs" role="tablist" aria-label="Niveau de détail">
                   <button class="sankey-tab active" id="sankey-tab-simple" type="button" onclick="setSankeyMode('simple')">Simplifié</button>
                   <button class="sankey-tab" id="sankey-tab-detail" type="button" onclick="setSankeyMode('detail')">Détaillé</button>
                 </div>
+                <button class="sankey-dl-btn" style="margin-left:auto;order:9;" id="sankey-dl-btn" type="button" onclick="downloadBudgetImage()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Télécharger
+                </button>
 
                 <!-- N'apparaît qu'en déficit -->
                 <div class="deficit-ancre" id="deficit-ancre">
@@ -1858,7 +1854,7 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
 
     <!-- Section non-utilisés -->
     <div class="abo-non-utilises" id="abo-non-utilises">
-      <p class="abo-non-utilises-title">Lesquels n'as-tu pas utilisés ce mois-ci ?</p>
+      <p class="abo-non-utilises-title">Lesquels n'as-tu pas utilisés ce mois-ci&nbsp;?</p>
       <div id="abo-non-utilises-list" style="display:flex;flex-direction:column;gap:0.375rem;"></div>
     </div>
 
@@ -1872,10 +1868,10 @@ html.dark .modal-fin-next-cta{background:#2F55C8;}
     <!-- Conseil frais bancaires, et la brique qui va avec -->
     <div class="abo-frais-card">
       Cherche <strong>"récapitulatif annuel des frais"</strong> dans ton appli bancaire.
-      Plus de 80 €/an hors incidents ? Il est temps de comparer.
+      Plus de 80 €/an hors incidents&nbsp;? Il est temps de comparer.
       <button type="button" class="abo-add-brique" id="abo-add-ppb-btn"
               onclick="ajouterPremiersPasBancaires()">
-        Ajouter « Premiers pas bancaires » à mon parcours
+        Ajouter «&nbsp;Premiers pas bancaires&nbsp;» à mon parcours
       </button>
     </div>
 
@@ -2057,7 +2053,7 @@ function applyIntroVariant() {
   const titleEl = document.getElementById('hero-intro-title');
   const descEl  = document.getElementById('hero-intro-desc');
   if (titleEl) titleEl.innerHTML = v.intro.replace(/(\S+\s+\S+)$/, '<em>$1</em>');
-  if (descEl && v.levier) descEl.textContent = 'En moins de 10 minutes : ' + v.levier;
+  if (descEl && v.levier) descEl.textContent = 'En moins de 10 minutes : ' + v.levier.charAt(0).toLowerCase() + v.levier.slice(1);
 }
 
 
@@ -2907,26 +2903,12 @@ const EXPLICATIONS_LEVIERS = {
     suite: "Les briques <b>projets</b> de ton parcours reprennent ce calcul, projet par projet."
   },
 
-  investir_part_fixe: {
-    quoi: "Investir une part fixe, c’est verser le même montant à intervalle régulier, quoi qu’il arrive sur les marchés. On ne cherche pas le bon moment : on le lisse.",
-    toi: v => `Avec <b>${formatEuro(v.margeReelle)}</b> de capacité mensuelle, en consacrer environ 40 % représente <b>${formatEuro(Math.round(v.margeReelle * 0.4))}</b> par mois.`,
-    implique: "La régularité retire la décision, donc l’erreur de calendrier. C’est la durée qui fait le résultat, pas le montant de départ.",
-    suite: "Les briques d’<b>investissement</b> détailleront les supports et le rythme."
-  },
-
   projet_immobilier: {
     quoi: "L’accès au crédit immobilier ne dépend pas que de tes revenus : la banque regarde ta capacité d’épargne, sa régularité, et l’absence d’incidents.",
     toi: v => `Tu dégages <b>${formatEuro(v.margeReelle)}</b> par mois. C’est précisément ce chiffre qu’une banque examine : il montre ce que tu peux consacrer à une mensualité sans tendre ton budget.`,
     implique: "Ce que tu fais maintenant compte pour plus tard : les mois qui précèdent une demande de prêt sont ceux que la banque regarde.",
     suite: "La brique <b>Projet immobilier</b> pose la capacité d’emprunt et l’apport."
   },
-
-  fiscalite: {
-    quoi: "Une enveloppe fiscale (PEA, assurance-vie, PER) est un contenant. Ce que tu mets dedans reste ton choix ; l’enveloppe change la façon dont les gains sont imposés et la disponibilité de l’argent.",
-    toi: v => `À <b>${formatEuro(v.totalRev)}</b> de revenus mensuels et <b>${formatEuro(v.margeReelle)}</b> de marge, le choix de l’enveloppe commence à peser autant que le choix des supports.`,
-    implique: "Chaque enveloppe a ses conditions de durée et de retrait, et les règles évoluent. On ne choisit pas une enveloppe pour son avantage fiscal seul, mais pour l’horizon du projet.",
-    suite: "Les briques d’<b>investissement</b> et de <b>préparation de la retraite</b> reprendront chacune en détail, avec les règles à jour."
-  }
 
 };
 
@@ -2966,8 +2948,8 @@ const DIAGNOSTIC = {
   deficit_couvert: { border:'rgba(245,158,11,0.4)',    ink:'var(--orange-text)', impr:'#EA580C', kicker:'Attention',     text:"Tes charges dépassent tes revenus hors épargne. C’est ton épargne qui équilibre, ce n’est pas tenable sur le long terme." },
   tendu:           { border:'var(--etat-median)', ink:'var(--orange-text)', impr:'#EA580C', kicker:'Budget tendu',     text:"Ton budget est peu flexible. La priorité : retrouver de l’air, pas encore investir." },
   equilibre:       { border:'var(--etat-median)', ink:'#92400E', impr:'#CA8A04', kicker:'Budget équilibré', text:"Ton budget tient. L’objectif maintenant : consolider ton épargne." },
-  aise:            { border:'var(--green)',            ink:'var(--green-text)', impr:'#16A34A', kicker:'Bonne position', text:"Tu gères bien. Prochaine étape : faire travailler ton argent." },
-  confortable:     { border:'var(--green)',            ink:'var(--green-text)', impr:'#16A34A', kicker:'Bonne position', text:"Tu es en bonne position. L’étape suivante : optimiser et faire travailler ton épargne." }
+  aise:            { border:'var(--green)',            ink:'var(--green-text)', impr:'#16A34A', kicker:'Bonne position', text:"Tu gères bien. Prochaine étape : décider à quoi sert ce qu’il te reste." },
+  confortable:     { border:'var(--green)',            ink:'var(--green-text)', impr:'#16A34A', kicker:'Bonne position', text:"Ton budget dégage une vraie marge. L’étape suivante : décider à quoi elle sert." }
 };
 
 // ── Leviers adaptatifs ────────────────────────────────────────
@@ -2990,7 +2972,7 @@ function buildLeviers() {
       return `Tu \u00e9pargnes d\u00e9j\u00e0 ${formatEuro(epargneDeclaree)}/mois. C'est une excellente base (${Math.round(ratioEpargne*100)}% de tes revenus). Prochaine \u00e9tape : t'assurer que ton matelas de 3 mois est constitu\u00e9.`;
     }
     if (epargneDeclaree === 0) {
-      return `Tu as ${formatEuro(reste)}/mois disponibles. Viser ${formatEuro(objectifEpargne)}/mois en \u00e9pargne automatique est ton levier #1.`;
+      return `Tu as ${formatEuro(reste)}/mois disponibles. Viser ${formatEuro(objectifEpargne)}/mois en \u00e9pargne automatique, c\u2019est environ 20\u00a0% de tes revenus.`;
     }
     return `Tu \u00e9pargnes ${formatEuro(epargneDeclaree)}/mois (${Math.round(ratioEpargne*100)}% de tes revenus). Pour atteindre les 20%, tu pourrais viser ${formatEuro(epargneDeclaree + objectifEpargne)}/mois.`;
   }
@@ -3022,13 +3004,13 @@ function buildLeviers() {
     ],
     aise: [
       { id:'epargne_1er_mois', title:'Automatiser l\u2019\u00e9pargne d\u00e8s le 1er du mois', sub: buildEpargneLevierSub(), color:'#22C55E', cta:epargneLevierCta, ctaLabel:epargneLevierCtaLabel },
-      { id:'commencer_investir', title:'Commencer \u00e0 investir', sub:`Avec ${formatEuro(margeReelle)}/mois de marge r\u00e9elle, m\u00eame 50\u20ac/mois investi r\u00e9guli\u00e8rement cr\u00e9e un effet boule de neige.`, color:'#3F63D2' },
+      { id:'commencer_investir', title:'Regarder les placements à long terme', sub:'Une fois ton épargne de précaution complète, et seulement avec de l’argent dont tu n’auras pas besoin bientôt.', color:'#3F63D2' },
       { id:'projet_moyen_terme', title:'Anticiper un projet moyen terme', sub:'Immobilier, v\u00e9hicule, voyage : planifier maintenant facilite le financement.', color:'#3F63D2' },
     ],
     confortable: [
-      { id:'investir_part_fixe', title:'Investir une part fixe chaque mois', sub:`${formatEuro(Math.round(margeReelle * 0.4))}/mois investis r\u00e9guli\u00e8rement = un capital solide \u00e0 10 ans.`, color:'#22C55E' },
-      { id:'projet_immobilier', title:'R\u00e9fl\u00e9chir \u00e0 un projet immobilier', sub:`Avec ${formatEuro(margeReelle)}/mois de capacit\u00e9 d'\u00e9pargne, l'acc\u00e8s au cr\u00e9dit immobilier est r\u00e9aliste.`, color:'#3F63D2' },
-      { id:'fiscalite', title:'Optimiser ta fiscalit\u00e9', sub:'PEA, assurance-vie, PER : les enveloppes fiscales font une vraie diff\u00e9rence \u00e0 ce niveau de revenus.', color:'#3F63D2' },
+      { id:'epargne_1er_mois', title:'Automatiser l’épargne dès le 1er du mois', sub: buildEpargneLevierSub(), color:'#22C55E', cta:epargneLevierCta, ctaLabel:epargneLevierCtaLabel },
+      { id:'projet_immobilier', title:'Réfléchir à un projet immobilier', sub:'Si un achat te tente, calcule ce que la banque te prêterait et l’apport qu’il te faut.', color:'#3F63D2', cta:'brique-achat-immobilier.html', ctaLabel:'Brique Achat immobilier' },
+      { id:'commencer_investir', title:'Regarder les placements à long terme', sub:'Une fois ton épargne de précaution complète, et seulement avec de l’argent dont tu n’auras pas besoin bientôt.', color:'#3F63D2' },
     ],
   };
 
@@ -3511,7 +3493,7 @@ function buildRecap() {
   const items = [
     { label:'Revenus',         val: totalRev,                   color:'var(--green-text)' },
     { label:'Charges fixes',   val: budgetData.total_besoins,   color:'var(--text)' },
-    { label:'Dépenses var.',  val: budgetData.total_envies,    color:'var(--text)' },
+    { label:'Dépenses variables',  val: budgetData.total_envies,    color:'var(--text)' },
     { label:'Reste à vivre',   val: budgetData.reste_a_vivre,   color: budgetData.reste_a_vivre >= 0 ? 'var(--green-text)' : 'var(--red-text)' },
   ];
   grid.innerHTML = items.map(it => `
@@ -3544,17 +3526,20 @@ function buildReco() {
     try { const next = getNextBrick(BRICK_ID); if (next) target = next.id; } catch(e) {}
   }
 
+  // Une brique sans page ne se recommande pas. « Sortir du rouge » n'est pas encore
+  // ouverte : la gestion des dettes traite deja le decouvert, quand il y a une dette.
+  if (target && !(typeof BRICK_FILES !== 'undefined' && BRICK_FILES[target])) {
+    target = budgetData.dettes.length ? 'plan_desendettement' : null;
+  }
+  wrap.innerHTML = '';
+  budgetData.brique_recommandee = target;
   if (!target) return;
 
   const meta = (typeof BRIQUES_META !== 'undefined' ? BRIQUES_META[target] : null) || { nom: target, tagline:'' };
   const file = (typeof BRICK_FILES !== 'undefined' ? BRICK_FILES[target] : null);
 
-  budgetData.brique_recommandee = target;
-
   const dotClass = meta.pack === 'Survie & stabilité' ? 'dot-survie' : meta.pack === 'Construction & projets' ? 'dot-construction' : 'dot-invest';
-  const ctaBtn = file
-    ? `<button class="btn-hero-primary" style="display:inline-flex;" onclick="saveThenRedirect('${file}')">Commencer ${meta.nom}</button>`
-    : '';
+  const ctaBtn = `<button class="btn-hero-primary" style="display:inline-flex;" onclick="saveThenRedirect('${file}')">Commencer cette brique</button>`;
   wrap.innerHTML = `
     <div class="reco-card">
       <div class="reco-kicker">
@@ -3604,7 +3589,7 @@ function buildPrioritesPersonnalisees() {
       return `Tu \u00e9pargnes d\u00e9j\u00e0 ${formatEuro(epargneDeclaree)}/mois (${Math.round(ratioEpargneP*100)}% de tes revenus) : excellente base. Prochaine \u00e9tape : v\u00e9rifier ton matelas de 3 mois.`;
     }
     if (epargneDeclaree === 0) {
-      return `Tu as ${formatEuro(reste)}/mois disponibles. Viser ${formatEuro(objectifEpargneP)}/mois en \u00e9pargne automatique est la meilleure d\u00e9cision que tu puisses prendre.`;
+      return `Tu as ${formatEuro(reste)}/mois disponibles. Viser ${formatEuro(objectifEpargneP)}/mois en virement automatique, c\u2019est environ 20\u00a0% de tes revenus.`;
     }
     return `Tu \u00e9pargnes ${formatEuro(epargneDeclaree)}/mois (${Math.round(ratioEpargneP*100)}%). Pour atteindre 20%, vise ${formatEuro(epargneDeclaree + objectifEpargneP)}/mois.`;
   }
@@ -3632,7 +3617,7 @@ function buildPrioritesPersonnalisees() {
     deficit_couvert: [
       { num:'1', titre:'R\u00e9\u00e9quilibrer charges et revenus', sub:`Sans ton \u00e9pargne, tu serais \u00e0 ${formatEuro(Math.abs(reste))}/mois de d\u00e9ficit. Identifie les 2-3 charges les plus r\u00e9ductibles cette semaine.`, horizon:'Cette semaine', cta:null },
       { num:'2', titre:'Auditer tes abonnements et charges fixes', sub:'Chaque euro de charge fixe supprim\u00e9e = de la marge r\u00e9cup\u00e9r\u00e9e durablement.', horizon:'Ce mois', cta:null },
-      { num:'3', titre:'Construire ton \u00e9pargne de pr\u00e9caution', sub: margeReelle > 0 ? `Avec ${formatEuro(margeReelle)}/mois de marge nette, commence \u00e0 s\u00e9curiser un matelas de 1 mois de charges.` : 'D\u00e8s que tu auras r\u00e9\u00e9quilibr\u00e9, constitution d\u2019un matelas = priorit\u00e9 #1.', horizon:'Dans 1-3 mois', cta: margeReelle > 0 ? { href:'brique-fonds-urgence.html', label:'Brique \u00c9pargne de pr\u00e9caution' } : null },
+      { num:'3', titre:'Construire ton \u00e9pargne de pr\u00e9caution', sub: margeReelle > 0 ? `Avec ${formatEuro(margeReelle)}/mois de marge nette, commence \u00e0 s\u00e9curiser un matelas de 1 mois de charges.` : 'D\u00e8s que tu auras r\u00e9\u00e9quilibr\u00e9, construis une épargne d’un mois de charges.', horizon:'Dans 1-3 mois', cta: margeReelle > 0 ? { href:'brique-fonds-urgence.html', label:'Brique \u00c9pargne de pr\u00e9caution' } : null },
     ],
     tendu: [
       { num:'1', titre: buildEpargnePrioriteTitre(), sub: buildEpargnePrioriteSub(), horizon:'D\u00E8s ce mois', cta: epargnePrioriteCta },
@@ -3646,17 +3631,30 @@ function buildPrioritesPersonnalisees() {
     ],
     aise: [
       { num:'1', titre: buildEpargnePrioriteTitre(), sub: buildEpargnePrioriteSub(), horizon:'D\u00E8s ce mois', cta: epargnePrioriteCta },
-      { num:'2', titre:'Commence \u00E0 investir, m\u00EAme petit', sub:'50 \u00E0 100\u20AC/mois sur un PEA ou une assurance-vie se voit nettement sur 10 ans. Le bon moment, c\u2019est maintenant.', horizon:'Dans 1 mois' },
+      { num:'2', titre:'Regarde les placements à long terme', sub:'Une fois ton épargne de précaution complète, une petite somme placée chaque mois peut grandir sur dix ans ou plus. Elle peut aussi baisser : n’y mets jamais l’argent dont tu auras besoin bientôt.', horizon:'Après ton épargne de précaution' },
       { num:'3', titre:'Anticipe un projet \u00E0 1-3 ans', sub:'Immobilier, reconversion, projet pro : mod\u00E9liser le financement maintenant donne une direction claire \u00E0 chaque euro \u00E9pargn\u00E9.', horizon:'Dans 3 mois' },
     ],
     confortable: [
-      { num:'1', titre:`Investis ${formatEuro(Math.round(margeReelle * 0.35 / 10) * 10)}/mois de mani\u00E8re r\u00E9guli\u00E8re`, sub:'Avec ton niveau de marge, l\u2019investissement r\u00E9gulier (DCA) sur un PEA ou ETF world est l\u2019action la plus impactante sur 10 ans.', horizon:'D\u00E8s ce mois' },
-      { num:'2', titre:'Optimise tes enveloppes fiscales', sub:'PEA, assurance-vie, PER : \u00E0 ton niveau de revenus, la fiscalit\u00E9 fait une vraie diff\u00E9rence. 1h avec un conseiller peut valoir des milliers d\u2019euros.', horizon:'Ce trimestre' },
-      { num:'3', titre:'Explore l\u2019investissement immobilier', sub:`Avec ${formatEuro(margeReelle)}/mois de capacit\u00E9, l\u2019acc\u00E8s \u00E0 un cr\u00E9dit immobilier est r\u00E9aliste. La prochaine \u00E9tape : simuler ta capacit\u00E9 d\u2019emprunt.`, horizon:'Dans 3 mois' },
+      { num:'1', titre: buildEpargnePrioriteTitre(), sub: buildEpargnePrioriteSub(), horizon:'Dès ce mois', cta: epargnePrioriteCta },
+      { num:'2', titre:'Donne un but à ce qu’il te reste', sub:`Il te reste ${formatEuro(margeReelle)}/mois avant épargne. Un projet, un montant, une date : tu sauras quoi garder disponible et quoi placer plus longtemps.`, horizon:'Ce mois' },
+      { num:'3', titre:'Regarde ce que tu pourrais acheter', sub:'Si un achat immobilier te tente, calcule d’abord ce que la banque te prêterait et l’apport qu’il te faut.', horizon:'Dans 3 mois', cta:{ href:'brique-achat-immobilier.html', label:'Brique Achat immobilier' } },
     ],
   };
 
-  const priorites = prioritesConfig[situation] || prioritesConfig.equilibre;
+  let priorites = prioritesConfig[situation] || prioritesConfig.equilibre;
+
+  /* Un credit a la consommation coute plus que ce qu'une epargne rapporte :
+     tant qu'il court, il passe avant tout le reste, meme quand le budget est large. */
+  if (hasDetteRouge && situation !== 'deficit') {
+    const total = budgetData.dettes.filter(d => ['decouvert_regulier','credit_renouvelable','credit_conso'].includes(d.type))
+      .reduce((s, d) => s + (d.montant_mensuel || 0), 0);
+    priorites = [{ titre:'Rembourse d’abord ce qui coûte le plus cher',
+      sub:`${total > 0 ? `Tu verses ${formatEuro(total)}/mois pour un crédit à la consommation ou un découvert. ` : ''}Leurs intérêts dépassent ce que rapporte une épargne : garde un mois de charges de côté, puis rembourse-les en priorité.`,
+      horizon:'Dès ce mois', cta:{ href:'brique-plan-desendettement.html', label:'Brique Gestion des dettes' } }]
+      .concat({ titre:'Garde un mois de charges de côté', sub:`Soit environ ${formatEuro(budgetData.total_besoins)}. C’est ce qui t’évite un nouveau crédit au prochain imprévu.`,
+        horizon:'Dans les prochains mois', cta:{ href:'brique-fonds-urgence.html', label:'Brique Épargne de précaution' } })
+      .concat(priorites.filter(p => !/fonds-urgence/.test((p.cta || {}).href || ''))).slice(0, 3).map((p, i) => ({ ...p, num: String(i + 1) }));
+  }
 
   container.innerHTML = priorites.map(p => `
     <div class="priorite-card">
@@ -3771,20 +3769,15 @@ function openModalFin() {
     const file   = target && typeof BRICK_FILES !== 'undefined' ? BRICK_FILES[target] : null;
     const whyMessages = {
       'fonds_urgence':         'Tu as de la marge : c\'est le moment idéal pour construire ton épargne de précaution.',
-      'gestion_decouvert':     'Tes crédits pèsent sur ton budget. Cette brique t\'aide à reprendre le contrôle.',
-      'paiements_fractionnes': 'Les paiements fractionnés s\'accumulent silencieusement. Cette brique fait le point.',
-      'premiers_pas_bancaires':'Optimiser tes frais bancaires libère 15–30€/mois sans effort.',
+      'gestion_decouvert':     'Tu dépenses plus que tu ne gagnes. Cette brique t\'aide à repasser au-dessus de zéro.',
+      'plan_desendettement':   'Tes crédits pèsent sur ton budget. Cette brique les classe et te dit lequel rembourser d\'abord.',
+      'paiements_fractionnes': 'Tu as des paiements en plusieurs fois. Cette brique fait le total et les dates.',
+      'premiers_pas_bancaires':'Vérifie ce que ta banque te facture et ce dont tu te sers.',
     };
-    const briquesNoms = {
-      'fonds_urgence':         'Épargne de précaution',
-      'gestion_decouvert':     'Gestion du découvert',
-      'paiements_fractionnes': 'Paiements fractionnés',
-      'premiers_pas_bancaires':'Premiers pas bancaires',
-    };
-    const nom  = briquesNoms[target]  || 'Continuer ton parcours';
-    const why  = whyMessages[target]  || 'La prochaine étape logique de ton parcours.';
+    const nom  = (target && BRIQUES_META[target] && BRIQUES_META[target].nom) || 'Continuer ton parcours';
+    const why  = whyMessages[target]  || 'La suite de ton parcours.';
     const href = file || 'dashboard.html';
-    const cta  = file ? 'Commencer ' + nom : 'Voir mon tableau de bord';
+    const cta  = file ? 'Commencer cette brique' : 'Voir mon tableau de bord';
     nextEl.innerHTML = '<div class="modal-fin-section-label" style="margin-bottom:0.625rem;">Prochaine étape</div><div class="modal-fin-next-card"><div class="modal-fin-next-kicker">Recommandé pour toi</div><div class="modal-fin-next-name">' + nom + '</div><div class="modal-fin-next-why">' + why + '</div><button onclick="saveThenRedirect(\'' + href + '\')" class="modal-fin-next-cta" style="border:none;cursor:pointer;">' + cta + '</button></div>';
   }
   overlay.style.display = 'flex';

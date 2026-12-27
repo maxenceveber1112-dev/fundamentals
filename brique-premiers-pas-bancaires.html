@@ -26,7 +26,8 @@
   <link rel="stylesheet" href="fonts.css?v=1" />
 <style>
   /* Meme regle que les autres briques : sans elle, aucun repere au clavier. */
-  :focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px;border-radius:var(--r-sm)}
+  [tabindex="-1"]:focus{outline:none}
+  :focus-visible:not([tabindex="-1"]){outline:2px solid var(--accent-strong);outline-offset:3px;border-radius:var(--r-sm)}
 :root{
       /* Les jetons communs viennent de theme.css. Ceux qui etaient
          redeclares ici etaient sans effet : theme.css est charge apres
@@ -126,7 +127,8 @@ html.dark .hero-cream::after{color:rgba(63,99,210,.16)}
 .nt-b{padding:1.6rem 1.6rem 1.4rem;animation:fadeUp .3s var(--ease-out) both}
 .nt-h{display:flex;align-items:center;gap:.95rem;margin-bottom:1.1rem}
 .nt-e{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);
-  display:flex;align-items:center;justify-content:center;font-size:23px}
+  display:flex;align-items:center;justify-content:center;font-size:23px;
+  font-family:var(--font-display);font-style:italic;color:var(--accent-strong)}
 .nt-t b{display:block;font-family:var(--font-display);font-style:italic;font-weight:400;
   font-size:1.45rem;line-height:1.15;color:var(--text)}
 .nt-t span{display:block;font-size:.8rem;color:var(--text-muted);margin-top:.15rem}
@@ -213,7 +215,7 @@ html.dark .boucle::after{color:rgba(63,99,210,.15)}
 .chk-l{font-size:.86rem;color:var(--text);line-height:1.5;margin-bottom:.7rem}
 .chk-opts{display:flex;flex-wrap:wrap;gap:.45rem}
 .chk-o{font-family:inherit;font-size:.79rem;font-weight:500;padding:.5rem .9rem;
-  border-radius:var(--r-btn);border:1px solid var(--border-mid);background:transparent;
+  border-radius:var(--r-full);border:1px solid var(--border-mid);background:transparent;
   color:var(--text-muted);cursor:pointer;transition:all var(--t)}
 .chk-o:hover:not(:disabled){border-color:var(--border-hover);color:var(--text)}
 .chk-o:disabled{cursor:default}
@@ -234,7 +236,7 @@ html.dark .boucle::after{color:rgba(63,99,210,.15)}
 .qr-l span{display:block;font-size:.74rem;color:var(--text-faint);line-height:1.45;margin-top:.15rem}
 .qr-o{display:flex;flex-wrap:wrap;gap:.4rem}
 .opt{font-family:inherit;font-size:.81rem;font-weight:500;padding:.55rem 1rem;
-  border-radius:var(--r-btn);border:1px solid var(--border-mid);background:transparent;
+  border-radius:var(--r-full);border:1px solid var(--border-mid);background:transparent;
   color:var(--ink-soft);cursor:pointer;transition:all var(--t)}
 .opt:hover{border-color:var(--border-hover);color:var(--text)}
 .opt.on{background:var(--accent-soft);border-color:var(--accent-strong);color:var(--text);font-weight:600}
@@ -353,7 +355,7 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
 
 /* ═══ Barre + panneau ═══ */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;
-  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  background:var(--bg);
   
   border-top:1px solid var(--border-subtle)}
 .sticky-in{max-width:1080px;margin:0 auto;padding:.85rem 2rem;display:flex;align-items:center;gap:1.25rem}
@@ -368,6 +370,12 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
   padding:1.2rem 1.25rem}
 .side-k{font-size:0.8125rem;font-weight:600;
   color:var(--text-muted);margin-bottom:.9rem}
+.side-tete{display:flex;align-items:center;gap:.85rem;margin-bottom:.8rem}
+.side-tete .side-k{margin:0}
+.side-anneau{position:relative;width:56px;height:56px;flex:0 0 auto}
+.side-anneau circle{transition:stroke-dashoffset .8s var(--ease-out)}
+.side-anneau span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.8125rem;font-weight:700;color:var(--accent-strong)}
 .side-step{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem .4rem;margin-left:-.4rem}
 /* Les etapes franchies se recliquent : ce sont des <button>, atteignables
    au clavier. On neutralise ce que le navigateur pose de lui-meme, et le
@@ -415,6 +423,10 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
 @media(max-width:900px){
   .brique-2col-wrapper{grid-template-columns:1fr;gap:1.1rem;padding:1rem 1rem 7rem}
   .brique-side-panel{position:static;order:-1}
+  /* Sur telephone, l'anneau suffit : la liste repoussait la question hors de l'ecran. */
+  #side-steps{display:none}
+  .side-tete{margin:0}
+  .side:first-child{padding:.7rem 1rem}
   .hero-cream{padding:1.75rem 1.35rem 1.6rem}
   .h1{font-size:1.7rem}
   .qr{grid-template-columns:1fr;gap:.6rem;padding:.95rem 1.1rem}
@@ -486,12 +498,12 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
             <div class="gain"><span class="gain-n">1</span><span class="gain-t">
               Ce qu&rsquo;une banque te fournit vraiment, <b>en fran&ccedil;ais</b>.</span></div>
             <div class="gain"><span class="gain-n">2</span><span class="gain-t">
-              Ce dont <b>toi</b> tu as besoin &mdash; et ce dont tu n&rsquo;as pas besoin.</span></div>
+              Ce dont <b>toi</b> tu as besoin, et ce dont tu n&rsquo;as pas besoin.</span></div>
             <div class="gain"><span class="gain-n">3</span><span class="gain-t">
               Comment ta banque te regarde, et <b>pourquoi &ccedil;a comptera</b> plus tard.</span></div>
           </div>
           <p class="kick" style="margin:.5rem 0 .75rem">Qu&rsquo;est-ce qui t&rsquo;am&egrave;ne&nbsp;?</p>
-          <div class="q-opts" id="motifs" style="margin-bottom:1.75rem"></div>
+          <div id="motifs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem"></div>
           <button type="button" class="btn-hero" onclick="goToScreen(1)">Commencer par les bases
           </button>
         </div></div>
@@ -499,7 +511,6 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
 
       <section class="screen" id="screen-1">
         <div>
-          <p class="kick" style="margin-bottom:.4rem">&Eacute;tape 1 &middot; Toi</p>
           <h2 class="h2" tabindex="-1">Parlons de ta vie,<br>pas de ton contrat.</h2>
           <p class="sub">Aucune question technique, et on ne redemande pas ce qu&rsquo;on sait
             d&eacute;j&agrave;. Ton portrait se remplit &agrave; c&ocirc;t&eacute;.</p>
@@ -509,7 +520,6 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
 
       <section class="screen" id="screen-2">
         <div>
-          <p class="kick" style="margin-bottom:.4rem">&Eacute;tape 2 &middot; Comprendre</p>
           <h2 class="h2" tabindex="-1">Tout tourne autour<br>d&rsquo;une seule chose.</h2>
           <p class="sub">Cinq notions, une &agrave; la fois. Deux minutes en tout,
             et tu peux passer &agrave; la suite quand tu veux.</p>
@@ -528,7 +538,7 @@ html.dark .reco::after{color:rgba(63,99,210,.13)}
     </div>
 
     <aside class="brique-side-panel">
-      <div class="side"><p class="side-k">O&ugrave; tu en es</p><div id="side-steps"></div></div>
+      <div class="side"><div class="side-tete"><div class="side-anneau"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="var(--track)" stroke-width="4"/><circle id="bpc-ring-fill" cx="28" cy="28" r="23" fill="none" stroke="var(--accent-strong)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 28 28)"/></svg><span id="bpc-ring-pct"></span></div><p class="side-k">O&ugrave; tu en es</p></div><div id="side-steps"></div></div>
       <div class="side" id="side-portrait" style="display:none">
         <p class="side-k">Ton portrait</p><div id="portrait"></div>
       </div>
@@ -893,13 +903,11 @@ function majPortrait() {
   const lignes = QUESTIONS.map(function (q) {
     const v = A[q.cle];
     const p = v && PORTRAIT[q.cle] ? PORTRAIT[q.cle][v] : null;
-    return '<div class="pt-i' + (p ? ' on' : '') + '">' +
-      '<span class="pt-m">' + (p ? '&#10003;' : '·') + '</span>' +
-      '<span class="pt-t">' + (p ? '<b>' + p + '</b>' : '—') + '</span></div>';
+    return p ? '<div class="pt-i on"><span class="pt-m">&#10003;</span><span class="pt-t"><b>' + p + '</b></span></div>' : '';
   }).join('');
   const rien = !QUESTIONS.some(function (q) { return !!A[q.cle]; });
   document.getElementById('portrait').innerHTML = rien
-    ? '<p class="pt-vide">Il se remplit à chaque réponse.</p>' + lignes
+    ? '<p class="pt-vide">Il se remplit à chaque réponse.</p>'
     : lignes;
 }
 
@@ -985,7 +993,6 @@ function buildScreen3() {
   const jeune = A.statut === 'lycee' || A.statut === 'etudiant';
 
   let html = '<div>' +
-    '<p class="kick" style="margin-bottom:.4rem">Étape 3 · Ce qui te va</p>' +
     '<h2 class="h2" tabindex="-1">Les trois cartes,<br>et celle qui te correspond.</h2></div>';
 
   html += '<div class="cartes">' + ['aut','imm','dif'].map(function (k) {
@@ -1087,7 +1094,6 @@ function buildScreen4() {
   if (!encoreLa) engagementChoisi = engagementParDefaut();
 
   let html = '<div>' +
-    '<p class="kick" style="margin-bottom:.4rem">Étape 4 · La suite</p>' +
     '<h2 class="h2" tabindex="-1">Six rendez-vous,<br>sur toute une vie.</h2>' +
     '<p class="sub">Tu es au premier. Les autres arriveront, et ce que tu fais maintenant les prépare.</p></div>';
 
@@ -1190,6 +1196,7 @@ function revenirEtape(n) {
 }
 
 function majSide() {
+  majAnneau(ecran + 1, ETAPES.length);
   document.getElementById('side-steps').innerHTML = ETAPES.map(function (l, i) {
     const cls = i < ecran ? 'done' : (i === ecran ? 'now' : '');
     const franchie = i < ecran;

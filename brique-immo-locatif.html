@@ -222,7 +222,7 @@ html.dark .s6-suggest-text strong { color:#8FA7EC; }
 
 /* §1.10 — un mot en petites capitales, pas une gelule. */
 .s6-badge-estime {
-  font-size:0.8125rem; font-weight:700; 
+  font-size:0.7rem; font-weight:600; 
    color:var(--green-text);
   vertical-align:middle;
 }
@@ -341,7 +341,7 @@ html.dark .s6-gestion-input-inner { background:rgba(255,255,255,0.04); }
 /* §1.10 — l'etat se lit a la couleur ; l'animation le signale deja. */
 .pulse-badge {
   font-size:0.7rem; font-weight:600;
-  
+  padding:0.2rem 0.6rem; border-radius:999px;
 }
 
 .badge-green { background:rgba(16,185,129,0.15); color:var(--green-text); border:1px solid rgba(16,185,129,0.3); }
@@ -353,10 +353,6 @@ html.dark .s6-gestion-input-inner { background:rgba(255,255,255,0.04); }
    en theme clair et 4,03 en theme sombre. Le jeton bascule avec le theme. */
 .badge-red { background:rgba(239,68,68,0.15); color:var(--red-text); border:1px solid rgba(239,68,68,0.3); }
 
-@keyframes pulse-badge {
-  0%, 100% { opacity:1; }
-  50% { opacity:0.7; }
-}
 
 
 /* Rendement unified card */
@@ -530,7 +526,7 @@ html.dark .s6-info-card { background:rgba(255,255,255,0.04); border-color:rgba(2
 /* Watermark parallax */
 .locatif-watermark {
   position:absolute; right:-20px; bottom:-20px;
-  width:180px; height:180px; pointer-events:none;
+  width:180px; height:180px; pointer-events:none; z-index:0;
   transition:transform 0.1s ease-out; color:var(--text);
 }
 
@@ -624,7 +620,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
   <link rel="stylesheet" href="chargement.css?v=1" />
   <noscript><style>.ec{display:none}</style></noscript>
 </head>
-<body data-brick-name="Achat immobilier">
+<body data-brick-name="Investissement locatif">
 <!-- Écran de chargement — voir chargement.css / chargement.js -->
 <div class="ec" id="ec-chargement" role="status" aria-live="polite" aria-busy="true">
   <div class="ec-marque" aria-hidden="true">f</div>
@@ -928,7 +924,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               <!-- 2D: Reste à vivre -->
               <div class="z2-rav-wrap">
                 <div class="z2-rav" id="z2-rav">
-                  Reste à vivre<span class="glossary-info"><span class="gi-icon">i</span><span class="gi-tip">Ce qu'il te reste après charges, crédits et mensualité immo.</span></span> avec crédit immo : <strong id="z2-rav-val">--</strong>
+                  Reste à vivre<span class="glossary-info"><span class="gi-icon">i</span><span class="gi-tip">Ce qu'il te reste après charges, crédits et mensualité immo.</span></span> avec crédit immo&nbsp;: <strong id="z2-rav-val">--</strong>
                 </div>
               </div>
 
@@ -937,7 +933,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                 <span class="cb-banner-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 </span>
-                <div class="cb-banner-text"><strong>Montant calculé sans apport.</strong> L'écran suivant ajoute ton apport pour obtenir ton budget total : les banques demandent ~10% minimum.</div>
+                <div class="cb-banner-text"><strong>Montant calculé sans apport.</strong> L'écran suivant ajoute ton apport pour obtenir ton budget total&nbsp;: les banques demandent ~10% minimum.</div>
               </div>
             </div>
             </div><!-- /z2-dashboard-card -->
@@ -1028,13 +1024,13 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               <div class="field-group">
                 <label class="field-label" for="input-aide-famille">Autres apports <span style="font-weight:400;color:var(--text-faint);font-size:0.72rem;">(facultatif)</span></label>
                 <div class="euro-wrap"><input type="number" id="input-aide-famille" class="field-input" placeholder="ex : don familial..." min="0" inputmode="numeric"/><span class="euro-suffix">€</span></div>
-                <div style="font-size:0.7rem;color:var(--text-faint);margin-top:0.35rem;">Don familial, héritage, aide à l'investissement : viendra s'ajouter à ton apport mobilisable.</div>
+                <div style="font-size:0.7rem;color:var(--text-faint);margin-top:0.35rem;">Don familial, héritage, aide à l'investissement&nbsp;: viendra s'ajouter à ton apport mobilisable.</div>
               </div>
             </div>
 
             <!-- Modifier hypothèses -->
             <div style="margin-top:0.75rem;">
-              <button class="params-toggle" onclick="toggleHypotheses()">Modifier les hypothèses ▸</button>
+              <button class="params-toggle" onclick="toggleHypotheses()">Modifier les hypothèses</button>
               <div class="params-body" id="hypotheses-body">
                 <div class="field-group">
                   <label class="field-label" for="input-epargne-bloquee" style="font-size:0.78rem;">Épargne bloquée ou non mobilisable</label>
@@ -1121,7 +1117,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                 </div>
                 <div class="s4-field-card" data-input="input-frais-garantie" onclick="s4EditField(this)">
                   <div class="s4-field-label"><button class="glossary-term" onclick="event.stopPropagation();showGlossaryPopover(this,'Garantie bancaire')" tabindex="0">Frais de garantie</button>
-                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Caution Crédit Logement : estimée à 1,2% de l'emprunt</span></span>
+                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Caution Crédit Logement&nbsp;: estimée à 1,2% de l'emprunt</span></span>
                   </div>
                   <div class="s4-field-value" id="s4-val-garantie">--</div>
                   <input aria-label="Frais de garantie, en euros" type="number" class="s4-field-input" id="input-frais-garantie" placeholder="auto" min="0" inputmode="numeric"/>
@@ -1130,7 +1126,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                 </div>
                 <div class="s4-field-card" data-input="input-frais-dossier" onclick="s4EditField(this)">
                   <div class="s4-field-label"><button class="glossary-term" onclick="event.stopPropagation();showGlossaryPopover(this,'Frais de dossier')" tabindex="0">Frais de dossier</button>
-                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Frais bancaires : estimés entre 500 et 1 000 €</span></span>
+                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Frais bancaires&nbsp;: estimés entre 500 et 1 000 €</span></span>
                   </div>
                   <div class="s4-field-value" id="s4-val-dossier">--</div>
                   <input aria-label="Frais de dossier bancaire, en euros" type="number" class="s4-field-input" id="input-frais-dossier" placeholder="auto" min="0" inputmode="numeric"/>
@@ -1174,8 +1170,8 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               </div>
               <div class="s4-result-card s4-result-card--mensuel">
                 <div class="s4-result-value" id="rc-cout-mensuel">--</div>
-                <div class="s4-result-label">Mensualité du crédit</div>
-                <div class="s4-result-sub">hors mensualité crédit</div>
+                <div class="s4-result-label">Charges par mois</div>
+                <div class="s4-result-sub">hors crédit</div>
               </div>
             </div>
 
@@ -1237,7 +1233,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                       <span class="s5-info-unit" aria-hidden="true">&euro;/m&sup2;</span>
                     </span>
                   </div>
-                  <div class="s5-info-source" id="s5-info-source">M&eacute;diane du d&eacute;partement (DVF 2024) &mdash; modifiable</div>
+                  <div class="s5-info-source" id="s5-info-source">M&eacute;diane du d&eacute;partement (DVF 2024), modifiable</div>
                 </div>
               </div>
             </div>
@@ -1319,7 +1315,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                 <span class="s6-suggest-text" id="s6-suggest-text-market">
                   On a estimé le loyer à <strong id="s6-suggest-loyer">—</strong>
                   pour <span id="s6-suggest-typo">ton bien</span> à <strong id="s6-suggest-commune">ta commune</strong>
-                  sur un ratio empirique de <strong>6 % brut annuel</strong>. Ajuste librement.
+                  en comptant <strong>6&nbsp;% du prix par an</strong>. Remplace-le par le vrai loyer si tu le connais.
                 </span>
                 <span class="s6-suggest-text" id="s6-suggest-text-step2" style="display:none;">
                   Loyer <strong>repris de l'étape 2</strong> : ajuste-le ci-dessous si tu as une meilleure estimation.
@@ -1348,7 +1344,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                     <div class="s6-charge-mini-label">
                       Assurance PNO
                       <span class="s6-badge-estime">Estimé</span>
-                      <span class="s6-gi"><span class="s6-gi-icon">ⓘ</span><span class="s6-gi-tip">Assurance Propriétaire Non Occupant : obligatoire pour les biens loués.</span></span>
+                      <span class="s6-gi"><span class="s6-gi-icon">ⓘ</span><span class="s6-gi-tip">Assurance Propriétaire Non Occupant&nbsp;: obligatoire pour les biens loués.</span></span>
                     </div>
                     <div><input aria-label="Assurance propriétaire non occupant, par mois, en euros" type="number" id="input-assurance-pno-s6" value="15" min="0" inputmode="numeric" oninput="recalcLocatif()"/></div>
                     <div class="s6-charge-unit">€/mois</div>
@@ -1422,7 +1418,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                   <div class="s6-gestion-card" id="gestion-agence" onclick="setGestionMode('agence')">
                     <div class="s6-gc-check">✓</div>
                     <div class="s6-gc-title">Gestion déléguée</div>
-                    <div class="s6-gc-desc">≈ 7 % du loyer · Confort total</div>
+                    <div class="s6-gc-desc">Environ 7 % du loyer</div>
                   </div>
                 </div>
                 <div class="s6-gestion-input-wrap" id="field-gestion-loc">
@@ -1462,7 +1458,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                       </div>
                       <div class="s6-rendement-col">
                         <div class="s6-rendement-col-label">
-                          Net <span style="font-weight:400;text-transform:none;letter-spacing:0">(après charges)</span>
+                          Net de charges
                           <span class="s6-gi"><span class="s6-gi-icon">ⓘ</span><span class="s6-gi-tip">Rendement après déduction de toutes les charges annuelles.</span></span>
                         </div>
                         <div class="s6-rendement-col-value s6-count-up" id="s6-rdt-net">--</div>
@@ -1491,7 +1487,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                   <!-- Prix hint — conditionnel cashflow<0 ou rendNet<5% -->
                   <div class="s6-prix-hint" id="s6-prix-hint" style="display:none; grid-column:1/-1;">
                     <div>
-                      <div class="s6-prix-hint-text">Pour améliorer votre rentabilité ou votre cash-flow, essayez de négocier le prix&nbsp;!</div>
+                      <div class="s6-prix-hint-text">Pour gagner en rentabilité, le prix d&rsquo;achat est ce qui se n&eacute;gocie le mieux.</div>
                       <button class="s6-prix-hint-btn" onclick="goToScreen(5)">Ajuster le prix cible</button>
                     </div>
                   </div>
@@ -1505,7 +1501,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               </div>
 
               <!-- Disclaimer fiscal — inline -->
-              <p class="s6-disclaimer">Simulation simplifiée : la fiscalité (IR, CSG, LMNP…) peut modifier significativement le résultat net.</p>
+              <p class="s6-disclaimer">Simulation simplifiée&nbsp;: la fiscalité (IR, CSG, LMNP…) peut modifier significativement le résultat net.</p>
             </div>
 
             <div class="nav-btns" style="margin-top:1.5rem;">
@@ -1566,7 +1562,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
 
               <!-- Hypothèses -->
               <div class="s7-hypotheses">
-                <span>Projection conservatrice : valorisation du bien <strong>+1 %/an</strong>, taux fixe <strong id="s7-hyp-taux">3,8 %</strong>, assurance <strong id="s7-hyp-ass">0,36 %</strong>. Ajustables aux hypothèses.</span>
+                <span>Projection conservatrice&nbsp;: valorisation du bien <strong>+1 %/an</strong>, taux fixe <strong id="s7-hyp-taux">3,8 %</strong>, assurance <strong id="s7-hyp-ass">0,36 %</strong>. Ajustables aux hypothèses.</span>
               </div>
 
               <!-- Graph patrimoine -->
@@ -1587,7 +1583,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               <!-- Scénario revente -->
               <div class="s7-revente-wrap">
                 <div class="s7-revente-head">
-                  <div class="s7-revente-title">Et si tu revends ?</div>
+                  <div class="s7-revente-title">Et si tu revends&nbsp;?</div>
                   <div class="s7-revente-year" id="s7-revente-year-display">à 10 ans</div>
                 </div>
                 <input type="range" class="s7-revente-slider" id="s7-revente-slider"
@@ -1608,9 +1604,9 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                   </div>
                 </div>
                 <div class="s7-revente-detail">
-                  <span id="s7-revente-crd"><strong>Capital restant dû :</strong> —</span>
-                  <span id="s7-revente-frais"><strong>Frais agence (5 %) :</strong> —</span>
-                  <span id="s7-revente-pv"><strong>IRPP plus-value :</strong> calculé à la revente</span>
+                  <span id="s7-revente-crd"><strong>Capital restant dû&nbsp;:</strong> —</span>
+                  <span id="s7-revente-frais"><strong>Frais agence (5 %)&nbsp;:</strong> —</span>
+                  <span id="s7-revente-pv"><strong>IRPP plus-value&nbsp;:</strong> calculé à la revente</span>
                 </div>
               </div>
 
@@ -1658,21 +1654,15 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
           </div>
           <!-- ═══ 2. SCORE GLOBAL + 4 SOUS-SCORES ═══ -->
           <div class="s8-score-card" role="region" aria-labelledby="s8-score-verdict">
-            <div class="s8-score-ring-wrap" role="img" aria-label="Score global du diagnostic" id="s8-score-ring-wrap">
+            <div class="s8-score-ring-wrap" role="img" aria-label="Repères atteints" id="s8-score-ring-wrap">
               <svg class="s8-score-ring" viewBox="0 0 140 140" aria-hidden="true">
-                <defs>
-                  <linearGradient id="s8ScoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#8FA7EC"/>
-                    <stop offset="100%" stop-color="#8FA7EC"/>
-                  </linearGradient>
-                </defs>
                 <circle class="s8-score-ring-bg" cx="70" cy="70" r="60"/>
                 <circle class="s8-score-ring-fill" id="s8-score-ring-fill" cx="70" cy="70" r="60"
                         stroke-dasharray="376.99" stroke-dashoffset="376.99"/>
               </svg>
               <div class="s8-score-ring-text">
                 <div class="s8-score-num" id="s8-score-num">--</div>
-                <div class="s8-score-base">/ 100</div>
+                <div class="s8-score-base" id="s8-score-base">sur 4</div>
               </div>
             </div>
             <div class="s8-score-body">
@@ -1680,28 +1670,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               <div class="s8-score-verdict" id="s8-score-verdict">Projet à analyser.</div>
               <div class="s8-score-desc" id="s8-score-desc">Analyse en cours…</div>
 
-              <div class="s8-subscores" id="s8-subscores" role="group" aria-label="Détail des 4 sous-scores du diagnostic">
-                <div class="s8-subscore" data-key="rentabilite">
-                  <div class="s8-subscore-label">Rentabilité</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-                <div class="s8-subscore" data-key="effort">
-                  <div class="s8-subscore-label">Financement</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-                <div class="s8-subscore" data-key="faisabilite">
-                  <div class="s8-subscore-label">Tension</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-                <div class="s8-subscore" data-key="risque">
-                  <div class="s8-subscore-label">Risque</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-              </div>
+              <div class="s8-subscores" id="s8-subscores" role="group" aria-label="Les quatre repères du projet"></div>
             </div>
           </div>
 
@@ -1789,7 +1758,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                onclick="s8ToggleVs(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();s8ToggleVs(this);}">
             <div class="s8-vs-teaser-head">
               <div class="s8-vs-teaser-body">
-                <div class="s8-vs-teaser-title">Locatif ou placement financier ?</div>
+                <div class="s8-vs-teaser-title">Locatif ou placement financier&nbsp;?</div>
                 <div class="s8-vs-teaser-hint" id="s8-vs-hint">Patrimoine créé sur 10 ans</div>
               </div>
               <svg class="s8-vs-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1820,7 +1789,7 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
                   </div>
                 </div>
                 <div class="s8-vs-verdict" id="s8-vs-verdict">Calcul en cours…</div>
-                <div class="s8-vs-note">Comparatif simplifié. Hypothèses : le crédit finance le prix et les frais de notaire, moins ton apport ; bien +1 %/an, placement 3 %/an, charges 1,5 % du prix par an, loyer constant. Hors impôts, frais de revente et impayés.</div>
+                <div class="s8-vs-note">Comparatif simplifié. Hypothèses&nbsp;: le crédit finance le prix et les frais de notaire, moins ton apport&nbsp;; bien +1 %/an, placement 3 %/an, charges 1,5 % du prix par an, loyer constant. Hors impôts, frais de revente et impayés.</div>
               </div>
             </div>
           </div>
@@ -1906,13 +1875,14 @@ html.dark .s8-bilan-locatif-cell.neg .s8-bilan-cell-value { color: #FB923C; }
               </button>
               <button type="button" class="sb2-node" data-step="6" disabled>
                 <span class="sb2-node-bullet">7</span>
-                <span class="sb2-node-content"><span class="sb2-node-label">Stratégie locatif</span></span>
+                <span class="sb2-node-content"><span class="sb2-node-label">Stratégie locative</span></span>
               </button>
               <button type="button" class="sb2-node" data-step="7" disabled>
                 <span class="sb2-node-bullet">8</span>
                 <span class="sb2-node-content"><span class="sb2-node-label">Les étapes</span></span>
               </button>
               <button type="button" class="sb2-node" data-step="8" disabled>
+                <span class="sb2-node-bullet">9</span>
                 <span class="sb2-node-content"><span class="sb2-node-label">Diagnostic final</span></span>
               </button>
             </div>
@@ -2024,7 +1994,7 @@ var S = {
   investEnabled: false,
   loyerEstime: 0, vacance: 0.5, chargesLoc: 0, taxeFoncLoc: 0,
   assurancePno: 0, gestionLoc: 0,
-  score: 0, scoreStatus: '', actions: [], nextBrick: null,
+  reperes: null, actions: [], nextBrick: null,
   ageGroup: '25_34',
   capaciteEmprunt: 0, apport: 0
 };
@@ -2115,14 +2085,17 @@ function getAutoAssurance() {
   return Math.round(cap * rate / 12);
 }
 
-function calculateRealEstateScore(st) {
-  // Score locatif global = moyenne pondérée des 4 sous-scores (rentabilité primaire).
-  var subs = s8CalcSubscores(st);
-  var score = subs.rentabilite * 0.35   // rendement net + cashflow
-            + subs.effort * 0.25        // financement (endettement, apport, capacité résiduelle)
-            + subs.faisabilite * 0.20   // tension / vacance
-            + subs.risque * 0.20;       // risque (réserve, reste à vivre)
-  return Math.round(Math.min(100, Math.max(0, score)));
+/* Les quatre reperes du projet, avec les chiffres saisis (calcul : immo-core.js). */
+function reperesDuProjet() {
+  return reperesImmo({
+    revenus: getTotalRevenus(), credits: S.credits,
+    mensualite: n(S.prixBien) > 0 ? getMensReelle() : getMensualiteCible(),
+    assurance: n(S.assurance) || getAutoAssurance(), duree: S.duree,
+    apport: getApportMobilisable(), frais: estimateAcquisitionFees(S.prixBien, S.propertyType),
+    // Ce qui reste une fois l'apport sorti : l'apport mobilisable laisse deja la reserve de cote.
+    reserve: Math.max(n(S.matelasActuel), Math.min(n(S.epargneTotale), n(S.matelasCible))), reserveCible: S.matelasCible,
+    locatif: true, loyer: S.loyerEstime, cashflow: S.cashFlow
+  });
 }
 
 function recommendNextBrick(st) {
@@ -2415,8 +2388,8 @@ var SB2_TITLES = [
   'Tu choisis ton projet.',
   'Tu fixes ta capacité.',
   'Tu fixes ton apport.',
-  'Tu intègres les vrais coûts.',
   'Tu confrontes au marché.',
+  'Tu intègres les vrais coûts.',
   'Tu valides ta stratégie.',
   'Tu connais le chemin.',
   'C’est noté.'
@@ -3012,7 +2985,7 @@ function updateSynthesePanel() {
   // Capacité mensuelle
   if (capEl) {
     if (S.mensualiteCible && S.mensualiteCible > 0) {
-      capEl.textContent = fmt(Math.round(S.mensualiteCible)) + ' \u20ac/mois';
+      capEl.textContent = fmt(Math.round(S.mensualiteCible)) + '/mois';
       if (rowCap) rowCap.classList.remove('pending');
     } else {
       capEl.textContent = txtCap();
@@ -3096,13 +3069,15 @@ function updateApport() {
   var fees = estimateAcquisitionFees(S.prixBien, S.propertyType);
   var heroSub = $('apport-hero-sub');
   if (heroSub) {
-    heroSub.textContent = 'sur ' + fmt(total) + ' d\'épargne totale : ' + fmt(mAct) + ' doivent être conservés comme épargne de précaution';
+    heroSub.textContent = 'utilisables sur ' + fmt(total) + ' d\'épargne';
   }
 
   // Dynamic precaution text
   var precText = $('apport-precaution-text');
   if (precText && total > 0) {
-    precText.textContent = 'Sur ' + fmt(total) + ' d\'épargne totale : ' + fmt(mAct) + ' doivent être conservés comme épargne de précaution.';
+    precText.textContent = protege > 0
+      ? fmt(protege) + ' restent de côté comme épargne de précaution, soit trois mois de charges.'
+      : 'Renseigne tes charges à l\'étape 3 pour savoir combien garder de côté.';
   } else if (precText) {
     precText.textContent = '';
   }
@@ -3584,7 +3559,7 @@ function recalcLocatif() {
       cfPill.textContent = 'Autofinancé';
       cfPill.className = 's6-cashflow-pill s6-pill-green';
     } else {
-      cfPill.textContent = '↗ Effort d\'épargne : ' + fmt(Math.abs(Math.round(cashFlow))) + '/mois';
+      cfPill.textContent = 'Effort d\'épargne : ' + fmt(Math.abs(Math.round(cashFlow))) + '/mois';
       cfPill.className = 's6-cashflow-pill s6-pill-amber';
     }
   }
@@ -4242,94 +4217,10 @@ function s7UpdateRevente(year) {
 
 /* ─── ÉCRAN FINAL 8 : DIAGNOSTIC (refonte commit 6b) ────────── */
 
-// Calcul des 4 sous-scores locatif (chacun /100).
-// Clés legacy conservées pour ne pas casser l'affichage/leviers, mais remappées au
-// sens locatif : rentabilite = rendement net + cashflow ; effort = Financement ;
-// faisabilite = Tension/vacance ; risque = Risque.
-function s8CalcSubscores(st) {
-  var mob = getApportMobilisable();
-  var fees = estimateAcquisitionFees(st.prixBien, st.propertyType);
-  var mensualite = getMensualiteCible();
-  var rdtNet = n(st.rendementNet);   // % — posé par recalcLocatif
-  var cashflow = n(st.cashFlow);     // €/mois
-  var vacance = n(st.vacance);       // mois/an
-
-  // RENTABILITÉ (clé 'rentabilite') — rendement net + cashflow : le cœur du locatif
-  var rentabilite = 22;
-  if (rdtNet >= 6) rentabilite += 42;
-  else if (rdtNet >= 4.5) rentabilite += 30;
-  else if (rdtNet >= 3) rentabilite += 16;
-  else if (rdtNet > 0) rentabilite += 6;
-  if (cashflow >= 0) rentabilite += 36;          // bien autofinancé
-  else if (cashflow >= -150) rentabilite += 20;  // effort d'épargne léger
-  else if (cashflow >= -300) rentabilite += 8;
-  rentabilite = Math.min(100, rentabilite);
-
-  // FINANCEMENT (clé 'effort') — endettement, apport, couverture par les loyers
-  var effort = calculateDebtRatio(st.credits, mensualite + n(st.assurance), getTotalRevenus());
-  var effortPct = effort * 100;
-  var financement = 0;
-  if (effortPct <= 33) financement += 42;
-  else if (effortPct <= 38) financement += 28; // les banques tolèrent un peu plus avec les loyers
-  else if (effortPct <= 45) financement += 14;
-  else financement += 5;
-  if (mob >= fees + 5000) financement += 33;
-  else if (mob >= fees) financement += 20;
-  else if (mob > 0) financement += 10;
-  // LOC-04 : part de la mensualité couverte par les loyers retenus (70 %)
-  var mensTotaleFin = mensualite + n(st.assurance);
-  var couvertureLoyer = mensTotaleFin > 0 ? (RENT_WEIGHT * n(st.loyerEstime)) / mensTotaleFin : 0;
-  if (couvertureLoyer >= 0.9) financement += 25;
-  else if (couvertureLoyer >= 0.6) financement += 16;
-  else if (couvertureLoyer > 0) financement += 8;
-  financement = Math.min(100, financement);
-
-  // TENSION (clé 'faisabilite') — hypothèse de vacance + zone renseignée
-  var tension = 35;
-  if (vacance <= 0.5) tension += 45;
-  else if (vacance <= 1) tension += 32;
-  else if (vacance <= 2) tension += 16;
-  if (st.codePostal && String(st.codePostal).length >= 2) tension += 20;
-  tension = Math.min(100, tension);
-
-  // RISQUE (clé 'risque') — réserve, reste à vivre, buffer de cashflow
-  var risque = 20;
-  if (st.matelasActuel >= st.matelasCible) risque += 30;
-  else if (st.matelasActuel >= st.matelasCible * 0.5) risque += 15;
-  var rav = getTotalRevenus() - st.charges - st.credits - mensualite - n(st.assurance);
-  if (rav > 1500) risque += 25;
-  else if (rav > 800) risque += 15;
-  else if (rav > 400) risque += 6;
-  if (cashflow >= 0) risque += 25;
-  else if (cashflow >= -200) risque += 12;
-  risque = Math.min(100, risque);
-
-  return {
-    faisabilite: Math.round(tension),   // affiché "Tension"
-    effort: Math.round(financement),    // affiché "Financement"
-    rentabilite: Math.round(rentabilite),
-    risque: Math.round(risque)
-  };
-}
-
-function s8GetVerdict(score) {
-  if (score >= 80) return { v: 'Investissement solide, prêt à lancer.', d: 'Rendement, financement et risque sont alignés. Tu peux passer en prospection.' };
-  if (score >= 65) return { v: 'Bon potentiel à ajuster.',     d: 'Les fondamentaux locatifs sont là. Les leviers ci-dessous amélioreront ta rentabilité ou ton cashflow.' };
-  if (score >= 50) return { v: 'Projet locatif à cadrer.',     d: 'Jouable, mais un paramètre clé (rendement, cashflow ou financement) demande à être retravaillé.' };
-  if (score >= 35) return { v: 'Rentabilité à retravailler.',  d: 'Plusieurs paramètres pèsent sur le projet. Les leviers ci-dessous peuvent inverser la tendance.' };
-  return { v: 'Projet locatif fragile.',                       d: 'En l\'état, le rendement ou le cashflow ne tiennent pas. Renforce ton apport et vise un meilleur rendement avant d\'avancer.' };
-}
-
 function buildFinalScreen() {
   syncStateFromScreen(S.currentScreen);
   if (typeof recalcLocatif === 'function') recalcLocatif(); // rafraîchit rendement/cashflow/capacité résiduelle avant le score
-  S.score = calculateRealEstateScore(S);
-  var status;
-  if (S.score >= 80) status = 'Prêt à approfondir';
-  else if (S.score >= 60) status = 'À approfondir';
-  else if (S.score >= 40) status = 'À cadrer';
-  else status = 'Projet fragile';
-  S.scoreStatus = status;
+  S.reperes = reperesDuProjet();
 
   var mob = getApportMobilisable();
   var mensualite = getMensualiteCible();
@@ -4339,63 +4230,8 @@ function buildFinalScreen() {
   var prixBien = S.prixBien || budgetTotal;
   var coutCredit = (mensualite * S.duree * 12) - borrowing;
 
-  // ====== 2. SCORE RING + SOUS-SCORES ======
-  var subs = s8CalcSubscores(S);
-  S.subscores = subs;
-  var scoreNum = $('s8-score-num');
-  if (scoreNum) scoreNum.textContent = S.score;
-  var ringWrap = $('s8-score-ring-wrap');
-  if (ringWrap) ringWrap.setAttribute('aria-label', 'Score global : ' + S.score + ' sur 100');
-  var ring = $('s8-score-ring-fill');
-  if (ring) {
-    var circ = 2 * Math.PI * 60;
-    var offset = circ * (1 - S.score / 100);
-    requestAnimationFrame(function() { ring.style.strokeDashoffset = offset; });
-  }
-  var verdict = s8GetVerdict(S.score);
-  var vEl = $('s8-score-verdict');
-  var dEl = $('s8-score-desc');
-  if (vEl) vEl.textContent = verdict.v;
-
-  var keys = ['faisabilite', 'effort', 'rentabilite', 'risque'];
-  var labels = { faisabilite: 'la tension locative', effort: 'le financement', rentabilite: 'la rentabilité', risque: 'le risque' };
-  var minKey = keys[0];
-  keys.forEach(function(k) { if (subs[k] < subs[minKey]) minKey = k; });
-  var hasWeakness = subs[minKey] < 65;
-
-  if (dEl) {
-    var descBase = verdict.d;
-    if (hasWeakness) {
-      descBase = descBase + ' Un point appelle ton attention : <strong>' + labels[minKey] + '</strong>.';
-    }
-    dEl.innerHTML = descBase;
-  }
-
-  var subContainer = $('s8-subscores');
-  var subLabels = { faisabilite: 'Tension', effort: 'Financement', rentabilite: 'Rentabilité', risque: 'Risque' };
-  if (subContainer) {
-    var subDivs = subContainer.querySelectorAll('.s8-subscore');
-    subDivs.forEach(function(d) {
-      var k = d.getAttribute('data-key');
-      var val = subs[k] || 0;
-      var cls = 'ok';
-      if (val < 50) cls = 'low';
-      else if (val < 70) cls = 'mid';
-      d.classList.remove('ok', 'mid', 'low', 'focus');
-      d.classList.add(cls);
-      var isFocus = (k === minKey && hasWeakness);
-      if (isFocus) d.classList.add('focus');
-      var fill = d.querySelector('.s8-subscore-bar-fill');
-      var valEl = d.querySelector('.s8-subscore-val');
-      if (fill) fill.style.width = val + '%';
-      if (valEl) valEl.textContent = val;
-      // a11y : annonce complète du sous-score
-      var aria = subLabels[k] + ' : ' + val + ' sur 100';
-      if (isFocus) aria += ', point d\'attention';
-      d.setAttribute('aria-label', aria);
-      d.setAttribute('role', 'img');
-    });
-  }
+  // ====== 2. REPERES ======
+  afficherReperes(S.reperes);
 
   // ====== 3. BILAN EN CHIFFRES ======
   var setVal = function(id, txt) { var e = $(id); if (e) e.textContent = txt; };
@@ -4463,7 +4299,7 @@ function buildFinalScreen() {
     mob: mob, mensualite: mensualite, borrowing: borrowing,
     fees: fees, duree: S.duree, taux: S.taux,
     prixM2: prixM2, budgetTotal: budgetTotal,
-    subs: subs, minKey: minKey
+    atteint: S.reperes.liste.reduce(function (o, r) { o[r.cle] = r.ok; return o; }, {})
   });
 
   // ====== 6. LOCATIF VS PLACEMENT ======
@@ -4490,9 +4326,9 @@ function s8BuildLeviers(ctx) {
   if (!list) return;
   var leviers = [];
 
-  // Levier durée
-  if (ctx.subs.effort < 75 && ctx.duree > 0 && ctx.duree < 30 && ctx.mensualite > 0) {
-    var newDuree = Math.min(ctx.duree + 5, 30);
+  // Levier durée : jamais au-dela des 25 ans que les banques acceptent
+  if (ctx.atteint.endettement !== true && ctx.duree > 0 && ctx.duree < 25 && ctx.mensualite > 0) {
+    var newDuree = Math.min(ctx.duree + 5, 25);
     var rNew = (ctx.taux / 12) / 100;
     var nNew = newDuree * 12;
     var newMens = ctx.borrowing > 0 && rNew > 0
@@ -4502,14 +4338,14 @@ function s8BuildLeviers(ctx) {
     if (gain > 20) {
       leviers.push({
         action: 'Allonger la durée du prêt de <strong>' + ctx.duree + ' à ' + newDuree + ' ans</strong>',
-        result: 'Mensualité <strong>– ' + fmt(Math.round(gain)) + '/mois</strong> · effort plus tenable',
+        result: 'Mensualité <strong>– ' + fmt(Math.round(gain)) + '/mois</strong>, mais plus d\'intérêts au total',
         onclick: 'openHypothesesPopup()'
       });
     }
   }
 
   // Levier apport
-  if (ctx.mob < ctx.fees + 10000) {
+  if (ctx.atteint.apport !== true) {
     var ajout = 8000;
     var rA = (ctx.taux / 12) / 100;
     var nA = ctx.duree * 12;
@@ -4520,35 +4356,34 @@ function s8BuildLeviers(ctx) {
     var gain2 = ctx.mensualite - newMens2;
     leviers.push({
       action: 'Augmenter ton apport de <strong>+ ' + fmt(ajout) + '</strong>',
-      result: 'Mensualité <strong>– ' + fmt(Math.round(gain2)) + '/mois</strong> · dossier banque renforcé',
+      result: 'Mensualité <strong>– ' + fmt(Math.round(gain2)) + '/mois</strong>, et un dossier plus solide',
       onclick: "goToScreen(3)"
     });
   }
 
   // Levier commune
   if (ctx.prixM2 > 1800) {
-    var prixCible = Math.round(ctx.prixM2 * 0.88 / 10) * 10;
     leviers.push({
       action: 'Cibler une commune voisine moins chère',
-      result: 'Prix m² ~<strong>' + fmt(prixCible) + '</strong> · même surface, budget confortable',
+      result: 'À surface égale, chaque 100 € de moins au m² baissent le prix de <strong>' + fmt(100 * (getTypoById(S.typoChoisie).surface)) + '</strong>',
       onclick: "goToScreen(4)"
     });
   }
 
   // Levier rentabilité (rendement / cashflow)
-  if (ctx.subs.rentabilite < 65 && leviers.length < 3) {
+  if (ctx.atteint.loyer !== true && leviers.length < 3) {
     leviers.push({
       action: 'Viser un <strong>meilleur rendement</strong> : prix plus bas ou loyer plus élevé',
-      result: 'Améliore ton rendement net et rapproche ton cashflow de l\'équilibre',
+      result: 'Pour que le loyer couvre le crédit et les charges',
       onclick: "goToScreen(6)"
     });
   }
 
   // Levier risque
-  if (ctx.subs.risque < 60 && leviers.length < 3) {
+  if (ctx.atteint.reserve !== true && leviers.length < 3) {
     leviers.push({
       action: 'Renforcer ton <strong>épargne de précaution</strong> avant d\'investir',
-      result: '3 mois de charges minimum · absorbe la vacance et les imprévus locatifs',
+      result: 'Trois mois de charges de côté, pour les mois sans locataire et les imprévus',
       onclick: "goToNextBrick()"
     });
   }
@@ -4557,7 +4392,7 @@ function s8BuildLeviers(ctx) {
   if (leviers.length === 0) {
     leviers.push({
       action: 'Préparer ton <strong>dossier bancaire</strong>',
-      result: 'Revenus, épargne, relevés : maximise tes chances',
+      result: 'Trois derniers bulletins de salaire, relevés de compte, avis d\'impôt',
       onclick: ''
     });
   }
@@ -4667,11 +4502,6 @@ function buildDiagnosticCards(items, effort) {
       + '</div></div>';
   });
 
-  // Score bar
-  var scoreBar = $('diag-score-bar-fill');
-  if (scoreBar && S.score) {
-    scoreBar.style.width = S.score + '%';
-  }
 }
 
 function buildActions() {
@@ -4782,13 +4612,10 @@ function validerEtDashboard() {
       pnoInsurance: S.assurancePno,
       managementFees: S.gestionLoc
     },
-    scores: {
-      realEstateReadinessScore: S.score, // conservé pour compat dashboard
-      locatifScore: S.score,
-      subscores: S.subscores || null
-    },
+    reperes: { atteints: S.reperes.atteints, total: S.reperes.total,
+      liste: S.reperes.liste.map(function (r) { return { cle: r.cle, ok: r.ok }; }) },
     dashboard: {
-      status: S.scoreStatus,
+      status: S.reperes.statut,
       priorityAction1: S.actions[0] || '',
       priorityAction2: S.actions[1] || '',
       priorityAction3: S.actions[2] || '',
@@ -4801,18 +4628,16 @@ function validerEtDashboard() {
     id: 'eng_locatif_project',
     type: 'immo_locatif',
     label: 'Investissement locatif',
-    detail: 'Score ' + S.score + '/100 · ' + S.scoreStatus + (S.prixBien > 0 ? ' · Prix cible ' + fmt(prixCible) : ''),
-    montant_actuel: S.score,
-    montant_cible: 100,
+    detail: S.reperes.statut + (S.prixBien > 0 ? ' · Prix cible ' + fmt(prixCible) : ''),
     brique_id: BRICK_ID,
-    atteint: S.score >= 80
+    atteint: S.reperes.atteints === S.reperes.total
   };
 
   var insights = [];
-  if (S.score < 40) {
-    insights.push({ id: 'ins_locatif_fragile', type: 'alerte', titre: 'Projet locatif fragile', contenu: 'Ton score de préparation est de ' + S.score + '/100. ' + (S.actions[0] || 'Consolide tes bases avant d\'investir.') });
-  } else if (S.score >= 60) {
-    insights.push({ id: 'ins_locatif_ok', type: 'info', titre: 'Projet locatif en bonne voie', contenu: 'Score ' + S.score + '/100. Capacité d\'emprunt estimée : ' + fmt(borrowing) + '.' });
+  if (S.reperes.atteints <= 1) {
+    insights.push({ id: 'ins_locatif_fragile', type: 'alerte', titre: 'Projet locatif fragile', contenu: S.reperes.statut + '. ' + (S.actions[0] || 'Consolide tes bases avant d\'investir.') });
+  } else if (S.reperes.atteints >= 3) {
+    insights.push({ id: 'ins_locatif_ok', type: 'info', titre: 'Projet locatif en bonne voie', contenu: S.reperes.statut + '. Capacité d\'emprunt estimée : ' + fmt(borrowing) + '.' });
   }
 
   // Garde de quoi rouvrir la brique avec ses valeurs.
@@ -4886,7 +4711,8 @@ function validerEtDashboard() {
     }
     var chargesInput = $('input-charges');
     if (chargesInput) {
-      var ch = n(bData.chargesFixes) || n(bData.charges_fixes) || 0;
+      // La brique budget range ses depenses fixes dans total_besoins, loyer compris.
+      var ch = n(bData.total_besoins) || n(bData.chargesFixes) || n(bData.charges_fixes) || 0;
       S._prefill_charges = ch;
       if (ch > 0) { chargesInput.value = ch; S.charges = ch; S.chargesFixes = ch; }
     }
@@ -4896,7 +4722,7 @@ function validerEtDashboard() {
       // → écrit credits_mensuel dans fund_profil via completeBrickFull profileFields
       // Fallback : données budget, puis données profil brut
       var crDettes = n(profil.credits_mensuel) || 0;
-      var crBudget = n(bData.credits) || n(bData.dette_mensuelle) || 0;
+      var crBudget = n(bData.credits) || n(bData.dette_mensuelle) || (bData.dettes || []).reduce(function (s, d) { return s + n(d.montant_mensuel); }, 0);
       var cr = crDettes || crBudget;
       S._prefill_credits = cr;
       if (cr > 0) { creditsInput.value = cr; S.credits = cr; }
@@ -4988,7 +4814,7 @@ function initBannerImport(bData) {
   var hydrated = false;
   if (bData) {
     if (n(bData.revenus) > 0 || n(bData.revenus_nets) > 0) hydrated = true;
-    else if (n(bData.charges_fixes) > 0 || n(bData.chargesFixes) > 0) hydrated = true;
+    else if (n(bData.total_besoins) > 0 || n(bData.charges_fixes) > 0 || n(bData.chargesFixes) > 0) hydrated = true;
     else if (n(bData.credits) > 0 || n(bData.dette_mensuelle) > 0) hydrated = true;
   }
   if (!hydrated) return;
@@ -5145,7 +4971,7 @@ function buildPDFContent(date) {
     ['Frais de dossier', fmt(S.fraisDossier)],
     S.travauxAutres > 0 ? ['Travaux & Installation', fmt(S.travauxAutres)] : null,
     ['Coût total acquisition', fmt(coutTotal), true],
-    ['Mensualité du crédit', fmt((S.mensualiteMax||0) + (S.assuranceEmprunteur||22)) + '/mois', true]
+    ['Mensualité du crédit, assurance comprise', fmt((S.mensualiteMax||0) + (S.assuranceEmprunteur||22)) + '/mois', true]
   ].filter(Boolean));
 
   // Section Charges récurrentes
@@ -5255,9 +5081,9 @@ function buildPDFContent(date) {
   // Étape 10 — Emménager / Gérer
   var etape10Content = '';
   if (S.usage === 'locatif' || S.projectType === 'investissement_locatif') {
-    etape10Content = '<p style="font-size:0.8rem;color:#555">Consulter la brique Investissement Locatif pour gérer votre bien.</p>';
+    etape10Content = '<p style="font-size:0.8rem;color:#555">La brique Investissement locatif t\'aide à suivre ton bien.</p>';
   } else {
-    etape10Content = '<p style="font-size:0.8rem;color:#555">Consulter la brique Emménager / Déménager pour organiser votre installation.</p>';
+    etape10Content = '<p style="font-size:0.8rem;color:#555">La brique Emménager / Déménager t\'aidera à organiser ton installation.</p>';
   }
   html += pdfStep('INSTALLATION', '09', 'Emménager ou mettre en location', 'Toi',
     etape10Content,
@@ -5391,8 +5217,8 @@ function s5PickCommune(el) {
    village. Plutot que d'inventer un coefficient, on rend la valeur
    corrigeable — celui qui connait son marche la corrige, et tout ce qui en
    decoule (typologies, budget atteignable, leviers) suit. */
-var S5_SRC_DEPT = 'M&eacute;diane du d&eacute;partement (DVF 2024) &mdash; modifiable';
-var S5_SRC_MANUEL = 'Ta valeur &mdash; tout se recalcule dessus.';
+var S5_SRC_DEPT = 'M&eacute;diane du d&eacute;partement (DVF 2024), modifiable';
+var S5_SRC_MANUEL = 'Ta valeur. Tout se recalcule dessus.';
 var S5_PRIXM2_MIN = 200, S5_PRIXM2_MAX = 40000;
 
 /* L'autosauvegarde de la brique ne se declenche qu'au changement d'ecran :

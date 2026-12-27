@@ -254,7 +254,7 @@
       padding: 11px 14px;
       background: transparent;
       border: 1.5px solid var(--border-subtle);
-      border-radius:var(--r-btn);
+      border-radius:var(--r-full);
       font-size: 13.5px; font-weight: 500; color: var(--text-secondary);
       text-align: center;
       cursor: pointer;
@@ -316,7 +316,7 @@
     .pill {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 0.5rem 1rem;
-      border-radius:var(--r-btn);
+      border-radius:var(--r-full);
       border: 1px solid var(--border-subtle);
       background: transparent;
       font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
@@ -415,12 +415,8 @@
       box-shadow:none;
       transition: transform 0.15s var(--ease-out), box-shadow var(--t), filter 0.15s;
     }
-    /* Le degrade sombre est clair : du blanc dessus ne donne que 2,72. On
-       garde le degrade — c'est la couleur d'appel de l'ecran — et on encre
-       en --bg, qui donne 6,21. Meme correctif que pour --accent-strong. */
     html.dark .btn-next {
       background:var(--accent-fill);
-      color: var(--bg);
       box-shadow:none;
     }
     .btn-next:hover { transform: translateY(-2px); box-shadow:none; filter: brightness(1.05); }
@@ -480,7 +476,7 @@
     #onb-reprise { position:fixed; left:2rem; bottom:1.5rem;
       z-index:9000; display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;
       max-width:calc(100vw - 4rem);
-      padding:0.65rem 0.75rem 0.65rem 1.1rem; border-radius:var(--r-btn);
+      padding:0.65rem 0.75rem 0.65rem 1.1rem; border-radius:var(--r-full);
       background:var(--bg-elevated); border:1px solid var(--border-mid);
       box-shadow:var(--shadow-card);
       animation:fadeIn .4s ease both; }
@@ -622,7 +618,7 @@
     /* Marqueur des modules pas encore ecrits. Il prend la place de la duree :
        une duree annoncee sur un module inexistant promet un contenu pret. */
     .rv-avenir { flex:0 0 auto; font-size:11px; font-weight:600; color:var(--text-muted);
-      white-space:nowrap; padding:0.15rem 0.5rem; border-radius:var(--r-btn);
+      white-space:nowrap; padding:0.15rem 0.5rem; border-radius:9999px;
       border:1px solid var(--border-subtle); }
     .rv-item--avenir .rv-name { color:var(--text-muted); }
     .rv-note { flex:0 0 auto; font-size:11px; font-weight:600; color:var(--text-muted);
@@ -798,7 +794,7 @@
 
         <!-- Q: age_group -->
         <div class="q-block">
-          <p class="q-label">Quelle est ta tranche d&#8217;&#226;ge ?<span class="req">*</span></p>
+          <p class="q-label">Quelle est ta tranche d&#8217;&#226;ge&nbsp;?<span class="req">*</span></p>
           <div class="chip-grid age-grid" role="radiogroup" aria-label="Tranche d&#8217;&#226;ge">
             <button class="sel-item" data-q="q_age_group" data-val="15_17" role="radio" aria-checked="false">15&#8211;17 ans</button>
             <button class="sel-item" data-q="q_age_group" data-val="18_24" role="radio" aria-checked="false">18&#8211;24 ans</button>
@@ -815,7 +811,7 @@
 
         <!-- Q: status_pro -->
         <div class="q-block">
-          <p class="q-label">Quelle est ta situation actuelle ?<span class="req">*</span></p>
+          <p class="q-label">Quelle est ta situation actuelle&nbsp;?<span class="req">*</span></p>
           <div class="chip-grid" role="radiogroup" aria-label="Situation professionnelle">
             <button class="sel-item" data-q="q_status_pro" data-val="college_lycee" role="radio" aria-checked="false">Coll&#233;gien / Lyc&#233;en</button>
             <button class="sel-item" data-q="q_status_pro" data-val="etudiant" role="radio" aria-checked="false">&#201;tudiant</button>
@@ -846,12 +842,12 @@
       <div class="step" id="step-2" aria-label="Bloc 2">
         <div class="step-header">
           <p class="step-kicker">Ressenti financier</p>
-          <h2 class="step-title">Comment vis-tu ton argent ?</h2>
+          <h2 class="step-title">Comment vis-tu ton argent&nbsp;?</h2>
         </div>
 
         <!-- Q: revenu_sentiment — radio cards -->
         <div class="q-block">
-          <p class="q-label">Comment te sens-tu en fin de mois ?<span class="req">*</span></p>
+          <p class="q-label">Comment te sens-tu en fin de mois&nbsp;?<span class="req">*</span></p>
           <div class="radio-card-grid" role="radiogroup" aria-label="Ressenti financier">
             <!-- Difficile fin de mois — barres basses, rouge -->
             <button class="radio-card" data-q="q_revenu_sentiment" data-val="difficile_fin_mois" role="radio" aria-checked="false">
@@ -895,7 +891,7 @@
 
         <!-- Q: logement_situation -->
         <div class="q-block">
-          <p class="q-label">O&#249; habites-tu en ce moment ?<span class="req">*</span></p>
+          <p class="q-label">O&#249; habites-tu en ce moment&nbsp;?<span class="req">*</span></p>
           <div class="chip-grid col2" role="radiogroup" aria-label="Situation logement">
             <button class="sel-item" data-q="q_logement_situation" data-val="chez_parents" role="radio" aria-checked="false">Chez mes parents</button>
             <button class="sel-item" data-q="q_logement_situation" data-val="colocation" role="radio" aria-checked="false">En colocation</button>
@@ -912,7 +908,7 @@
         <!-- Q: logement_projet (conditional) -->
         <div class="cond" id="cond-logement-projet">
           <div class="q-block">
-            <p class="q-label">Un projet de logement dans les 12 mois ?<span class="req">*</span></p>
+            <p class="q-label">Un projet de logement dans les 12 mois&nbsp;?<span class="req">*</span></p>
             <div class="chip-grid" style="grid-template-columns:1fr" role="radiogroup" aria-label="Projet logement">
               <button class="sel-item" data-q="q_logement_projet" data-val="aucun" role="radio" aria-checked="false" style="justify-content:flex-start">Non, pas sp&#233;cialement</button>
               <button class="sel-item" data-q="q_logement_projet" data-val="je_vais_demenager" role="radio" aria-checked="false" style="justify-content:flex-start">Oui, je vais d&#233;m&#233;nager</button>
@@ -941,7 +937,7 @@
       <div class="step" id="step-3" aria-label="Bloc 3">
         <div class="step-header">
           <p class="step-kicker">Tes priorités</p>
-          <h2 class="step-title">Qu&#8217;est-ce qui compte pour toi ?</h2>
+          <h2 class="step-title">Qu&#8217;est-ce qui compte pour toi&nbsp;?</h2>
         </div>
 
         <!-- Q: objectifs (multi max 2) -->
@@ -1003,7 +999,7 @@
 
         <!-- Q: dettes_types (multi) -->
         <div class="q-block">
-          <p class="q-label">As-tu actuellement l&#8217;un de ces &#233;l&#233;ments ?<span class="req">*</span></p>
+          <p class="q-label">As-tu actuellement l&#8217;un de ces &#233;l&#233;ments&nbsp;?<span class="req">*</span></p>
           <p class="q-hint">Plusieurs choix possibles</p>
           <div class="chip-grid col2" role="group" aria-label="Types de dettes">
             <button class="sel-item" data-q="q_dettes_types" data-val="decouvert_regulier" role="checkbox" aria-checked="false" data-excl="false">D&#233;couvert r&#233;gulier</button>
@@ -1022,7 +1018,7 @@
         <!-- Q: retards_paiement (conditional) -->
         <div class="cond" id="cond-retards">
           <div class="q-block">
-            <p class="q-label">Des retards de paiement sur factures, loyers ou cr&#233;dits ?<span class="req">*</span></p>
+            <p class="q-label">Des retards de paiement sur factures, loyers ou cr&#233;dits&nbsp;?<span class="req">*</span></p>
             <div class="pill-wrap" role="radiogroup" aria-label="Retards de paiement">
               <button class="pill" data-q="q_retards_paiement" data-val="aucun" role="radio" aria-checked="false">Non, jamais</button>
               <button class="pill" data-q="q_retards_paiement" data-val="occasionnel" role="radio" aria-checked="false">De temps en temps</button>
@@ -1051,12 +1047,12 @@
       <div class="step" id="step-4" aria-label="Bloc 4">
         <div class="step-header">
           <p class="step-kicker">Épargne &amp; sécurité</p>
-          <h2 class="step-title">Derni&#232;re &#233;tape &#8212; ta s&#233;curit&#233; financi&#232;re.</h2>
+          <h2 class="step-title">Derni&#232;re &#233;tape&nbsp;: ta s&#233;curit&#233; financi&#232;re.</h2>
         </div>
 
         <!-- Q: produits_detenu (multi with montants) -->
         <div class="q-block">
-          <p class="q-label">Quels produits d&#8217;&#233;pargne poss&#232;des-tu ?<span class="req">*</span></p>
+          <p class="q-label">Quels produits d&#8217;&#233;pargne poss&#232;des-tu&nbsp;?<span class="req">*</span></p>
           <p class="q-hint">Plusieurs choix possibles</p>
 
           <div class="produit-grid" role="group" aria-label="Produits d&#233;tenus" id="produit-grid">
@@ -1067,7 +1063,7 @@
               <button class="sel-item" data-q="q_produits_detenu" data-val="livrets_seuls" role="checkbox" aria-checked="false" data-excl="false" data-has-montant="true" data-montant-key="montant_livrets" style="justify-content:flex-start">Livrets (Livret A, LDDS, LEP&#8230;)</button>
               <div class="produit-montant-row" id="montant-row-livrets">
                 <div class="produit-montant-inner">
-                  <span class="produit-montant-label">Total sur livrets :</span>
+                  <span class="produit-montant-label">Total sur livrets&nbsp;:</span>
                   <input aria-label="Total sur tes livrets, en euros" class="produit-montant-input" id="montant-livrets" type="text" inputmode="numeric" placeholder="Ex. 1 500" autocomplete="off" />
                   <span class="produit-montant-suffix">&#8364;</span>
                 </div>
@@ -1077,7 +1073,7 @@
               <button class="sel-item" data-q="q_produits_detenu" data-val="assurance_vie" role="checkbox" aria-checked="false" data-excl="false" data-has-montant="true" data-montant-key="montant_assurance_vie" style="justify-content:flex-start">Assurance-vie</button>
               <div class="produit-montant-row" id="montant-row-assurance_vie">
                 <div class="produit-montant-inner">
-                  <span class="produit-montant-label">Valeur estim&#233;e :</span>
+                  <span class="produit-montant-label">Valeur estim&#233;e&nbsp;:</span>
                   <input aria-label="Valeur estimée de ton assurance-vie, en euros" class="produit-montant-input" id="montant-assurance_vie" type="text" inputmode="numeric" placeholder="Ex. 5 000" autocomplete="off" />
                   <span class="produit-montant-suffix">&#8364;</span>
                 </div>
@@ -1100,7 +1096,7 @@
             </div>
           </div>
 
-          <p class="q-hint-amount" id="hint-montant-optionnel">Les montants sont optionnels &#8212; ils nous aident &#224; calibrer ton &#233;pargne de pr&#233;caution.</p>
+          <p class="q-hint-amount" id="hint-montant-optionnel">Les montants sont optionnels&nbsp;: ils nous aident &#224; calibrer ton &#233;pargne de pr&#233;caution.</p>
           <span class="field-error" id="e-produits" role="alert">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             S&#233;lectionne au moins une option.
@@ -1111,7 +1107,7 @@
 
         <!-- Q: confort_numerique (compact pills) -->
         <div class="q-block">
-          <p class="q-label">&#192; l&#8217;aise avec les d&#233;marches en ligne ?<span class="req">*</span></p>
+          <p class="q-label">&#192; l&#8217;aise avec les d&#233;marches en ligne&nbsp;?<span class="req">*</span></p>
           <div class="pill-wrap" role="radiogroup" aria-label="Confort num&#233;rique">
             <button class="pill" data-q="q_confort_numerique" data-val="a_l_aise" role="radio" aria-checked="false">Oui, tr&#232;s &#224; l&#8217;aise</button>
             <button class="pill" data-q="q_confort_numerique" data-val="moyen" role="radio" aria-checked="false">&#199;a va, sans plus</button>
@@ -1125,7 +1121,7 @@
 
         <!-- Q: fraude_experience (compact pills) -->
         <div class="q-block">
-          <p class="q-label">D&#233;j&#224; victime d&#8217;une arnaque li&#233;e &#224; l&#8217;argent ?<span class="req">*</span></p>
+          <p class="q-label">D&#233;j&#224; victime d&#8217;une arnaque li&#233;e &#224; l&#8217;argent&nbsp;?<span class="req">*</span></p>
           <div class="pill-wrap" role="radiogroup" aria-label="Exp&#233;rience de fraude">
             <button class="pill" data-q="q_fraude_experience" data-val="oui" role="radio" aria-checked="false">Oui</button>
             <button class="pill" data-q="q_fraude_experience" data-val="non" role="radio" aria-checked="false">Non</button>
@@ -1631,8 +1627,24 @@ function restaurerReponses(d) {
   try { updatePreview(); } catch (e) {}
 }
 
+// Depuis la page Profil : le questionnaire s'ouvre deja rempli. L'enregistrement
+// met a jour les reponses et l'ordre du parcours, sans retirer de brique commencee.
+function reprendreProfil() {
+  var p = (typeof loadFromStorage === 'function' && loadFromStorage('fund_profil')) || null;
+  if (!p) return false;
+  var reponses = {};
+  Object.keys(A).forEach(function (q) {
+    var v = p[q.slice(2)];
+    if (v !== undefined && v !== null) reponses[q] = v;
+  });
+  restaurerReponses({ reponses: reponses, montants: {
+    'montant-livrets': p.montant_livrets || '', 'montant-assurance_vie': p.montant_assurance_vie || '' } });
+  return true;
+}
+
 // Bandeau de reprise, propose une seule fois au chargement
 function proposerReprise() {
+  if (/[?&]modifier=1/.test(location.search) && reprendreProfil()) return;
   var d = lireReponses();
   if (!d) return;
   var el = document.createElement('div');
@@ -1837,33 +1849,6 @@ async function submitQuiz() {
 
 var RV_RAISONS = {};
 
-// Libelles courts pour l'echo du profil. Volontairement distincts des
-// intitules du questionnaire : ici on resume une personne, pas une question.
-var RV_ECHO = {
-  q_age_group: { '15_17':'15\u201317 ans', '18_24':'18\u201324 ans', '25_34':'25\u201334 ans',
-    '35_54':'35\u201354 ans', '55_64':'55\u201364 ans', '65_plus':'65 ans et +' },
-  q_status_pro: { college_lycee:'Lyc\u00e9en', etudiant:'\u00c9tudiant',
-    sal_ouvrier_employe:'Salari\u00e9', sal_prof_inter:'Salari\u00e9',
-    cadre_prof_lib:'Cadre', indep_tpe:'Ind\u00e9pendant',
-    chomeur_inactif:'En recherche d\u2019emploi', retraite:'Retrait\u00e9' },
-  q_logement_situation: { chez_parents:'Chez ses parents', colocation:'En colocation',
-    locataire:'Locataire', proprietaire:'Propri\u00e9taire', heberge_autre:'H\u00e9berg\u00e9' },
-  q_logement_projet: { je_vais_demenager:'D\u00e9m\u00e9nagement en vue',
-    je_veux_acheter:'Achat en projet' },
-  q_revenu_sentiment: { difficile_fin_mois:'Fins de mois difficiles',
-    juste_juste:'Fins de mois justes', a_l_aise:'\u00c0 l\u2019aise' },
-  q_objectifs: { sortir_decouvert:'Sortir du d\u00e9couvert', stabiliser_budget:'Stabiliser son budget',
-    rembourser_dettes:'Rembourser ses dettes', financer_projet_court_terme:'Financer un projet',
-    acheter_logement:'Acheter un logement', preparer_retraite:'Pr\u00e9parer la retraite',
-    investir_long_terme:'Investir sur le long terme',
-    mieux_comprendre_contrats:'Comprendre ses contrats',
-    preparer_transmission:'Pr\u00e9parer la transmission', se_reperer:'S\u2019y retrouver' },
-  q_dettes_types: { decouvert_regulier:'D\u00e9couvert r\u00e9gulier',
-    paiement_fractionne_mini_credit:'Paiements fractionn\u00e9s', credit_conso:'Cr\u00e9dit conso',
-    credit_immo:'Cr\u00e9dit immo', autre_credit:'Autre cr\u00e9dit' },
-  q_produits_detenu: { livrets_seuls:'Livrets', assurance_vie:'Assurance-vie', pea:'PEA',
-    per:'PER', immo_locatif:'Immo locatif', trading_neo_broker:'Trading', crypto:'Crypto' }
-};
 
 var RV_ECHO_MARQUE = {
   q_age_group:'\u25d4', q_status_pro:'\u25c8', q_logement_situation:'\u2302',

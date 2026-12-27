@@ -323,7 +323,7 @@
                   <input aria-label="Crédits en cours, par mois, en euros" type="number" class="z1-pill-input" id="input-credits" min="0" inputmode="numeric" placeholder="ex : 200" onblur="closePill(this)" onkeydown="if(event.key==='Enter')this.blur()"/>
                 </div>
                 <div class="z1-pill-sub" id="pill-credits-sub">
-                  <span id="pill-charges-text">+ 0 € de charges fixes</span>
+                  <span id="pill-charges-text">+ 0 € de charges fixes, hors loyer</span>
                   <button class="z1-pill-sub-link" onclick="togglePillExpand(event,'pill-credits-expand')">modifier</button>
                 </div>
                 <div class="z1-pill-expand" id="pill-credits-expand">
@@ -389,7 +389,7 @@
               <!-- 2D: Reste à vivre -->
               <div class="z2-rav-wrap">
                 <div class="z2-rav" id="z2-rav">
-                  Reste à vivre<span class="glossary-info"><span class="gi-icon">i</span><span class="gi-tip">Ce qu'il te reste après charges, crédits et mensualité immo.</span></span> avec crédit immo : <strong id="z2-rav-val">--</strong>
+                  Reste à vivre<span class="glossary-info"><span class="gi-icon">i</span><span class="gi-tip">Ce qu'il te reste après charges, crédits et mensualité immo.</span></span> avec crédit immo&nbsp;: <strong id="z2-rav-val">--</strong>
                 </div>
               </div>
 
@@ -398,7 +398,7 @@
                 <span class="cb-banner-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 </span>
-                <div class="cb-banner-text"><strong>Montant calculé sans apport.</strong> L'écran suivant ajoute ton apport pour obtenir ton budget total : les banques demandent ~10% minimum.</div>
+                <div class="cb-banner-text"><strong>Montant calculé sans apport.</strong> L'écran suivant ajoute ton apport pour obtenir ton budget total&nbsp;: les banques demandent ~10% minimum.</div>
               </div>
             </div>
             </div><!-- /z2-dashboard-card -->
@@ -489,13 +489,13 @@
               <div class="field-group">
                 <label class="field-label" for="input-aide-famille">Autres apports <span style="font-weight:400;color:var(--text-faint);font-size:0.72rem;">(facultatif)</span></label>
                 <div class="euro-wrap"><input type="number" id="input-aide-famille" class="field-input" placeholder="ex : don familial..." min="0" inputmode="numeric"/><span class="euro-suffix">€</span></div>
-                <div style="font-size:0.7rem;color:var(--text-faint);margin-top:0.35rem;">Don familial, héritage, PTZ : viendra s'ajouter à ton apport mobilisable.</div>
+                <div style="font-size:0.7rem;color:var(--text-faint);margin-top:0.35rem;">Don familial, héritage, PTZ&nbsp;: viendra s'ajouter à ton apport mobilisable.</div>
               </div>
             </div>
 
             <!-- Modifier hypothèses -->
             <div style="margin-top:0.75rem;">
-              <button class="params-toggle" onclick="toggleHypotheses()">Modifier les hypothèses ▸</button>
+              <button class="params-toggle" onclick="toggleHypotheses()">Modifier les hypothèses</button>
               <div class="params-body" id="hypotheses-body">
                 <div class="field-group">
                   <label class="field-label" for="input-epargne-bloquee" style="font-size:0.78rem;">Épargne bloquée ou non mobilisable</label>
@@ -582,7 +582,7 @@
                 </div>
                 <div class="s4-field-card" data-input="input-frais-garantie" onclick="s4EditField(this)">
                   <div class="s4-field-label"><button class="glossary-term" onclick="event.stopPropagation();showGlossaryPopover(this,'Garantie bancaire')" tabindex="0">Frais de garantie</button>
-                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Caution Crédit Logement : estimée à 1,2% de l'emprunt</span></span>
+                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Caution Crédit Logement&nbsp;: estimée à 1,2% de l'emprunt</span></span>
                   </div>
                   <div class="s4-field-value" id="s4-val-garantie">--</div>
                   <input aria-label="Frais de garantie, en euros" type="number" class="s4-field-input" id="input-frais-garantie" placeholder="auto" min="0" inputmode="numeric"/>
@@ -591,7 +591,7 @@
                 </div>
                 <div class="s4-field-card" data-input="input-frais-dossier" onclick="s4EditField(this)">
                   <div class="s4-field-label"><button class="glossary-term" onclick="event.stopPropagation();showGlossaryPopover(this,'Frais de dossier')" tabindex="0">Frais de dossier</button>
-                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Frais bancaires : estimés entre 500 et 1 000 €</span></span>
+                    <span class="field-tooltip"><span class="tooltip-icon" onclick="event.stopPropagation()">?</span><span class="tooltip-text">Frais bancaires&nbsp;: estimés entre 500 et 1 000 €</span></span>
                   </div>
                   <div class="s4-field-value" id="s4-val-dossier">--</div>
                   <input aria-label="Frais de dossier bancaire, en euros" type="number" class="s4-field-input" id="input-frais-dossier" placeholder="auto" min="0" inputmode="numeric"/>
@@ -675,8 +675,8 @@
               </div>
               <div class="s4-result-card s4-result-card--mensuel">
                 <div class="s4-result-value" id="rc-cout-mensuel">--</div>
-                <div class="s4-result-label">Mensualité propriétaire</div>
-                <div class="s4-result-sub">hors mensualité crédit</div>
+                <div class="s4-result-label">Charges par mois</div>
+                <div class="s4-result-sub">hors crédit</div>
               </div>
             </div>
 
@@ -738,7 +738,7 @@
                       <span class="s5-info-unit" aria-hidden="true">&euro;/m&sup2;</span>
                     </span>
                   </div>
-                  <div class="s5-info-source" id="s5-info-source">M&eacute;diane du d&eacute;partement (DVF 2024) &mdash; modifiable</div>
+                  <div class="s5-info-source" id="s5-info-source">M&eacute;diane du d&eacute;partement (DVF 2024), modifiable</div>
                 </div>
               </div>
             </div>
@@ -842,7 +842,7 @@
 
               <!-- Hypothèses -->
               <div class="s7-hypotheses">
-                <span>Projection conservatrice : valorisation du bien <strong>+1 %/an</strong>, taux fixe <strong id="s7-hyp-taux">3,8 %</strong>, assurance <strong id="s7-hyp-ass">0,36 %</strong>. Ajustables aux hypothèses.</span>
+                <span>Projection conservatrice&nbsp;: valorisation du bien <strong>+1 %/an</strong>, taux fixe <strong id="s7-hyp-taux">3,8 %</strong>, assurance <strong id="s7-hyp-ass">0,36 %</strong>. Ajustables aux hypothèses.</span>
               </div>
 
               <!-- Graph patrimoine -->
@@ -863,7 +863,7 @@
               <!-- Scénario revente -->
               <div class="s7-revente-wrap">
                 <div class="s7-revente-head">
-                  <div class="s7-revente-title">Et si tu revends ?</div>
+                  <div class="s7-revente-title">Et si tu revends&nbsp;?</div>
                   <div class="s7-revente-year" id="s7-revente-year-display">à 10 ans</div>
                 </div>
                 <input type="range" class="s7-revente-slider" id="s7-revente-slider"
@@ -884,9 +884,9 @@
                   </div>
                 </div>
                 <div class="s7-revente-detail">
-                  <span id="s7-revente-crd"><strong>Capital restant dû :</strong> —</span>
-                  <span id="s7-revente-frais"><strong>Frais agence (5 %) :</strong> —</span>
-                  <span id="s7-revente-pv"><strong>IRPP plus-value :</strong> exonéré (RP)</span>
+                  <span id="s7-revente-crd"><strong>Capital restant dû&nbsp;:</strong> —</span>
+                  <span id="s7-revente-frais"><strong>Frais agence (5 %)&nbsp;:</strong> —</span>
+                  <span id="s7-revente-pv"><strong>IRPP plus-value&nbsp;:</strong> exonéré (RP)</span>
                 </div>
               </div>
 
@@ -934,21 +934,15 @@
           </div>
           <!-- ═══ 2. SCORE GLOBAL + 4 SOUS-SCORES ═══ -->
           <div class="s8-score-card" role="region" aria-labelledby="s8-score-verdict">
-            <div class="s8-score-ring-wrap" role="img" aria-label="Score global du diagnostic" id="s8-score-ring-wrap">
+            <div class="s8-score-ring-wrap" role="img" aria-label="Repères atteints" id="s8-score-ring-wrap">
               <svg class="s8-score-ring" viewBox="0 0 140 140" aria-hidden="true">
-                <defs>
-                  <linearGradient id="s8ScoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#8FA7EC"/>
-                    <stop offset="100%" stop-color="#8FA7EC"/>
-                  </linearGradient>
-                </defs>
                 <circle class="s8-score-ring-bg" cx="70" cy="70" r="60"/>
                 <circle class="s8-score-ring-fill" id="s8-score-ring-fill" cx="70" cy="70" r="60"
                         stroke-dasharray="376.99" stroke-dashoffset="376.99"/>
               </svg>
               <div class="s8-score-ring-text">
                 <div class="s8-score-num" id="s8-score-num">--</div>
-                <div class="s8-score-base">/ 100</div>
+                <div class="s8-score-base" id="s8-score-base">sur 4</div>
               </div>
             </div>
             <div class="s8-score-body">
@@ -956,28 +950,7 @@
               <div class="s8-score-verdict" id="s8-score-verdict">Projet à analyser.</div>
               <div class="s8-score-desc" id="s8-score-desc">Analyse en cours…</div>
 
-              <div class="s8-subscores" id="s8-subscores" role="group" aria-label="Détail des 4 sous-scores du diagnostic">
-                <div class="s8-subscore" data-key="faisabilite">
-                  <div class="s8-subscore-label">Faisabilité</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-                <div class="s8-subscore" data-key="effort">
-                  <div class="s8-subscore-label">Effort</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-                <div class="s8-subscore" data-key="rentabilite">
-                  <div class="s8-subscore-label">Rentabilité</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-                <div class="s8-subscore" data-key="risque">
-                  <div class="s8-subscore-label">Risque</div>
-                  <div class="s8-subscore-bar"><div class="s8-subscore-bar-fill" style="width:0%"></div></div>
-                  <div class="s8-subscore-val">--</div>
-                </div>
-              </div>
+              <div class="s8-subscores" id="s8-subscores" role="group" aria-label="Les quatre repères du projet"></div>
             </div>
           </div>
 
@@ -1044,7 +1017,7 @@
                onclick="s8ToggleVs(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();s8ToggleVs(this);}">
             <div class="s8-vs-teaser-head">
               <div class="s8-vs-teaser-body">
-                <div class="s8-vs-teaser-title">Acheter ou continuer à louer ?</div>
+                <div class="s8-vs-teaser-title">Acheter ou continuer à louer&nbsp;?</div>
                 <div class="s8-vs-teaser-hint" id="s8-vs-hint">Comparatif chiffré sur 10 ans</div>
               </div>
               <svg class="s8-vs-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1075,7 +1048,7 @@
                   </div>
                 </div>
                 <div class="s8-vs-verdict" id="s8-vs-verdict">Calcul en cours…</div>
-                <div class="s8-vs-note">Comparatif simplifié. Hypothèses : le crédit finance le prix et les frais de notaire, moins ton apport ; bien +1 %/an, placement 3 %/an, charges 1,5 % du prix par an. Hors garantie, frais de revente et fiscalité.</div>
+                <div class="s8-vs-note">Comparatif simplifié. Hypothèses&nbsp;: le crédit finance le prix et les frais de notaire, moins ton apport&nbsp;; bien +1 %/an, placement 3 %/an, charges 1,5 % du prix par an. Hors garantie, frais de revente et fiscalité.</div>
               </div>
             </div>
           </div>
@@ -1164,6 +1137,7 @@
                 <span class="sb2-node-content"><span class="sb2-node-label">Les étapes</span></span>
               </button>
               <button type="button" class="sb2-node" data-step="7" disabled>
+                <span class="sb2-node-bullet">8</span>
                 <span class="sb2-node-content"><span class="sb2-node-label">Diagnostic final</span></span>
               </button>
             </div>
@@ -1251,7 +1225,7 @@ var S = {
   prixBien: 0, prixModifie: false, fraisNotaire: 0, fraisAgence: 0, fraisGarantie: 0, fraisDossier: 0,
   travauxAutres: 0,
   taxeFonciere: 0, chargesCopro: 0, assuranceHab: 0, entretien: 0,
-  score: 0, scoreStatus: '', actions: [], nextBrick: null,
+  reperes: null, actions: [], nextBrick: null,
   ageGroup: '25_34',
   capaciteEmprunt: 0, apport: 0
 };
@@ -1336,31 +1310,16 @@ function getAutoAssurance() {
   return Math.round(cap * rate / 12);
 }
 
-function calculateRealEstateScore(st) {
-  var score = 0;
-  var effort = calculateDebtRatio(st.credits, getMensualiteCible() + n(st.assurance), getTotalRevenus());
-  if (getTotalRevenus() > 0) {
-    if (effort <= 0.30) score += 25;
-    else if (effort <= 0.35) score += 15;
-    else if (effort <= 0.45) score += 5;
-  }
-  var mob = getApportMobilisable();
-  var fees = estimateAcquisitionFees(st.prixBien, st.propertyType);
-  if (mob > 0) {
-    if (mob >= fees + 5000 && st.matelasActuel >= st.matelasCible) score += 20;
-    else if (mob >= fees) score += 10;
-    else score += 5;
-  }
-  if (st.prixBien > 0 && st.taxeFonciere > 0) score += 20;
-  else if (st.prixBien > 0) score += 10;
-  else score += 5;
-  var screensVisited = 0;
-  for (var i = 1; i <= 6; i++) { if (document.getElementById('screen-' + i)) screensVisited++; }
-  score += Math.min(15, Math.round(screensVisited / 6 * 15));
-  score += 10;
-  if (st.projectType && st.horizon && st.propertyType) score += 10;
-  else if (st.projectType) score += 5;
-  return Math.min(100, score);
+/* Les quatre reperes du projet, avec les chiffres saisis (calcul : immo-core.js). */
+function reperesDuProjet() {
+  return reperesImmo({
+    revenus: getTotalRevenus(), credits: S.credits,
+    mensualite: n(S.prixBien) > 0 ? getMensReelle() : getMensualiteCible(),
+    assurance: n(S.assurance) || getAutoAssurance(), duree: S.duree,
+    apport: getApportMobilisable(), frais: estimateAcquisitionFees(S.prixBien, S.propertyType),
+    // Ce qui reste une fois l'apport sorti : l'apport mobilisable laisse deja la reserve de cote.
+    reserve: Math.max(n(S.matelasActuel), Math.min(n(S.epargneTotale), n(S.matelasCible))), reserveCible: S.matelasCible
+  });
 }
 
 function recommendNextBrick(st) {
@@ -1433,6 +1392,9 @@ function updateBudgetTags() {
     }
   });
 }
+
+/* Une residence secondaire ne remplace pas le loyer : il reste a payer. */
+function loyerConserve() { return S.projectType === 'residence_secondaire' ? n(S.loyer) : 0; }
 
 function getApportMobilisable() {
   var protectedAmount = Math.max(n(S.matelasCible), n(S.matelasActuel));
@@ -1633,8 +1595,8 @@ var SB2_TITLES = [
   'Tu choisis ton projet.',
   'Tu fixes ta capacité.',
   'Tu fixes ton apport.',
-  'Tu intègres les vrais coûts.',
   'Tu confrontes au marché.',
+  'Tu intègres les vrais coûts.',
   'Tu connais le chemin.',
   'C’est noté.'
 ];
@@ -2034,7 +1996,7 @@ function updateCapacity() {
   var credVal = $('pill-credits-val');
   if (credVal) credVal.textContent = fmt(creditsCours) + '/mois';
   var chText = $('pill-charges-text');
-  if (chText) chText.textContent = '+ ' + fmt(chargesFixes) + ' de charges fixes';
+  if (chText) chText.textContent = '+ ' + fmt(chargesFixes) + ' de charges fixes, hors loyer';
 
   // Update badges if values were modified from prefill
   updatePillBadge('input-revenus', 'badge-revenus', S._prefill_revenus);
@@ -2085,7 +2047,7 @@ function updateCapacity() {
       capitalEmpruntable = mensualiteMaxImmo * nb;
     }
     tauxEffortB = ((creditsCours + mensualiteMaxImmo + assurance) / totalRevenus) * 100;
-    resteVivreB = totalRevenus - chargesFixes - creditsCours - mensualiteMaxImmo - assurance;
+    resteVivreB = totalRevenus - chargesFixes - creditsCours - mensualiteMaxImmo - assurance - loyerConserve();
   }
 
   // Compat state
@@ -2220,7 +2182,7 @@ function updateSynthesePanel() {
   // Capacité mensuelle
   if (capEl) {
     if (S.mensualiteCible && S.mensualiteCible > 0) {
-      capEl.textContent = fmt(Math.round(S.mensualiteCible)) + ' \u20ac/mois';
+      capEl.textContent = fmt(Math.round(S.mensualiteCible)) + '/mois';
       if (rowCap) rowCap.classList.remove('pending');
     } else {
       capEl.textContent = txtCap();
@@ -2261,7 +2223,7 @@ function updateApport() {
   var bloquee = n(($('input-epargne-bloquee') || {}).value);
 
   // Auto-compute matelas cible = 3 × charges mensuelles
-  var chargesMens = n(S.charges) + n(S.credits);
+  var chargesMens = n(S.charges) + n(S.credits) + n(S.loyer);   // tant que l'achat n'est pas signe, le loyer court
   var mCib = chargesMens > 0 ? chargesMens * 3 : mAct;
   S.matelasCible = mCib;
   var matCibInput = $('input-matelas-cible');
@@ -2286,13 +2248,15 @@ function updateApport() {
   var fees = estimateAcquisitionFees(S.prixBien, S.propertyType);
   var heroSub = $('apport-hero-sub');
   if (heroSub) {
-    heroSub.textContent = 'sur ' + fmt(total) + ' d\'épargne totale : ' + fmt(mAct) + ' doivent être conservés comme épargne de précaution';
+    heroSub.textContent = 'utilisables sur ' + fmt(total) + ' d\'épargne';
   }
 
   // Dynamic precaution text
   var precText = $('apport-precaution-text');
   if (precText && total > 0) {
-    precText.textContent = 'Sur ' + fmt(total) + ' d\'épargne totale : ' + fmt(mAct) + ' doivent être conservés comme épargne de précaution.';
+    precText.textContent = protege > 0
+      ? fmt(protege) + ' restent de côté comme épargne de précaution, soit trois mois de charges.'
+      : 'Renseigne tes charges à l\'étape 3 pour savoir combien garder de côté.';
   } else if (precText) {
     precText.textContent = '';
   }
@@ -3136,82 +3100,9 @@ function s7UpdateRevente(year) {
 
 /* ─── ÉCRAN FINAL 8 : DIAGNOSTIC (refonte commit 6b) ────────── */
 
-// Calcul des 4 sous-scores (chacun /100)
-function s8CalcSubscores(st) {
-  var mob = getApportMobilisable();
-  var fees = estimateAcquisitionFees(st.prixBien, st.propertyType);
-  var mensualite = getMensualiteCible();
-
-  // FAISABILITÉ
-  var faisabilite = 30;
-  if (mob > 0) {
-    if (mob >= fees + 5000) faisabilite += 35;
-    else if (mob >= fees) faisabilite += 25;
-    else faisabilite += 10;
-  }
-  if (mensualite > 0) faisabilite += 20;
-  if (st.prixBien > 0) faisabilite += 15;
-  faisabilite = Math.min(100, faisabilite);
-
-  // EFFORT
-  var effort = calculateDebtRatio(st.credits, mensualite + n(st.assurance), getTotalRevenus());
-  var effortPct = effort * 100;
-  var effortScore;
-  if (effortPct <= 28) effortScore = 92;
-  else if (effortPct <= 33) effortScore = 75;
-  else if (effortPct <= 35) effortScore = 60;
-  else if (effortPct <= 40) effortScore = 45;
-  else if (effortPct <= 45) effortScore = 30;
-  else effortScore = 15;
-
-  // RENTABILITÉ
-  var prixBien = st.prixBien || (mob + calculateBorrowingCapacity(mensualite, st.taux, st.duree * 12));
-  var valeur10 = prixBien * Math.pow(1.01, 10);
-  var gainPotentiel = valeur10 - prixBien;
-  var rentabilite = 50;
-  if (gainPotentiel > 25000) rentabilite += 20;
-  else if (gainPotentiel > 15000) rentabilite += 12;
-  if (st.taux > 0 && st.taux <= tauxMarche(st.duree)) rentabilite += 15;
-  else if (st.taux > 0 && st.taux <= 4.2) rentabilite += 8;
-  rentabilite = Math.min(100, rentabilite);
-
-  // RISQUE
-  var risque = 30;
-  if (st.matelasActuel >= st.matelasCible) risque += 30;
-  else if (st.matelasActuel >= st.matelasCible * 0.5) risque += 15;
-  var rav = getTotalRevenus() - st.charges - st.credits - mensualite - n(st.assurance);
-  if (rav > 1500) risque += 25;
-  else if (rav > 800) risque += 15;
-  else if (rav > 400) risque += 5;
-  if (st.duree > 0 && st.duree <= 25) risque += 15;
-  else if (st.duree > 0 && st.duree <= 30) risque += 8;
-  risque = Math.min(100, risque);
-
-  return {
-    faisabilite: Math.round(faisabilite),
-    effort: Math.round(effortScore),
-    rentabilite: Math.round(rentabilite),
-    risque: Math.round(risque)
-  };
-}
-
-function s8GetVerdict(score) {
-  if (score >= 80) return { v: 'Projet solide, prêt à lancer.', d: 'Ta capacité d\'emprunt, ton apport et ton effort sont alignés. Tu peux passer en mode prospection.' };
-  if (score >= 70) return { v: 'Projet solide à ajuster.',     d: 'Les fondamentaux sont là. Vois les leviers ci-dessous pour gagner en confort.' };
-  if (score >= 55) return { v: 'Projet à cadrer.',             d: 'Le cadre est jouable mais demande des ajustements. Concentre-toi sur le point d\'attention ci-dessous.' };
-  if (score >= 40) return { v: 'Projet à retravailler.',       d: 'Plusieurs paramètres tirent ton dossier vers le bas. Les leviers ci-dessous peuvent inverser la tendance.' };
-  return { v: 'Projet à reconsidérer.',                        d: 'En l\'état, le projet est fragile. Renforce ton apport et ton épargne de précaution avant d\'avancer.' };
-}
-
 function buildFinalScreen() {
   syncStateFromScreen(S.currentScreen);
-  S.score = calculateRealEstateScore(S);
-  var status;
-  if (S.score >= 80) status = 'Prêt à approfondir';
-  else if (S.score >= 60) status = 'À approfondir';
-  else if (S.score >= 40) status = 'À cadrer';
-  else status = 'Projet fragile';
-  S.scoreStatus = status;
+  S.reperes = reperesDuProjet();
 
   var mob = getApportMobilisable();
   var mensualite = getMensualiteCible();
@@ -3221,63 +3112,8 @@ function buildFinalScreen() {
   var prixBien = S.prixBien || budgetTotal;
   var coutCredit = (mensualite * S.duree * 12) - borrowing;
 
-  // ====== 2. SCORE RING + SOUS-SCORES ======
-  var subs = s8CalcSubscores(S);
-  S.subscores = subs;
-  var scoreNum = $('s8-score-num');
-  if (scoreNum) scoreNum.textContent = S.score;
-  var ringWrap = $('s8-score-ring-wrap');
-  if (ringWrap) ringWrap.setAttribute('aria-label', 'Score global : ' + S.score + ' sur 100');
-  var ring = $('s8-score-ring-fill');
-  if (ring) {
-    var circ = 2 * Math.PI * 60;
-    var offset = circ * (1 - S.score / 100);
-    requestAnimationFrame(function() { ring.style.strokeDashoffset = offset; });
-  }
-  var verdict = s8GetVerdict(S.score);
-  var vEl = $('s8-score-verdict');
-  var dEl = $('s8-score-desc');
-  if (vEl) vEl.textContent = verdict.v;
-
-  var keys = ['faisabilite', 'effort', 'rentabilite', 'risque'];
-  var labels = { faisabilite: 'la faisabilité', effort: 'l\'effort financier', rentabilite: 'la rentabilité', risque: 'le risque' };
-  var minKey = keys[0];
-  keys.forEach(function(k) { if (subs[k] < subs[minKey]) minKey = k; });
-  var hasWeakness = subs[minKey] < 65;
-
-  if (dEl) {
-    var descBase = verdict.d;
-    if (hasWeakness) {
-      descBase = descBase + ' Un point appelle ton attention : <strong>' + labels[minKey] + '</strong>.';
-    }
-    dEl.innerHTML = descBase;
-  }
-
-  var subContainer = $('s8-subscores');
-  var subLabels = { faisabilite: 'Faisabilité', effort: 'Effort', rentabilite: 'Rentabilité', risque: 'Risque' };
-  if (subContainer) {
-    var subDivs = subContainer.querySelectorAll('.s8-subscore');
-    subDivs.forEach(function(d) {
-      var k = d.getAttribute('data-key');
-      var val = subs[k] || 0;
-      var cls = 'ok';
-      if (val < 50) cls = 'low';
-      else if (val < 70) cls = 'mid';
-      d.classList.remove('ok', 'mid', 'low', 'focus');
-      d.classList.add(cls);
-      var isFocus = (k === minKey && hasWeakness);
-      if (isFocus) d.classList.add('focus');
-      var fill = d.querySelector('.s8-subscore-bar-fill');
-      var valEl = d.querySelector('.s8-subscore-val');
-      if (fill) fill.style.width = val + '%';
-      if (valEl) valEl.textContent = val;
-      // a11y : annonce complète du sous-score
-      var aria = subLabels[k] + ' : ' + val + ' sur 100';
-      if (isFocus) aria += ', point d\'attention';
-      d.setAttribute('aria-label', aria);
-      d.setAttribute('role', 'img');
-    });
-  }
+  // ====== 2. REPERES ======
+  afficherReperes(S.reperes);
 
   // ====== 3. BILAN EN CHIFFRES ======
   var setVal = function(id, txt) { var e = $(id); if (e) e.textContent = txt; };
@@ -3323,7 +3159,7 @@ function buildFinalScreen() {
     mob: mob, mensualite: mensualite, borrowing: borrowing,
     fees: fees, duree: S.duree, taux: S.taux,
     prixM2: prixM2, budgetTotal: budgetTotal,
-    subs: subs, minKey: minKey
+    atteint: S.reperes.liste.reduce(function (o, r) { o[r.cle] = r.ok; return o; }, {})
   });
 
   // ====== 6. ACHETER VS LOUER ======
@@ -3348,9 +3184,9 @@ function s8BuildLeviers(ctx) {
   if (!list) return;
   var leviers = [];
 
-  // Levier durée
-  if (ctx.subs.effort < 75 && ctx.duree > 0 && ctx.duree < 30 && ctx.mensualite > 0) {
-    var newDuree = Math.min(ctx.duree + 5, 30);
+  // Levier durée : jamais au-dela des 25 ans que les banques acceptent
+  if (ctx.atteint.endettement !== true && ctx.duree > 0 && ctx.duree < 25 && ctx.mensualite > 0) {
+    var newDuree = Math.min(ctx.duree + 5, 25);
     var rNew = (ctx.taux / 12) / 100;
     var nNew = newDuree * 12;
     var newMens = ctx.borrowing > 0 && rNew > 0
@@ -3360,14 +3196,14 @@ function s8BuildLeviers(ctx) {
     if (gain > 20) {
       leviers.push({
         action: 'Allonger la durée du prêt de <strong>' + ctx.duree + ' à ' + newDuree + ' ans</strong>',
-        result: 'Mensualité <strong>– ' + fmt(Math.round(gain)) + '/mois</strong> · effort plus tenable',
+        result: 'Mensualité <strong>– ' + fmt(Math.round(gain)) + '/mois</strong>, mais plus d\'intérêts au total',
         onclick: 'openHypothesesPopup()'
       });
     }
   }
 
   // Levier apport
-  if (ctx.mob < ctx.fees + 10000) {
+  if (ctx.atteint.apport !== true) {
     var ajout = 8000;
     var rA = (ctx.taux / 12) / 100;
     var nA = ctx.duree * 12;
@@ -3378,27 +3214,26 @@ function s8BuildLeviers(ctx) {
     var gain2 = ctx.mensualite - newMens2;
     leviers.push({
       action: 'Augmenter ton apport de <strong>+ ' + fmt(ajout) + '</strong>',
-      result: 'Mensualité <strong>– ' + fmt(Math.round(gain2)) + '/mois</strong> · dossier banque renforcé',
+      result: 'Mensualité <strong>– ' + fmt(Math.round(gain2)) + '/mois</strong>, et un dossier plus solide',
       onclick: "goToScreen(3)"
     });
   }
 
   // Levier commune
   if (ctx.prixM2 > 1800) {
-    var prixCible = Math.round(ctx.prixM2 * 0.88 / 10) * 10;
     leviers.push({
       action: 'Cibler une commune voisine moins chère',
-      result: 'Prix m² ~<strong>' + fmt(prixCible) + '</strong> · même surface, budget confortable',
+      result: 'À surface égale, chaque 100 € de moins au m² baissent le prix de <strong>' + fmt(100 * (getTypoById(S.typoChoisie).surface)) + '</strong>',
       onclick: "goToScreen(4)"
     });
   }
 
 
   // Levier risque
-  if (ctx.subs.risque < 60 && leviers.length < 3) {
+  if (ctx.atteint.reserve !== true && leviers.length < 3) {
     leviers.push({
       action: 'Renforcer ton <strong>épargne de précaution</strong> avant d\'acheter',
-      result: '3 mois de charges minimum · sécurise ton parcours bancaire',
+      result: 'Trois mois de charges de côté, avant de signer',
       onclick: "goToNextBrick()"
     });
   }
@@ -3407,7 +3242,7 @@ function s8BuildLeviers(ctx) {
   if (leviers.length === 0) {
     leviers.push({
       action: 'Préparer ton <strong>dossier bancaire</strong>',
-      result: 'Revenus, épargne, relevés : maximise tes chances',
+      result: 'Trois derniers bulletins de salaire, relevés de compte, avis d\'impôt',
       onclick: ''
     });
   }
@@ -3515,11 +3350,6 @@ function buildDiagnosticCards(items, effort) {
       + '</div></div>';
   });
 
-  // Score bar
-  var scoreBar = $('diag-score-bar-fill');
-  if (scoreBar && S.score) {
-    scoreBar.style.width = S.score + '%';
-  }
 }
 
 function buildActions() {
@@ -3615,13 +3445,12 @@ function validerEtDashboard() {
       estimatedAcquisitionFees: fees,
       mobilizableDownPayment: mob,
       debtRatioAfterProject: effort,
-      remainingToLive: getTotalRevenus() - S.charges - S.credits - mensualite - n(S.assurance)
+      remainingToLive: getTotalRevenus() - S.charges - S.credits - mensualite - n(S.assurance) - loyerConserve()
     },
-    scores: {
-      realEstateReadinessScore: S.score
-    },
+    reperes: { atteints: S.reperes.atteints, total: S.reperes.total,
+      liste: S.reperes.liste.map(function (r) { return { cle: r.cle, ok: r.ok }; }) },
     dashboard: {
-      status: S.scoreStatus,
+      status: S.reperes.statut,
       priorityAction1: S.actions[0] || '',
       priorityAction2: S.actions[1] || '',
       priorityAction3: S.actions[2] || '',
@@ -3634,18 +3463,16 @@ function validerEtDashboard() {
     id: 'eng_real_estate_project',
     type: 'achat_immobilier',
     label: 'Achat immobilier',
-    detail: 'Score ' + S.score + '/100 · ' + S.scoreStatus + (S.prixBien > 0 ? ' · Prix cible ' + fmt(prixCible) : ''),
-    montant_actuel: S.score,
-    montant_cible: 100,
+    detail: S.reperes.statut + (S.prixBien > 0 ? ' · Prix cible ' + fmt(prixCible) : ''),
     brique_id: BRICK_ID,
-    atteint: S.score >= 80
+    atteint: S.reperes.atteints === S.reperes.total
   };
 
   var insights = [];
-  if (S.score < 40) {
-    insights.push({ id: 'ins_immo_fragile', type: 'alerte', titre: 'Projet immobilier fragile', contenu: 'Ton score de préparation est de ' + S.score + '/100. ' + (S.actions[0] || 'Consolide tes bases avant d\'acheter.') });
-  } else if (S.score >= 60) {
-    insights.push({ id: 'ins_immo_ok', type: 'info', titre: 'Projet immobilier en bonne voie', contenu: 'Score ' + S.score + '/100. Capacité d\'emprunt estimée : ' + fmt(borrowing) + '.' });
+  if (S.reperes.atteints <= 1) {
+    insights.push({ id: 'ins_immo_fragile', type: 'alerte', titre: 'Projet immobilier fragile', contenu: S.reperes.statut + '. ' + (S.actions[0] || 'Consolide tes bases avant d\'acheter.') });
+  } else if (S.reperes.atteints >= 3) {
+    insights.push({ id: 'ins_immo_ok', type: 'info', titre: 'Projet immobilier en bonne voie', contenu: S.reperes.statut + '. Capacité d\'emprunt estimée : ' + fmt(borrowing) + '.' });
   }
 
   // Garde de quoi rouvrir la brique avec ses valeurs.
@@ -3716,7 +3543,9 @@ function validerEtDashboard() {
     }
     var chargesInput = $('input-charges');
     if (chargesInput) {
-      var ch = n(bData.chargesFixes) || n(bData.charges_fixes) || 0;
+      // La brique budget range ses depenses fixes dans total_besoins, loyer compris.
+      // Le loyer part a cote : apres l'achat, la mensualite prend sa place.
+      var ch = n(bData.total_besoins) > 0 ? Math.max(0, n(bData.total_besoins) - n(bData.loyer)) : n(bData.chargesFixes) || n(bData.charges_fixes) || 0;
       S._prefill_charges = ch;
       if (ch > 0) { chargesInput.value = ch; S.charges = ch; S.chargesFixes = ch; }
     }
@@ -3726,7 +3555,7 @@ function validerEtDashboard() {
       // → écrit credits_mensuel dans fund_profil via completeBrickFull profileFields
       // Fallback : données budget, puis données profil brut
       var crDettes = n(profil.credits_mensuel) || 0;
-      var crBudget = n(bData.credits) || n(bData.dette_mensuelle) || 0;
+      var crBudget = n(bData.credits) || n(bData.dette_mensuelle) || (bData.dettes || []).reduce(function (s, d) { return s + n(d.montant_mensuel); }, 0);
       var cr = crDettes || crBudget;
       S._prefill_credits = cr;
       if (cr > 0) { creditsInput.value = cr; S.credits = cr; }
@@ -3773,7 +3602,7 @@ function validerEtDashboard() {
     var pillCredVal = $('pill-credits-val');
     if (pillCredVal && S.credits > 0) pillCredVal.textContent = fmt(S.credits) + '/mois';
     var pillChText = $('pill-charges-text');
-    if (pillChText && S.charges > 0) pillChText.textContent = '+ ' + fmt(S.charges) + ' de charges fixes';
+    if (pillChText && S.charges > 0) pillChText.textContent = '+ ' + fmt(S.charges) + ' de charges fixes, hors loyer';
 
     // BUG 1 FIX: compute capacity and update synthèse panel at init
     S.assurance = getAutoAssurance();
@@ -3818,7 +3647,7 @@ function initBannerImport(bData) {
   var hydrated = false;
   if (bData) {
     if (n(bData.revenus) > 0 || n(bData.revenus_nets) > 0) hydrated = true;
-    else if (n(bData.charges_fixes) > 0 || n(bData.chargesFixes) > 0) hydrated = true;
+    else if (n(bData.total_besoins) > 0 || n(bData.charges_fixes) > 0 || n(bData.chargesFixes) > 0) hydrated = true;
     else if (n(bData.credits) > 0 || n(bData.dette_mensuelle) > 0) hydrated = true;
   }
   if (!hydrated) return;
@@ -3970,7 +3799,7 @@ function buildPDFContent(date) {
     ['Frais de dossier', fmt(S.fraisDossier)],
     S.travauxAutres > 0 ? ['Travaux & Installation', fmt(S.travauxAutres)] : null,
     ['Coût total acquisition', fmt(coutTotal), true],
-    ['Mensualité propriétaire', fmt((S.mensualiteMax||0) + (S.assuranceEmprunteur||22)) + '/mois', true]
+    ['Mensualité du crédit, assurance comprise', fmt((S.mensualiteMax||0) + (S.assuranceEmprunteur||22)) + '/mois', true]
   ].filter(Boolean));
 
   // Section Charges récurrentes
@@ -4067,7 +3896,7 @@ function buildPDFContent(date) {
 
   // Étape 10 — Emménager / Gérer
   var etape10Content = '';
-    etape10Content = '<p style="font-size:0.8rem;color:#555">Consulter la brique Emménager / Déménager pour organiser votre installation.</p>';
+    etape10Content = '<p style="font-size:0.8rem;color:#555">La brique Emménager / Déménager t\'aidera à organiser ton installation.</p>';
   html += pdfStep('INSTALLATION', '09', 'Emménager ou mettre en location', 'Toi',
     etape10Content,
     'Sous-estimer les délais ou les coûts d\'installation.'
@@ -4200,8 +4029,8 @@ function s5PickCommune(el) {
    village. Plutot que d'inventer un coefficient, on rend la valeur
    corrigeable — celui qui connait son marche la corrige, et tout ce qui en
    decoule (typologies, budget atteignable, leviers) suit. */
-var S5_SRC_DEPT = 'M&eacute;diane du d&eacute;partement (DVF 2024) &mdash; modifiable';
-var S5_SRC_MANUEL = 'Ta valeur &mdash; tout se recalcule dessus.';
+var S5_SRC_DEPT = 'M&eacute;diane du d&eacute;partement (DVF 2024), modifiable';
+var S5_SRC_MANUEL = 'Ta valeur. Tout se recalcule dessus.';
 var S5_PRIXM2_MIN = 200, S5_PRIXM2_MAX = 40000;
 
 /* L'autosauvegarde de la brique ne se declenche qu'au changement d'ecran :

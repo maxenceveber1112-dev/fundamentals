@@ -89,7 +89,7 @@
     }
     html.dark body {
       background:radial-gradient(1100px 600px at 70% -5%, #162A6B 0%, transparent 55%),
-                  linear-gradient(180deg, #151412 0%, #100F0D 100%);
+                  linear-gradient(180deg, #151412 0%, #100F0D 100%) #100F0D;
       background-attachment: fixed;
     }
     button { cursor:pointer; background:none; border:none; font:inherit; color:inherit; }
@@ -418,7 +418,6 @@
     }
     .bq-pct { font-size:0.6875rem; color:var(--accent-strong); font-weight:600; flex-shrink:0; }
     html.dark .bq-pct { color:#8FA7EC; }
-    .bq-dash { font-size:0.6875rem; color:var(--text-faint); flex-shrink:0; }
 
     /* Compat legacy (non utilisé mais évite erreur) */
 
@@ -475,20 +474,6 @@
     html.dark .mb-ens-tete { color:#B9C8F5; }
     .mb-ens-chevron { flex:0 0 auto; transition:transform var(--t) var(--ease-out); }
     .mb-ens.ouvert .mb-ens-chevron { transform:rotate(180deg); }
-    /* Aperçu replié : une pastille par enseignement, à sa teinte de registre.
-       Dit ce qui attend derrière le pli, là où un « 3 » ne disait qu'un nombre. */
-    .mb-ens-pastilles {
-      margin-left:auto; display:flex; align-items:center; gap:3px;
-      transition:opacity var(--t) var(--ease-out), transform var(--t) var(--ease-out);
-    }
-    .mb-ens-pastille {
-      width:5px; height:5px; border-radius:9999px;
-      background:var(--ens-teinte,var(--accent-strong));
-      transition:width 0.22s var(--ease-out);
-    }
-    .mb-ens-tete:hover .mb-ens-pastille { width:11px; }
-    /* Ouvert, elles n'ont plus rien à annoncer. */
-    .mb-ens.ouvert .mb-ens-pastilles { opacity:0; transform:translateX(4px); }
 
     /* 0fr -> 1fr : anime une hauteur inconnue sans la mesurer en JS. */
     .mb-ens-corps {
@@ -512,7 +497,7 @@
     .mb-ens-item + .mb-ens-item { border-top:1px dashed var(--border-subtle); }
 
     @media (prefers-reduced-motion:reduce) {
-      .mb-ens-corps, .mb-ens-item, .mb-ens-pastille, .mb-ens-pastilles,
+      .mb-ens-corps, .mb-ens-item,
       .mb-ens-chevron { transition:none; }
       .mb-ens-item { opacity:1; transform:none; }
     }
@@ -585,7 +570,7 @@
     /* ── Explorer refonte ── */
     .explorer-simulateurs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
       margin-bottom: 0.5rem;
       /* Toutes les cartes a la meme hauteur : sans cela, celles qui ont une
@@ -943,9 +928,9 @@
          et n'occupe que la largeur du titre. */
       --pilule-fond:   transparent;
       --pilule-pad:    0;
-      --pilule-pad-outils: 0 0.15rem;
+      --pilule-marge:  0;
+      --pilule-pad-outils: 0;
       --pilule-ombre:none;
-      --pilule-flou:   none;
 
       position:sticky; top:var(--rail-haut, 0px); z-index:6;
       display:flex; align-items:baseline; justify-content:space-between;
@@ -964,25 +949,22 @@
       --rail-pad-b:   0.5rem;
       --pilule-fond:  var(--pilule-teinte);
       --pilule-pad:   0.4rem 0.95rem;
+      --pilule-marge: -0.4rem 0 -0.4rem -0.95rem;   /* le titre reste a sa place, le fond deborde */
       --pilule-pad-outils: 0 0.7rem;
       --pilule-ombre:0 2px 12px -6px rgba(0,0,0,0.22);
-      --pilule-flou:  blur(12px);
     }
 
-    /* La teinte de la pastille doit rester lisible par-dessus des cartes qui
-       defilent : semi-opaque plus flou, pas un fond plein. */
-    :root { --pilule-teinte: rgba(250,248,245,0.82); }
-    html.dark { --pilule-teinte: rgba(21,20,18,0.78); }
+    /* Fond plein : le titre reste lisible par-dessus les cartes qui defilent. */
+    :root { --pilule-teinte: #FAF8F5; }
+    html.dark { --pilule-teinte: #151412; }
 
     .section-titre-bloc {
       display:flex; align-items:baseline; gap:0.6rem; min-width:0;
       background:var(--pilule-fond);
       padding:var(--pilule-pad);
-      margin:calc(-1 * 0.4rem) 0 calc(-1 * 0.4rem) calc(-1 * 0.95rem);
-      border-radius:var(--r-btn);
+      margin:var(--pilule-marge);
+      border-radius:9999px;
       box-shadow:var(--pilule-ombre);
-      
-      
       transition:background 0.22s var(--ease-out), padding 0.22s var(--ease-out),
                  box-shadow 0.22s var(--ease-out), margin 0.22s var(--ease-out);
     }
@@ -1032,11 +1014,8 @@
       display:flex; align-items:center; gap:0.4rem; flex-shrink:0;
       background:var(--pilule-fond);
       padding:var(--pilule-pad-outils);
-      margin-right:calc(-1 * 0.7rem);
-      border-radius:var(--r-btn);
+      border-radius:9999px;
       box-shadow:var(--pilule-ombre);
-      
-      
       transition:background 0.22s var(--ease-out), padding 0.22s var(--ease-out),
                  box-shadow 0.22s var(--ease-out), margin 0.22s var(--ease-out);
     }
@@ -1483,12 +1462,12 @@
 
     if (!BRICK_FILES[briqData.id]) {
       titleEl.textContent = 'Tu as fait tout ce qui est disponible';
-      descEl.textContent = `La suite de ton parcours, « ${meta.nom} », n\u2019est pas encore ouverte. En attendant, tu peux revoir tes briques ou en ouvrir une autre.`;
+      descEl.textContent = `La suite de ton parcours, « ${meta.nom} », n\u2019est pas encore ouverte. En attendant, tu peux revoir tes briques ou en ouvrir une autre.`;
       ctaEl.textContent = 'Voir toutes les briques ';
     } else {
       // « Continue » seulement si quelque chose a vraiment ete saisi.
       const commencee = !!loadFromStorage('fund_encours_' + briqData.id);
-      titleEl.innerHTML = `${commencee ? 'Continue avec' : 'Commence avec'} <em>« ${meta.nom} »</em>`;
+      titleEl.innerHTML = `${commencee ? 'Continue avec' : 'Commence avec'} <em>« ${meta.nom} »</em>`;
       descEl.textContent = meta.tagline || '';
       ctaEl.textContent = commencee ? 'Reprendre ' : 'Commencer ';
     }
@@ -1496,7 +1475,7 @@
     /* Progression parcours global : X / Y briques réalisées */
     const progressWrap = document.getElementById('hero-progress');
     const parcoursPct = total > 0 ? Math.round((done / total) * 100) : 0;
-    document.getElementById('hero-pct').textContent = `${done} / ${total} brique${done > 1 ? 's' : ''} réalisée${done > 1 ? 's' : ''}`;
+    document.getElementById('hero-pct').textContent = `${done} brique${done > 1 ? 's' : ''} sur ${total}`;
     const bar = document.getElementById('hero-bar');
     bar.style.width = parcoursPct + '%';
     bar.classList.remove('stripe');
@@ -1532,19 +1511,19 @@
     // Statut texte (style image-3)
     let statusTxt = '';
     if (isDone)                       statusTxt = 'Terminée';
-    else if (item.statut === 'en_cours' && item.progression > 0) statusTxt = 'Brique en cours';
-    else if (item.statut === 'en_cours') statusTxt = 'Brique en cours';
+    else if (item.progression > 0 || loadFromStorage('fund_encours_' + item.id)) statusTxt = 'En cours';
     else if (isSoon)                  statusTxt = 'Bientôt';
     else if (item.hors_parcours)      statusTxt = 'Disponible';
     else                              statusTxt = 'Non commencée';
 
     // Barre progression
     const pct = item.progression || 0;
-    const progressHtml = `
+    // Pas de barre tant que rien n'est commence : une barre vide ne dit rien de plus que le statut.
+    const progressHtml = pct > 0 ? `
       <div class="bq-progress">
         <div class="bq-track"><div class="bq-fill" style="width:${pct}%"></div></div>
-        ${pct > 0 ? `<span class="bq-pct">${pct}%</span>` : `<span class="bq-dash">—</span>`}
-      </div>`;
+        <span class="bq-pct">${pct}%</span>
+      </div>` : '';
 
     const el = document.createElement(file && !isSoon ? 'a' : 'div');
     el.className = cls;
@@ -1719,28 +1698,28 @@
     {
       trigger: (p, d) => p.revenu_sentiment === 'difficile_fin_mois' && !(d.briques||[]).find(b=>b.id==='budget_base'&&b.statut==='terminee'),
       kicker:'Priorité budgétaire',
-      text:'Commencer par la brique <strong>Budget de base</strong> te permettra de cartographier tes dépenses et identifier les premiers leviers d\'action.',
-      sub:'C\'est l\'étape fondatrice de tout parcours financier solide.',
+      text:'Tes fins de mois sont difficiles. La brique <strong>Budget de base</strong> te montre où part ton argent et ce qui peut bouger.',
+      sub:null,
       cta:'Commencer Budget de base', ctaHref:'brique-budget-base.html'
     },
     {
-      trigger: (p, d) => (p.dettes_types||[]).includes('decouvert_regulier') && !(d.briques||[]).find(b=>b.id==='gestion_decouvert'&&b.statut==='terminee'),
+      trigger: (p, d) => (p.dettes_types||[]).includes('decouvert_regulier') && !(d.briques||[]).find(b=>b.id==='plan_desendettement'&&b.statut==='terminee'),
       kicker:'Découvert bancaire',
-      text:'Tu as signalé un découvert régulier. La brique <strong>Sortir du découvert</strong> te donnera un plan concret pour repasser dans le vert durablement.',
+      text:'Tu as signalé un découvert régulier. La brique <strong>Gestion des dettes</strong> le compte avec tes crédits et te dit quoi rembourser d\'abord.',
       sub:null,
-      cta:null, ctaHref:null
+      cta:'Voir la brique', ctaHref:'brique-plan-desendettement.html'
     },
     {
       trigger: (p, d) => (p.objectifs||[]).includes('investir_long_terme') && (d.briques||[]).filter(b=>b.statut==='terminee').length >= 2,
-      kicker:'Prêt pour l\'INVESTISSEMENT',
-      text:'Tu progresses bien dans ton parcours. Les bases posées te permettront d\'aborder l\'<strong>investissement long terme</strong> sur des fondations solides.',
+      kicker:'Prêt pour l\'investissement',
+      text:'Tu veux investir à long terme. Avant de placer, vérifie que ton <strong>épargne de précaution</strong> est complète : elle t\'évite de vendre au mauvais moment.',
       sub:null, cta:null, ctaHref:null
     },
     {
       trigger: (p, d) => (p.objectifs||[]).includes('acheter_logement') && (d.briques||[]).filter(b=>b.statut==='terminee').length >= 1,
       kicker:'Parcours résidence principale',
-      text:'Ton objectif d\'achat immobilier est dans ton radar. Après la brique Projet Immobilier, un simulateur de capacité d\'emprunt sera disponible dans Explorer.',
-      sub:null, cta:null, ctaHref:null
+      text:'Tu veux acheter un logement. La brique <strong>Achat immobilier</strong> calcule ce que la banque te prêterait et l\'apport à prévoir.',
+      sub:null, cta:'Voir la brique', ctaHref:'brique-achat-immobilier.html'
     },
     {
       trigger: (p, d) => p.age_group === '18_24' || p.status_pro === 'etudiant',
@@ -1752,7 +1731,7 @@
     {
       trigger: (p, d) => (p.dettes_types||[]).includes('paiement_fractionne_mini_credit'),
       kicker:'Paiements fractionnés',
-      text:'Les paiements en plusieurs fois s\'accumulent discrètement. La brique <strong>Paiements fractionnés</strong> explique comment reprendre le contrôle sur ces micro-dettes.',
+      text:'Les paiements en plusieurs fois s\'additionnent sans qu\'on le voie. La brique <strong>Paiements fractionnés</strong> fait le total, mois par mois.',
       sub:null,
       cta:'Voir la brique', ctaHref:'brique-paiements-fractionnes.html'
     },
@@ -1799,10 +1778,6 @@
     // Une pastille par enseignement, à sa teinte : l'aperçu dit de quoi il
     // s'agit avant l'ouverture. Purement visuel, d'où le aria-hidden — le
     // nombre part dans le nom accessible du bouton.
-    const pastilles = acquis.map(function (e) {
-      const reg = ENS_REGISTRES[e.type] || ENS_REGISTRES.info;
-      return '<span class="mb-ens-pastille" style="--ens-teinte:' + reg.teinte + '"></span>';
-    }).join('');
 
     const nom = acquis.length > 1
       ? 'Ce qu\'on en a compris : ' + acquis.length + ' enseignements'
@@ -1816,7 +1791,6 @@
       + ' stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">'
       + '<polyline points="6 9 12 15 18 9"/></svg>'
       + '<span>Ce qu\'on en a compris</span>'
-      + '<span class="mb-ens-pastilles" aria-hidden="true">' + pastilles + '</span>'
       + '</button>'
       + '<div class="mb-ens-corps" id="mb-ens-corps-' + i + '">'
       + '<div class="mb-ens-corps-inner">' + corps + '</div></div></div>';
@@ -1939,7 +1913,7 @@
       icon: iconSVG('chart'),
       colorClass: 'teal',
       name: 'Simulateur de budget',
-      sub: 'Visualise ton budget en Sankey (guidé ou libre)',
+      sub: 'Vois où part ton argent, poste par poste',
       faits: [],
       ctaLabel: 'Ouvrir le simulateur',
       ctaHref: 'simulateur-budget.html',
@@ -2306,7 +2280,6 @@
       const prixM2     = immoData.project?.prixM2 || 2500;
       const cp         = immoData.project?.location || '';
       const dept       = cp.length >= 2 ? cp.substring(0, 2) : '';
-      const score      = immoData.scores?.realEstateReadinessScore || 0;
       const horizon    = immoData.project?.purchaseHorizon || '';
       const horizonLabels = { '3m':'< 3 mois', '6m':'3–6 mois', '12m':'6–12 mois', '1y+':'> 1 an', 'curiosite':'Simple curiosité' };
       const horizonLabel = horizonLabels[horizon] || horizon || '—';
@@ -2326,7 +2299,6 @@
       const etapeNum = immoIdx >= 0 ? immoIdx + 1 : null;
       const etapeLabel = etapeNum ? `Étape ${etapeNum} / ${nbTotal} du parcours` : 'Brique complétée';
 
-      const scoreColor = score >= 60 ? 'green' : score >= 40 ? 'orange' : 'red';
       const projectLabels = { residence_principale: 'Résidence principale', residence_secondaire: 'Résidence secondaire', investissement_locatif: 'Investissement locatif' };
       const projectLabel = projectLabels[immoData.project?.projectType] || 'Achat immobilier';
 
@@ -2343,6 +2315,7 @@
           { label: 'Apport renseigné',   val: formatEuro(apport),      color: '' },
           { label: 'Surface estimée',    val: zoneLabel,               color: '' },
           { label: 'Horizon',            val: horizonLabel,            color: '' },
+          ...(immoData.reperes ? [{ label: 'Repères atteints', val: `${immoData.reperes.atteints} sur ${immoData.reperes.total}`, color: immoData.reperes.atteints === immoData.reperes.total ? 'green' : 'orange' }] : []),
           { label: 'Avancement parcours',val: etapeLabel,              color: '' },
         ],
         progress: null,
@@ -2361,7 +2334,7 @@
       const rdtNet   = inv.netYield || 0;
       const cashflow = Math.round(inv.monthlyCashflow || 0);
       const capRes   = inv.residualBorrowingCapacity || 0;
-      const locScore = locData.scores?.locatifScore ?? locData.scores?.realEstateReadinessScore ?? 0;
+      const rep      = locData.reperes || null;
       const prixLoc  = locData.project?.propertyPrice || 0;
       const locType  = inv.locationType === 'meublee' ? 'Meublée' : 'Nue';
       const cfColor  = cashflow >= 0 ? 'green' : 'orange';
@@ -2379,7 +2352,7 @@
         locRows.push({ label: 'Cashflow mensuel', val: cfLabel,                     color: cfColor });
       }
       locRows.push({ label: hasLoyer ? 'Capacité (loyers inclus)' : 'Capacité d\'emprunt', val: formatEuro(capRes), color: '' });
-      locRows.push({ label: 'Score locatif',       val: locScore + ' / 100',        color: locScore >= 60 ? 'green' : locScore >= 40 ? 'orange' : 'red' });
+      if (rep) locRows.push({ label: 'Repères atteints', val: `${rep.atteints} sur ${rep.total}`, color: rep.atteints === rep.total ? 'green' : 'orange' });
       locRows.push({ label: 'Avancement parcours', val: etapeLabelL,                 color: '' });
 
       cards.push({

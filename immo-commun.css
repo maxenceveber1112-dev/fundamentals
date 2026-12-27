@@ -181,7 +181,7 @@ body {
 
 html.dark body {
   background:radial-gradient(1100px 600px at 70% -5%, #162A6B 0%, transparent 55%),
-              linear-gradient(180deg, #151412 0%, #100F0D 100%);
+              linear-gradient(180deg, #151412 0%, #100F0D 100%) #100F0D;
   background-attachment: fixed;
 }
 
@@ -513,21 +513,6 @@ html.dark .sb2-synth.locked {
 
 .sb2-synth.locked .sb2-synth-hero { color:var(--v3-text-faint); }
 
-.sb2-synth::after {
-  content:''; position:absolute;
-  top:0.625rem; right:0.75rem;
-  width:6px; height:6px; border-radius:50%;
-  background:var(--v3-accent-strong);
-  box-shadow:0 0 0 0 rgba(63,99,210,0.6);
-  
-}
-
-.sb2-synth.locked::after { display:none; }
-
-@keyframes sb2-pulse {
-  0%,100% { box-shadow:0 0 0 0 rgba(63,99,210,0.5); }
-  50%     { box-shadow:0 0 0 5px rgba(63,99,210,0); }
-}
 
 .sb2-synth-head {
   display:flex; align-items:center; gap:0.4375rem;
@@ -1105,14 +1090,14 @@ html.dark .brick-kicker { color:#B9C8F5; }
 /* §1.10 — « le plus courant » est une indication, pas une decoration. */
 .ptc-reco-badge {
   position:absolute; top:0.7rem; right:0.75rem;
-  font-size:0.8125rem; font-weight:700;  
+  font-size:0.7rem; font-weight:700;  
   color:var(--accent-strong);
 }
 
 /* Mode kicker pill — toutes les variantes utilisent l'accent unifié */
 .mode-kicker-pill {
   display:inline-flex; align-items:center; gap:0.4rem;
-  padding:0.5rem 1rem; border-radius:var(--r-btn);
+  padding:0.5rem 1rem; border-radius:9999px;
   font-size:0.8rem; font-weight:500; line-height:1.4;
   background:var(--accent-soft); border:1px solid var(--accent-soft); color:var(--accent-strong);
   transition:all 0.35s cubic-bezier(0.16,1,0.3,1);
@@ -1167,7 +1152,7 @@ html.dark .brick-kicker { color:#B9C8F5; }
 .pills-compact { display:flex; flex-wrap:wrap; gap:0.5rem; }
 
 .pill-sm {
-  padding:0.4rem 0.875rem; border-radius:var(--r-btn);
+  padding:0.4rem 0.875rem; border-radius:9999px;
   font-size:0.8rem; font-weight:500;
   background:var(--surface-2); border:1.5px solid var(--border-mid);
   color:var(--text-muted); cursor:pointer;
@@ -1578,7 +1563,7 @@ html.dark .preset-btn.active { color:var(--v3-accent-strong); }
 .quick-actions { display:flex; flex-wrap:wrap; gap:0.5rem; }
 
 .quick-action {
-  padding:0.4rem 0.875rem; border-radius:var(--r-btn);
+  padding:0.4rem 0.875rem; border-radius:9999px;
   font-size:0.78rem; font-weight:600;
   border:1.5px solid var(--border-mid);
   background:var(--surface-2); color:var(--text-muted);
@@ -1693,7 +1678,7 @@ html.dark .repartition-mobilisable { background:var(--v3-accent-strong); }
 
 .apport-hero-bg svg { width:100%; height:100%; }
 
-html.dark .apport-hero-bg { opacity:0.11; color:var(--v3-accent-strong, #FBBF24); }
+html.dark .apport-hero-bg { opacity:0.11; color:var(--v3-accent-strong); }
 
 .apport-hero-label { font-size:0.8125rem; font-weight:600;   color:var(--accent-strong); }
 
@@ -1952,12 +1937,6 @@ html.dark .apport-hero-label { color:var(--v3-accent-strong); }
   background:var(--border-subtle); margin:0.75rem auto 0; overflow:hidden;
 }
 
-.diag-score-bar-fill {
-  height:100%; border-radius:3px;
-  background:var(--accent-strong);
-  transition:width 1s var(--ease-out);
-}
-
 .score-ring { width:100px; height:100px; margin:0 auto; }
 
 .score-ring circle { fill:none; stroke-width:8; }
@@ -2173,8 +2152,8 @@ html.dark .z1-chip-input { color:var(--v3-accent-strong); }
 .z1-chip--sm .z1-chip-desc { font-size:0.68rem; margin-top:0.25rem; }
 
 .z1-chip-watermark {
-  position:absolute; right:-10px; bottom:-10px;
-  opacity:0.07; width:80px; height:80px; pointer-events:none;
+  position:absolute; right:-10px; bottom:-14px;
+  opacity:0.07; width:72px; height:72px; pointer-events:none;
   color:var(--text);
 }
 
@@ -2462,7 +2441,7 @@ html.dark .hypotheses-close-btn:hover { filter:brightness(1.08); }
 
 /* §1.10 — « Budget » dit d'ou vient le chiffre : un mot suffit. */
 .z1-pill-badge {
-  font-size:0.8125rem; font-weight:700; 
+  font-size:0.7rem; font-weight:600; 
    white-space:nowrap;
 }
 
@@ -2537,8 +2516,8 @@ html.dark .z1-pill-sub-link { color:var(--v3-accent-strong); }
 
 
 .z1-pill-watermark {
-  position:absolute; right:-10px; bottom:-10px;
-  opacity:0.07; width:80px; height:80px; pointer-events:none;
+  position:absolute; right:-10px; bottom:-14px;
+  opacity:0.07; width:72px; height:72px; pointer-events:none;
   color:var(--text);
 }
 
@@ -2853,38 +2832,38 @@ html.dark .cs-logement-status { color:var(--v3-accent-strong); }
   margin-bottom:1rem;
 }
 
-/* (Commit 4) Palette unifiée — nuances de violet (light) / jaune (dark) pour les 4 groupes S4 */
+/* (Commit 4) Palette unifiée — nuances de bleu pour les 4 groupes S4 */
 .s4-group--prix {
   background:radial-gradient(120% 150% at 6% 0%, rgba(35,68,173,0.10) 0%, transparent 68%);
   padding:1.5rem;
   text-align:center;
 }
 
-html.dark .s4-group--prix { background:radial-gradient(120% 150% at 6% 0%, rgba(251,191,36,0.12) 0%, transparent 68%); }
+html.dark .s4-group--prix { background:radial-gradient(120% 150% at 6% 0%, rgba(143,167,236,0.12) 0%, transparent 68%); }
 
 .s4-group--frais { background:radial-gradient(120% 150% at 6% 0%, rgba(47,85,200,0.075) 0%, transparent 68%); }
 
-html.dark .s4-group--frais { background:radial-gradient(120% 150% at 6% 0%, rgba(245,158,11,0.09) 0%, transparent 68%); }
+html.dark .s4-group--frais { background:radial-gradient(120% 150% at 6% 0%, rgba(143,167,236,0.09) 0%, transparent 68%); }
 
 .s4-group--travaux { background:radial-gradient(120% 150% at 6% 0%, rgba(63,99,210,0.07) 0%, transparent 68%); }
 
-html.dark .s4-group--travaux { background:radial-gradient(120% 150% at 6% 0%, rgba(234,179,8,0.085) 0%, transparent 68%); }
+html.dark .s4-group--travaux { background:radial-gradient(120% 150% at 6% 0%, rgba(143,167,236,0.08) 0%, transparent 68%); }
 
 .s4-group--charges { background:radial-gradient(120% 150% at 6% 0%, rgba(143,167,236,0.075) 0%, transparent 68%); }
 
-html.dark .s4-group--charges { background:radial-gradient(120% 150% at 6% 0%, rgba(250,204,21,0.08) 0%, transparent 68%); }
+html.dark .s4-group--charges { background:radial-gradient(120% 150% at 6% 0%, rgba(143,167,236,0.08) 0%, transparent 68%); }
 
 
 /* Watermark SVG — commit 4 : remplace emojis par icônes thématiques sobres */
 .s4-group-watermark {
-  position:absolute; right:-12px; bottom:-12px;
-  width:96px; height:96px; opacity:0.07; pointer-events:none; user-select:none;
+  position:absolute; right:-10px; top:-10px;
+  width:80px; height:80px; opacity:0.07; pointer-events:none; user-select:none;
   color:var(--accent-strong);
 }
 
 .s4-group-watermark svg { width:100%; height:100%; }
 
-html.dark .s4-group-watermark { opacity:0.10; color:var(--v3-accent-strong, #FBBF24); }
+html.dark .s4-group-watermark { opacity:0.10; color:var(--v3-accent-strong); }
 
 
 /* Group kicker */
@@ -2902,12 +2881,6 @@ html.dark .s4-group-watermark { opacity:0.10; color:var(--v3-accent-strong, #FBB
 .s4-kicker--travaux { color:var(--accent-strong); }
 
 .s4-kicker--charges { color:var(--accent-strong); }
-
-html.dark .s4-kicker--frais { color:#F59E0B; }
-
-html.dark .s4-kicker--travaux { color:#EAB308; }
-
-html.dark .s4-kicker--charges { color:#FACC15; }
 
 
 /* Hero prix */
@@ -3057,18 +3030,18 @@ html.dark .s4-kicker--charges { color:#FACC15; }
    rembourrage qui ne dessine plus rien. */
 .s4-field-badge {
   position:absolute; top:0.5rem; right:0.6rem;
-  font-size:0.8125rem; font-weight:700; 
+  font-size:0.7rem; font-weight:600; 
   
 }
 
-/* (Commit 4) Badges Estimé/Modifié — nuances de violet (light) / jaune (dark) au lieu de teal */
+/* (Commit 4) Badges Estimé/Modifié — nuances de bleu */
 .s4-badge-estime { color:#2F55C8; }
 
-html.dark .s4-badge-estime { color:#FBBF24; }
+html.dark .s4-badge-estime { color:#B9C8F5; }
 
 .s4-badge-modifie { color:#2344AD; }
 
-html.dark .s4-badge-modifie { color:#F59E0B; }
+html.dark .s4-badge-modifie { color:#8FA7EC; }
 
 
 /* Sous-total */
@@ -3149,7 +3122,7 @@ html.dark .s4-result-card--mensuel {
   gap: 8px;
   background: rgba(63, 99, 210, 0.12);
   border: 1px solid rgba(63, 99, 210, 0.3);
-  border-radius:var(--r-btn);
+  border-radius:999px;
   padding: 10px 20px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -3564,7 +3537,7 @@ html.dark .s5-change-btn:hover { color:#151412; }
 .s5-typo-pill {
   padding:0.45rem 0.95rem; font-size:0.85rem; font-weight:500;
   background:var(--v3-bg-elevated); color:var(--v3-text-secondary);
-  border:1px solid var(--v3-border-subtle); border-radius:var(--r-btn);
+  border:1px solid var(--v3-border-subtle); border-radius:999px;
   cursor:pointer; user-select:none;
   transition:all 0.15s ease;
   display:inline-flex; align-items:center; gap:0.4rem;
@@ -3717,7 +3690,7 @@ html.dark .s5-neighbours-cta-secondary:hover { color:#151412; }
 }
 
 .s7-vue-tab {
-  padding:.5rem 1.1rem; border-radius:var(--r-btn);
+  padding:.5rem 1.1rem; border-radius:var(--r-full);
   font-size:.85rem; font-weight:500;
   color: var(--text-muted); cursor:pointer;
   transition: all .2s var(--ease-out);
@@ -4204,7 +4177,7 @@ html.dark .s7-process-cta.disabled { color: var(--text-muted); }
 .s8-score-ring-bg { fill: none; stroke: var(--track); stroke-width: 9; }
 
 .s8-score-ring-fill {
-  fill: none; stroke: url(#s8ScoreGradient);
+  fill: none; stroke: var(--accent-fill);
   stroke-width: 9; stroke-linecap: round;
   transition: stroke-dashoffset 1.5s var(--ease-out);
 }
@@ -4267,49 +4240,26 @@ html.dark .s7-process-cta.disabled { color: var(--text-muted); }
 }
 
 .s8-subscore-label {
-  font-size: .65rem; font-weight: 600; letter-spacing: .03em;
+  font-size: .75rem; font-weight: 600; letter-spacing: .03em;
   color: var(--text-muted);
   margin-bottom: .25rem;
 }
-
-.s8-subscore-bar {
-  height: 4px; background: var(--track);
-  border-radius: 2px; overflow: hidden; margin-bottom: .35rem;
-}
-
-.s8-subscore-bar-fill { height: 100%; border-radius: 2px; transition: width .8s var(--ease-out); }
 
 .s8-subscore-val {
   font-size: .85rem; font-weight: 700;
   color: var(--text-secondary);
 }
 
-.s8-subscore.ok .s8-subscore-bar-fill { background: var(--green); }
+.s8-subscore-repere { font-size: .7rem; color: var(--text-muted); margin-top: .15rem; }
 
-.s8-subscore.mid .s8-subscore-bar-fill { background: var(--yellow); }
+.s8-subscore.ok .s8-subscore-val { color: var(--green-text); }
 
-.s8-subscore.low .s8-subscore-bar-fill { background: var(--orange); }
+.s8-subscore.low .s8-subscore-val { color: #C2410C; }
 
+html.dark .s8-subscore.low .s8-subscore-val { color: #FB923C; }
 
-/* Sous-score focus = celui qui pose problème */
-.s8-subscore.focus {
-  background: rgba(251,146,60,.08);
-  border: 1px solid rgba(251,146,60,.2);
-  padding: .6rem .5rem .55rem;
-  transform: scale(1.02);
-  box-shadow:none;
-}
+.s8-subscore.mid .s8-subscore-val { color: var(--text-muted); font-weight: 500; }
 
-.s8-subscore.focus .s8-subscore-label { color: #c2410c; font-weight: 700; }
-
-html.dark .s8-subscore.focus .s8-subscore-label { color: #FB923C; }
-
-.s8-subscore.focus .s8-subscore-val { color: var(--text); }
-
-/* La gelule « point d'attention » disait, en 110 px sur une puce qui en fait
-   102, ce que le verdict enonce en toutes lettres quarante pixels plus haut
-   (« Un point appelle ton attention : la faisabilite »). Elle debordait sur
-   la colonne voisine. Le fond teinte et l etiquette orange suffisent. */
 
 
 /* ─── 3. Bilan en chiffres ─── */
