@@ -3128,7 +3128,7 @@ function buildFinalScreen() {
   var villeName = S.commune && S.commune.nom ? S.commune.nom : (typeof S.commune === 'string' ? S.commune : 'ta commune');
   var typoKick = $('s8-typo-kicker');
   var typoSub = $('s8-typo-sub');
-  if (typoKick) typoKick.textContent = 'Typologies sur ' + String(villeName).toUpperCase();
+  if (typoKick) typoKick.textContent = 'Typologies sur ' + String(villeName);
   if (typoSub) typoSub.textContent = 'Croisement de ton budget avec les prix médians DVF (' + fmt(prixM2) + '/m²).';
 
   var typoGrid = $('s8-typo-grid');
